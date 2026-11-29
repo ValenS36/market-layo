@@ -1,5 +1,12 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Pasang Iklan Sponsor Lokal Indralaya",
+  description:
+    "Paket iklan sponsor lokal MarketLayo (1 Minggu Rp45rb, 1 Bulan Rp150rb, 3 Bulan Rp405rb) dengan rotasi merata di Beranda & Linimasa.",
+};
 import { MessageCircle, FileText, Users, CheckCircle2 } from "lucide-react";
 import { SPONSOR_PACKAGES } from "@/config/pricing";
 import { formatRupiah } from "@/lib/format";

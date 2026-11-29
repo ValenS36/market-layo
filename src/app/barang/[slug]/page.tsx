@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, BadgeCheck, Lock, MapPin } from "lucide-react";
@@ -14,6 +15,41 @@ import { ProductGallery } from "@/components/catalog/ProductGallery";
 import { ProductDetailActions } from "@/components/catalog/ProductDetailActions";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await prisma.product.findUnique({
+    where: { slug },
+    include: {
+      location: { select: { name: true } },
+      images: { orderBy: { sortOrder: "asc" }, take: 1 },
+    },
+  });
+
+  if (!product) {
+    return { title: "Barang Tidak Ditemukan" };
+  }
+
+  const priceStr = formatRupiah(product.price);
+  const title = `${product.title} (${priceStr}) — ${product.location.name}`;
+  const description = product.description.slice(0, 155);
+  const imageUrl = product.images[0]?.imageUrl || "/images/seed/kasur.svg";
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      images: [{ url: imageUrl }],
+    },
+  };
+}
 
 export default async function ProductDetailPage({
   params,
@@ -57,9 +93,34 @@ export default async function ProductDetailPage({
   const isSold = product.status === "TERJUAL";
   const sellerName = product.user.sellerProfile?.displayName || product.user.fullName;
   const codArea = product.user.sellerProfile?.codAreaNote || product.location.name;
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.title,
+    description: product.description.slice(0, 300),
+    image: product.images.map((i) =>
+      i.imageUrl.startsWith("http") ? i.imageUrl : `${siteUrl}${i.imageUrl}`
+    ),
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "IDR",
+      price: product.price,
+      availability: isSold
+        ? "https://schema.org/OutOfStock"
+        : "https://schema.org/InStock",
+      url: `${siteUrl}/barang/${product.slug}`,
+    },
+  };
 
   return (
     <AppShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="space-y-6">
         <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#52525B]">
           <Link

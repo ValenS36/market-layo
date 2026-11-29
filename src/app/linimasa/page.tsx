@@ -1,5 +1,12 @@
 import React from "react";
+import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
+
+export const metadata: Metadata = {
+  title: "Linimasa Komunitas Indralaya (DIJUAL & DICARI)",
+  description:
+    "Feed kronologis penawaran DIJUAL dan permintaan DICARI barang bekas mahasiswa UNSRI & warga Indralaya.",
+};
 import { getCurrentUser } from "@/lib/auth";
 import { pickRotatingSponsors } from "@/lib/sponsor-rotation";
 import { AppShell } from "@/components/layout/AppShell";
