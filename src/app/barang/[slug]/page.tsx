@@ -1,11 +1,14 @@
 import React from "react";
+import crypto from "node:crypto";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, BadgeCheck, Lock, MapPin } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { recordUniqueProductView } from "@/lib/services/p2p";
+import { isBoostCurrentlyActive } from "@/lib/services/catalog";
 import { getConditionLabel } from "@/config/master-data";
 import { formatRelativeTimeId, formatRupiah } from "@/lib/format";
 import { AppShell } from "@/components/layout/AppShell";
@@ -27,10 +30,11 @@ export async function generateMetadata({
     include: {
       location: { select: { name: true } },
       images: { orderBy: { sortOrder: "asc" }, take: 1 },
+      user: { select: { isActive: true } },
     },
   });
 
-  if (!product) {
+  if (!product || product.status === "DIHAPUS" || !product.user.isActive) {
     return { title: "Barang Tidak Ditemukan" };
   }
 
@@ -87,7 +91,12 @@ export default async function ProductDetailPage({
     notFound();
   }
 
-  const viewerKey = user?.id || `guest_${slug.slice(-6)}`;
+  let viewerKey = user?.id;
+  if (!viewerKey) {
+    const h = await headers();
+    const rawVisitor = `${h.get("x-forwarded-for") || "local"}:${h.get("user-agent") || "ua"}`;
+    viewerKey = `anon_${crypto.createHash("sha256").update(rawVisitor).digest("hex").slice(0, 20)}`;
+  }
   await recordUniqueProductView(product.id, viewerKey);
 
   const isSold = product.status === "TERJUAL";
@@ -146,7 +155,7 @@ export default async function ProductDetailPage({
               title={product.title}
               images={product.images.map((i) => i.imageUrl)}
               isSold={isSold}
-              isPromoted={product.isPromoted}
+              isPromoted={isBoostCurrentlyActive(product)}
             />
 
             <BrutalCard className="p-5">

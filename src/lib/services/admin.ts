@@ -31,8 +31,8 @@ export async function processServicePaymentDecision(
       throw new AdminActionError("Pembayaran ini sudah diverifikasi sebelumnya", 409);
     }
 
-    await tx.servicePayment.update({
-      where: { id: payment.id },
+    const claimed = await tx.servicePayment.updateMany({
+      where: { id: payment.id, status: "MENUNGGU_VERIFIKASI" },
       data: {
         status: params.decision,
         adminNote: params.adminNote?.trim() || null,
@@ -40,6 +40,9 @@ export async function processServicePaymentDecision(
         verifiedAt: now,
       },
     });
+    if (claimed.count !== 1) {
+      throw new AdminActionError("Pembayaran ini sudah diproses oleh permintaan lain", 409);
+    }
 
     if (payment.serviceType === "BOOST") {
       const promo = await tx.postPromotion.findUnique({ where: { servicePaymentId: payment.id } });

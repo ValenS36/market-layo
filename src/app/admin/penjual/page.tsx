@@ -1,10 +1,12 @@
 import React from "react";
+import { requireAdminOrRedirect } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { AdminSellerQueueClient } from "@/components/admin/AdminSellerQueueClient";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminSellersPage() {
+  await requireAdminOrRedirect();
   const sellers = await prisma.sellerProfile.findMany({
     orderBy: [{ verificationStatus: "asc" }, { createdAt: "desc" }],
     include: {

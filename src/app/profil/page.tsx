@@ -73,7 +73,14 @@ export default async function ProfilPage() {
     }),
     prisma.product.count({ where: { userId: dbUser.id, status: "TERSEDIA" } }),
     prisma.product.count({ where: { userId: dbUser.id, status: "TERJUAL" } }),
-    prisma.product.count({ where: { userId: dbUser.id, status: "TERSEDIA", isPromoted: true } }),
+    prisma.product.count({
+      where: {
+        userId: dbUser.id,
+        status: "TERSEDIA",
+        isPromoted: true,
+        OR: [{ promotedUntil: null }, { promotedUntil: { gt: new Date() } }],
+      },
+    }),
   ]);
 
   return (

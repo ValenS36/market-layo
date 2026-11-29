@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowLeft, BarChart3, Eye, MessageSquare, ShoppingBag, TrendingUp } from "lucide-react";
 import {
   BarChart,
@@ -25,8 +26,24 @@ export function SellerAnalyticsClient({
   summary7: SellerAnalyticsSummary;
   summary30: SellerAnalyticsSummary;
 }) {
+  const router = useRouter();
   const [range, setRange] = useState<7 | 30>(7);
+  const [busyId, setBusyId] = useState<string | null>(null);
   const current = range === 7 ? summary7 : summary30;
+
+  async function markProductSold(productId: string) {
+    setBusyId(productId);
+    try {
+      const res = await fetch(`/api/products/${productId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ statusToggle: "TERJUAL" }),
+      });
+      if (res.ok) router.refresh();
+    } finally {
+      setBusyId(null);
+    }
+  }
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
@@ -136,7 +153,14 @@ export function SellerAnalyticsClient({
                   fontWeight: 700,
                 }}
               />
-              <Bar dataKey="views" name="Dilihat" fill="#FFD23F" stroke="#000000" strokeWidth={2} />
+              <Bar
+                dataKey="views"
+                name="Dilihat"
+                fill="#FFD23F"
+                stroke="#000000"
+                strokeWidth={2}
+                isAnimationActive={false}
+              />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -148,13 +172,14 @@ export function SellerAnalyticsClient({
         {current.perProduct.length === 0 ? (
           <p className="text-sm text-[#52525B]">Belum ada produk untuk dianalisis.</p>
         ) : (
-          <table className="w-full min-w-[600px] border-collapse text-left text-sm">
+          <table className="w-full min-w-[680px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b-2 border-black bg-[#F4F1E8] font-display text-xs uppercase">
                 <th className="p-2.5">Produk</th>
                 <th className="p-2.5">Status</th>
                 <th className="p-2.5 font-mono">Dilihat</th>
                 <th className="p-2.5 font-mono">Chat</th>
+                <th className="p-2.5 font-mono">Konfirmasi P2P</th>
                 <th className="p-2.5 font-mono">Aksi</th>
               </tr>
             </thead>
@@ -162,8 +187,17 @@ export function SellerAnalyticsClient({
               {current.perProduct.map((p) => (
                 <tr key={p.id} className="border-b border-black/20">
                   <td className="p-2.5">
-                    <p className="font-display font-bold">{p.title}</p>
-                    <p className="font-mono text-xs text-[#52525B]">{formatRupiah(p.price)}</p>
+                    <div className="flex items-center gap-2.5">
+                      <img
+                        src={p.thumbnailUrl || "/images/seed/kasur.svg"}
+                        alt={p.title}
+                        className="h-11 w-11 shrink-0 border-2 border-black object-cover"
+                      />
+                      <div>
+                        <p className="font-display font-bold">{p.title}</p>
+                        <p className="font-mono text-xs text-[#52525B]">{formatRupiah(p.price)}</p>
+                      </div>
+                    </div>
                   </td>
                   <td className="p-2.5">
                     <div className="flex flex-wrap gap-1">
@@ -175,13 +209,25 @@ export function SellerAnalyticsClient({
                   </td>
                   <td className="p-2.5 font-mono font-bold">{p.views}</td>
                   <td className="p-2.5 font-mono font-bold">{p.chats}</td>
+                  <td className="p-2.5 font-mono font-bold">{p.sales}</td>
                   <td className="p-2.5">
                     {p.status === "TERSEDIA" ? (
-                      <Link href={`/barang-saya/${p.id}/promosi`}>
-                        <BrutalButton variant="yellow" size="sm">
-                          Promosikan
+                      <div className="flex flex-wrap gap-1.5">
+                        <Link href={`/barang-saya/${p.id}/promosi`}>
+                          <BrutalButton variant="yellow" size="sm">
+                            Promosikan
+                          </BrutalButton>
+                        </Link>
+                        <BrutalButton
+                          type="button"
+                          variant="concrete"
+                          size="sm"
+                          disabled={busyId === p.id}
+                          onClick={() => markProductSold(p.id)}
+                        >
+                          Tandai Terjual
                         </BrutalButton>
-                      </Link>
+                      </div>
                     ) : (
                       <span className="text-xs font-bold text-[#52525B]">Selesai</span>
                     )}

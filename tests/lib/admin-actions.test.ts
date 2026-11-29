@@ -12,7 +12,7 @@ describe("Admin Atomic Approvals & Badge Revocation", () => {
           packageTier: "M1",
           status: "MENUNGGU_VERIFIKASI",
         }),
-        update: vi.fn().mockResolvedValue({}),
+        updateMany: vi.fn().mockResolvedValue({ count: 1 }),
       },
       postPromotion: {
         findUnique: vi.fn().mockResolvedValue({ id: "pr_1", productId: "p1", packageTier: "M1" }),

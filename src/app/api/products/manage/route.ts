@@ -3,6 +3,7 @@ import { z } from "zod";
 import { AuthError, requireSeller } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { slugifyTitle } from "@/lib/format";
+import { isValidPublicMediaUrl } from "@/lib/validators/safe-paths";
 
 const createProductSchema = z.object({
   title: z.string().trim().min(3, "Judul barang minimal 3 karakter").max(120),
@@ -11,7 +12,10 @@ const createProductSchema = z.object({
   categoryId: z.string().min(1),
   locationId: z.string().min(1),
   condition: z.enum(["BARU", "BEKAS_90", "BEKAS_80", "BEKAS_MINUS"]),
-  images: z.array(z.string().min(1)).min(1, "Minimal 1 foto produk").max(8, "Maksimal 8 foto"),
+  images: z
+    .array(z.string().refine(isValidPublicMediaUrl, "URL foto produk tidak valid"))
+    .min(1, "Minimal 1 foto produk")
+    .max(8, "Maksimal 8 foto"),
 });
 
 export async function POST(req: Request) {
@@ -24,6 +28,14 @@ export async function POST(req: Request) {
         { error: parsed.error.issues[0]?.message || "Data produk tidak valid" },
         { status: 400 }
       );
+    }
+
+    const [catExists, locExists] = await Promise.all([
+      prisma.category.findUnique({ where: { id: parsed.data.categoryId }, select: { id: true } }),
+      prisma.location.findUnique({ where: { id: parsed.data.locationId }, select: { id: true } }),
+    ]);
+    if (!catExists || !locExists) {
+      return NextResponse.json({ error: "Kategori atau area kos tidak valid" }, { status: 400 });
     }
 
     const slug = slugifyTitle(parsed.data.title);

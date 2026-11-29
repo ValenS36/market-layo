@@ -3,6 +3,7 @@ import { z } from "zod";
 import { AuthError, requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { P2PRuleError, validateCreateP2PInput } from "@/lib/services/p2p";
+import { isValidPrivateStoragePath } from "@/lib/validators/safe-paths";
 
 const createP2PSchema = z.object({
   productId: z.string().min(1),
@@ -24,7 +25,10 @@ export async function POST(req: Request) {
     }
 
     const { productId, paymentMethod, proofStoragePath, buyerNote } = parsed.data;
-    if (proofStoragePath && !proofStoragePath.startsWith(`payment-proofs/${user.id}/`)) {
+    if (
+      proofStoragePath &&
+      !isValidPrivateStoragePath(proofStoragePath, "payment-proofs", user.id)
+    ) {
       return NextResponse.json({ error: "Path bukti pembayaran tidak valid" }, { status: 400 });
     }
 

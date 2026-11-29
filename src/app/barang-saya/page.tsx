@@ -2,6 +2,7 @@ import React from "react";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { isBoostCurrentlyActive } from "@/lib/services/catalog";
 import { AppShell } from "@/components/layout/AppShell";
 import {
   MyProductsClient,
@@ -58,7 +59,7 @@ export default async function BarangSayaPage() {
     title: p.title,
     price: p.price,
     status: p.status,
-    isPromoted: p.isPromoted,
+    isPromoted: isBoostCurrentlyActive(p),
     thumbnailUrl: p.images[0]?.imageUrl || "/images/seed/kasur.svg",
     locationName: p.location.name,
     categoryName: p.category.name,

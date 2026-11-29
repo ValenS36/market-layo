@@ -3,14 +3,23 @@ import { z } from "zod";
 import { AuthError, requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { ProfileRuleError, sanitizeProfileUpdateForRole } from "@/lib/services/profile";
+import { isValidPublicMediaUrl } from "@/lib/validators/safe-paths";
 
 const patchProfileSchema = z.object({
   fullName: z.string().trim().min(2).max(80).optional(),
   defaultLocationId: z.string().nullable().optional(),
-  avatarUrl: z.string().nullable().optional(),
+  avatarUrl: z
+    .string()
+    .refine(isValidPublicMediaUrl, "URL avatar tidak valid")
+    .nullable()
+    .optional(),
   displayName: z.string().trim().min(2).max(80).optional(),
   codAreaNote: z.string().trim().min(3).max(160).optional(),
-  qrisImageUrl: z.string().nullable().optional(),
+  qrisImageUrl: z
+    .string()
+    .refine(isValidPublicMediaUrl, "URL QRIS tidak valid")
+    .nullable()
+    .optional(),
 });
 
 export async function GET() {
@@ -51,6 +60,16 @@ export async function PATCH(req: Request) {
     }
 
     const { userPatch, sellerPatch } = sanitizeProfileUpdateForRole(user.isSeller, parsed.data);
+
+    if (userPatch.defaultLocationId) {
+      const loc = await prisma.location.findUnique({
+        where: { id: userPatch.defaultLocationId },
+        select: { id: true },
+      });
+      if (!loc) {
+        return NextResponse.json({ error: "Area kos tidak valid" }, { status: 400 });
+      }
+    }
 
     await prisma.$transaction(async (tx) => {
       if (Object.keys(userPatch).length > 0) {

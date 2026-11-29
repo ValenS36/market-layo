@@ -9,7 +9,13 @@ export interface SessionJwtPayload {
 }
 
 function getJwtSecretKey(): Uint8Array {
-  const secret = process.env.JWT_SECRET || "marketlayo-local-dev-secret-change-in-production-2026";
+  const secret = process.env.JWT_SECRET;
+  if (!secret || secret.length < 16) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("JWT_SECRET wajib disetel (min. 16 karakter) pada mode production");
+    }
+    return new TextEncoder().encode("marketlayo-local-dev-secret-change-in-production-2026");
+  }
   return new TextEncoder().encode(secret);
 }
 

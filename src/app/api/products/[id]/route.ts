@@ -7,6 +7,7 @@ import {
   ProductMutationError,
   toggleProductStatusDb,
 } from "@/lib/services/product-mutations";
+import { isValidPublicMediaUrl } from "@/lib/validators/safe-paths";
 
 const patchProductSchema = z.object({
   statusToggle: z.enum(["TERSEDIA", "TERJUAL"]).optional(),
@@ -16,7 +17,11 @@ const patchProductSchema = z.object({
   categoryId: z.string().min(1).optional(),
   locationId: z.string().min(1).optional(),
   condition: z.enum(["BARU", "BEKAS_90", "BEKAS_80", "BEKAS_MINUS"]).optional(),
-  images: z.array(z.string().min(1)).min(1).max(8).optional(),
+  images: z
+    .array(z.string().refine(isValidPublicMediaUrl, "URL foto produk tidak valid"))
+    .min(1)
+    .max(8)
+    .optional(),
 });
 
 export async function PATCH(
@@ -49,6 +54,15 @@ export async function PATCH(
     });
     if (!existing) {
       return NextResponse.json({ error: "Produk tidak ditemukan" }, { status: 404 });
+    }
+
+    if (parsed.data.categoryId) {
+      const cat = await prisma.category.findUnique({ where: { id: parsed.data.categoryId }, select: { id: true } });
+      if (!cat) return NextResponse.json({ error: "Kategori tidak valid" }, { status: 400 });
+    }
+    if (parsed.data.locationId) {
+      const loc = await prisma.location.findUnique({ where: { id: parsed.data.locationId }, select: { id: true } });
+      if (!loc) return NextResponse.json({ error: "Area kos tidak valid" }, { status: 400 });
     }
 
     await prisma.$transaction(async (tx) => {

@@ -28,10 +28,12 @@ export function AdminSponsorClient({ rows }: { rows: AdminSponsorRow[] }) {
   const [placement, setPlacement] = useState<"BERANDA" | "LINIMASA" | "KEDUANYA">("KEDUANYA");
   const [targetUrl, setTargetUrl] = useState("/sponsor");
   const [saving, setSaving] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   async function addManualWaSponsor(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
+    setErrorMsg(null);
     try {
       const res = await fetch("/api/admin/sponsors", {
         method: "POST",
@@ -46,24 +48,32 @@ export function AdminSponsorClient({ rows }: { rows: AdminSponsorRow[] }) {
           rotationWeight: 1,
         }),
       });
-      if (res.ok) {
-        setBusinessName("");
-        setBusinessType("");
-        router.refresh();
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMsg(data.error || "Gagal menyimpan mitra");
+        return;
       }
+      setBusinessName("");
+      setBusinessType("");
+      router.refresh();
     } finally {
       setSaving(false);
     }
   }
 
-  async function toggleAdStatus(ad: AdminSponsorRow) {
-    const nextStatus = ad.status === "AKTIF" ? "NONAKTIF" : "AKTIF";
-    const res = await fetch(`/api/admin/sponsors/${ad.id}`, {
+  async function updateAd(adId: string, body: Record<string, unknown>) {
+    setErrorMsg(null);
+    const res = await fetch(`/api/admin/sponsors/${adId}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status: nextStatus }),
+      body: JSON.stringify(body),
     });
-    if (res.ok) router.refresh();
+    const data = await res.json();
+    if (!res.ok) {
+      setErrorMsg(data.error || "Gagal memperbarui sponsor");
+      return;
+    }
+    router.refresh();
   }
 
   return (
@@ -116,6 +126,11 @@ export function AdminSponsorClient({ rows }: { rows: AdminSponsorRow[] }) {
             <Plus className="h-4 w-4" /> {saving ? "Menyimpan..." : "Aktifkan Mitra WA"}
           </BrutalButton>
         </form>
+        {errorMsg && (
+          <div className="mt-3 border-2 border-black bg-[#FF6B6B] p-2.5 text-xs font-bold">
+            {errorMsg}
+          </div>
+        )}
       </BrutalCard>
 
       <div className="space-y-3">
@@ -138,14 +153,28 @@ export function AdminSponsorClient({ rows }: { rows: AdminSponsorRow[] }) {
                     : ""}
                 </p>
               </div>
-              <BrutalButton
-                type="button"
-                variant={ad.status === "AKTIF" ? "concrete" : "mint"}
-                size="sm"
-                onClick={() => toggleAdStatus(ad)}
-              >
-                {ad.status === "AKTIF" ? "Nonaktifkan" : "Aktifkan"}
-              </BrutalButton>
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  aria-label={`Penempatan ${ad.businessName}`}
+                  value={ad.placement}
+                  onChange={(e) => updateAd(ad.id, { placement: e.target.value })}
+                  className="min-h-[44px] border-2 border-black bg-white px-2.5 text-xs font-bold"
+                >
+                  <option value="KEDUANYA">Beranda &amp; Linimasa</option>
+                  <option value="BERANDA">Beranda</option>
+                  <option value="LINIMASA">Linimasa</option>
+                </select>
+                <BrutalButton
+                  type="button"
+                  variant={ad.status === "AKTIF" ? "concrete" : "mint"}
+                  size="sm"
+                  onClick={() =>
+                    updateAd(ad.id, { status: ad.status === "AKTIF" ? "NONAKTIF" : "AKTIF" })
+                  }
+                >
+                  {ad.status === "AKTIF" ? "Nonaktifkan" : "Aktifkan"}
+                </BrutalButton>
+              </div>
             </div>
           </BrutalCard>
         ))}

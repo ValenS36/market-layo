@@ -71,46 +71,48 @@ export async function POST(req: Request) {
     const { postType, productId, description, budgetEstimate } = parsed.data;
 
     if (postType === "DIJUAL") {
-      const product = productId
-        ? await prisma.product.findUnique({
-            where: { id: productId },
-            select: {
-              id: true,
-              userId: true,
-              status: true,
-              title: true,
-              categoryId: true,
-              locationId: true,
-            },
-          })
-        : null;
+      const created = await prisma.$transaction(async (tx) => {
+        const product = productId
+          ? await tx.product.findUnique({
+              where: { id: productId },
+              select: {
+                id: true,
+                userId: true,
+                status: true,
+                title: true,
+                categoryId: true,
+                locationId: true,
+              },
+            })
+          : null;
 
-      const existingPost = product
-        ? await prisma.timelinePost.findFirst({
-            where: { productId: product.id, postType: "DIJUAL", status: "AKTIF" },
-            select: { id: true },
-          })
-        : null;
+        const existingPost = product
+          ? await tx.timelinePost.findFirst({
+              where: { productId: product.id, postType: "DIJUAL", status: "AKTIF" },
+              select: { id: true },
+            })
+          : null;
 
-      validateTimelineCreation({
-        userId: user.id,
-        isSeller: user.isSeller,
-        postType: "DIJUAL",
-        product,
-        hasExistingActiveDijualPost: Boolean(existingPost),
-      });
-
-      const created = await prisma.timelinePost.create({
-        data: {
+        validateTimelineCreation({
           userId: user.id,
+          isSeller: user.isSeller,
           postType: "DIJUAL",
-          productId: product!.id,
-          title: parsed.data.title?.trim() || product!.title,
-          description,
-          categoryId: product!.categoryId,
-          locationId: product!.locationId,
-          status: "AKTIF",
-        },
+          product,
+          hasExistingActiveDijualPost: Boolean(existingPost),
+        });
+
+        return tx.timelinePost.create({
+          data: {
+            userId: user.id,
+            postType: "DIJUAL",
+            productId: product!.id,
+            title: parsed.data.title?.trim() || product!.title,
+            description,
+            categoryId: product!.categoryId,
+            locationId: product!.locationId,
+            status: "AKTIF",
+          },
+        });
       });
       return NextResponse.json({ post: created }, { status: 201 });
     }
@@ -128,6 +130,14 @@ export async function POST(req: Request) {
         { error: "Judul, kategori, dan area kos wajib diisi untuk postingan DICARI" },
         { status: 400 }
       );
+    }
+
+    const [catExists, locExists] = await Promise.all([
+      prisma.category.findUnique({ where: { id: parsed.data.categoryId }, select: { id: true } }),
+      prisma.location.findUnique({ where: { id: parsed.data.locationId }, select: { id: true } }),
+    ]);
+    if (!catExists || !locExists) {
+      return NextResponse.json({ error: "Kategori atau area kos tidak valid" }, { status: 400 });
     }
 
     const created = await prisma.timelinePost.create({

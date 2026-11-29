@@ -36,7 +36,7 @@ export function buildSellerAnalyticsSummary(params: {
     thumbnailUrl: string | null;
   }>;
   views: Array<{ productId: string; viewedDate: string }>;
-  chats: Array<{ productId: string | null }>;
+  chats: Array<{ productId: string | null; createdAt?: Date }>;
   completedTxs: Array<{ productId: string; amount: number; confirmedAt: Date }>;
 }): SellerAnalyticsSummary {
   const now = params.now || new Date();
@@ -62,10 +62,15 @@ export function buildSellerAnalyticsSummary(params: {
   }
 
   const chatsByProduct = new Map<string, number>();
+  let totalChatsInRange = 0;
   for (const c of params.chats) {
-    if (c.productId) {
-      chatsByProduct.set(c.productId, (chatsByProduct.get(c.productId) || 0) + 1);
+    if (!c.productId) continue;
+    if (c.createdAt) {
+      const iso = c.createdAt.toISOString().slice(0, 10);
+      if (!buckets.has(iso)) continue;
     }
+    totalChatsInRange += 1;
+    chatsByProduct.set(c.productId, (chatsByProduct.get(c.productId) || 0) + 1);
   }
 
   const salesByProduct = new Map<string, number>();
@@ -74,9 +79,8 @@ export function buildSellerAnalyticsSummary(params: {
   for (const tx of params.completedTxs) {
     const iso = tx.confirmedAt.toISOString().slice(0, 10);
     const bucket = buckets.get(iso);
-    if (bucket) {
-      bucket.sales += 1;
-    }
+    if (!bucket) continue;
+    bucket.sales += 1;
     completedSales += 1;
     estimatedRevenue += tx.amount;
     salesByProduct.set(tx.productId, (salesByProduct.get(tx.productId) || 0) + 1);
@@ -92,7 +96,7 @@ export function buildSellerAnalyticsSummary(params: {
   return {
     kpi: {
       totalViews: totalViewsInRange,
-      totalChats: params.chats.length,
+      totalChats: totalChatsInRange,
       completedSales,
       estimatedRevenue,
     },

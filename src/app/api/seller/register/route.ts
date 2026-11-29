@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { AuthError, requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { sellerRegisterSchema } from "@/lib/validators/auth";
+import { isValidPrivateStoragePath, isValidPublicMediaUrl } from "@/lib/validators/safe-paths";
 
 export async function GET() {
   try {
@@ -42,8 +43,11 @@ export async function POST(req: Request) {
       );
     }
 
-    if (!parsed.data.identityDocPath.startsWith(`seller-identities/${user.id}/`)) {
+    if (!isValidPrivateStoragePath(parsed.data.identityDocPath, "seller-identities", user.id)) {
       return NextResponse.json({ error: "Path dokumen KTP/KTM tidak valid" }, { status: 400 });
+    }
+    if (parsed.data.qrisImageUrl && !isValidPublicMediaUrl(parsed.data.qrisImageUrl)) {
+      return NextResponse.json({ error: "URL gambar QRIS tidak valid" }, { status: 400 });
     }
 
     const profile = existing

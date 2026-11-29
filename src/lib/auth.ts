@@ -82,3 +82,17 @@ export async function requireAdmin(): Promise<SessionUser> {
   }
   return user;
 }
+
+export async function requireAdminOrRedirect(): Promise<SessionUser> {
+  const { redirect } = await import("next/navigation");
+  const user = await getCurrentUser();
+  if (!user) {
+    redirect("/login?next=/admin");
+    throw new AuthError("Autentikasi diperlukan", 401);
+  }
+  if (user.role !== "ADMIN") {
+    redirect("/");
+    throw new AuthError("Akses ditolak", 403);
+  }
+  return user;
+}

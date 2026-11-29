@@ -58,11 +58,12 @@ export default async function ChatRoomPage({
     data: { isRead: true },
   });
 
-  const messages = await prisma.chatMessage.findMany({
+  const latestDesc = await prisma.chatMessage.findMany({
     where: { roomId },
-    orderBy: { createdAt: "asc" },
+    orderBy: { createdAt: "desc" },
     take: 50,
   });
+  const messages = latestDesc.reverse();
 
   const peerName =
     room.buyerId === user.id

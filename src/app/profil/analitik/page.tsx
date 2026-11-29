@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { buildSellerAnalyticsSummary } from "@/lib/services/analytics";
+import { isBoostCurrentlyActive } from "@/lib/services/catalog";
 import { AppShell } from "@/components/layout/AppShell";
 import { SellerAnalyticsClient } from "@/components/seller/SellerAnalyticsClient";
 
@@ -30,7 +31,7 @@ export default async function SellerAnalyticsPage() {
         }),
         prisma.chatRoom.findMany({
           where: { sellerId: user.id, productId: { in: productIds } },
-          select: { productId: true },
+          select: { productId: true, createdAt: true },
         }),
         prisma.p2PTransaction.findMany({
           where: {
@@ -48,8 +49,8 @@ export default async function SellerAnalyticsPage() {
     title: p.title,
     price: p.price,
     status: p.status,
-    isPromoted: p.isPromoted,
-    thumbnailUrl: p.images[0]?.imageUrl || null,
+    isPromoted: isBoostCurrentlyActive(p),
+    thumbnailUrl: p.images[0]?.imageUrl || "/images/seed/kasur.svg",
   }));
 
   const mappedTxs = completedTxs.map((t) => ({

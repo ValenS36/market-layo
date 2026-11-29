@@ -23,6 +23,24 @@ export async function POST(req: Request) {
     }
 
     const { targetType, targetId, reason, detail } = parsed.data;
+
+    if (targetType === "PRODUCT") {
+      const exists = await prisma.product.findUnique({ where: { id: targetId }, select: { id: true } });
+      if (!exists) return NextResponse.json({ error: "Produk tidak ditemukan" }, { status: 404 });
+    } else if (targetType === "TIMELINE") {
+      const exists = await prisma.timelinePost.findUnique({ where: { id: targetId }, select: { id: true } });
+      if (!exists) return NextResponse.json({ error: "Postingan tidak ditemukan" }, { status: 404 });
+    } else if (targetType === "CHAT_ROOM") {
+      const room = await prisma.chatRoom.findUnique({
+        where: { id: targetId },
+        select: { id: true, buyerId: true, sellerId: true },
+      });
+      if (!room) return NextResponse.json({ error: "Ruang chat tidak ditemukan" }, { status: 404 });
+      if (room.buyerId !== user.id && room.sellerId !== user.id) {
+        return NextResponse.json({ error: "Anda bukan peserta ruang chat ini" }, { status: 403 });
+      }
+    }
+
     const report = await prisma.postReport.create({
       data: {
         targetType,

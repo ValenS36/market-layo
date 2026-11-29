@@ -3,6 +3,7 @@ import { z } from "zod";
 import { AuthError, requireSeller } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { createBadgeSubmission, MonetizationError } from "@/lib/services/monetization";
+import { isValidPrivateStoragePath } from "@/lib/validators/safe-paths";
 
 const badgeSchema = z.object({
   proofStoragePath: z.string().min(1, "Bukti pembayaran Rp15.000 wajib diunggah"),
@@ -20,7 +21,7 @@ export async function POST(req: Request) {
       );
     }
 
-    if (!parsed.data.proofStoragePath.startsWith(`payment-proofs/${seller.id}/`)) {
+    if (!isValidPrivateStoragePath(parsed.data.proofStoragePath, "payment-proofs", seller.id)) {
       return NextResponse.json({ error: "Path bukti transfer tidak valid" }, { status: 400 });
     }
 

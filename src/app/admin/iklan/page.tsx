@@ -1,10 +1,12 @@
 import React from "react";
+import { requireAdminOrRedirect } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { AdminSponsorClient } from "@/components/admin/AdminSponsorClient";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminSponsorsPage() {
+  await requireAdminOrRedirect();
   const ads = await prisma.sponsorAd.findMany({
     orderBy: [{ status: "asc" }, { createdAt: "desc" }],
   });

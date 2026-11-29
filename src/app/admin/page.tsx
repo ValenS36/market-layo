@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { requireAdminOrRedirect } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { formatRupiah } from "@/lib/format";
 import { BrutalBadge } from "@/components/ui/BrutalBadge";
@@ -9,6 +10,7 @@ import { AdminPaymentQueueClient } from "@/components/admin/AdminPaymentQueueCli
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
+  await requireAdminOrRedirect();
   const now = new Date();
   const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
 

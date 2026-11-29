@@ -2,7 +2,11 @@ import React from "react";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { pickRotatingSponsors } from "@/lib/sponsor-rotation";
-import { buildCatalogOrderBy, buildCatalogWhere } from "@/lib/services/catalog";
+import {
+  buildCatalogOrderBy,
+  buildCatalogWhere,
+  isBoostCurrentlyActive,
+} from "@/lib/services/catalog";
 import { AppShell } from "@/components/layout/AppShell";
 import { ProductCard, type ProductCardData } from "@/components/catalog/ProductCard";
 import { SponsorBanner } from "@/components/catalog/SponsorBanner";
@@ -20,6 +24,7 @@ function mapProductToCard(p: {
   status: string;
   condition: string;
   isPromoted: boolean;
+  promotedUntil: Date | null;
   images: Array<{ imageUrl: string }>;
   location: { name: string };
   category: { name: string };
@@ -32,7 +37,7 @@ function mapProductToCard(p: {
     price: p.price,
     status: p.status,
     condition: p.condition,
-    isPromoted: p.isPromoted,
+    isPromoted: isBoostCurrentlyActive(p),
     thumbnailUrl: p.images[0]?.imageUrl || "/images/seed/kasur.svg",
     locationName: p.location.name,
     categoryName: p.category.name,
@@ -51,11 +56,14 @@ export default async function HomePage({
   const category = typeof sp.category === "string" ? sp.category : "semua";
   const location = typeof sp.location === "string" ? sp.location : "semua";
   const condition = typeof sp.condition === "string" ? sp.condition : "semua";
-  const minPrice = typeof sp.minPrice === "string" && sp.minPrice ? Number(sp.minPrice) : undefined;
-  const maxPrice = typeof sp.maxPrice === "string" && sp.maxPrice ? Number(sp.maxPrice) : undefined;
+  const minParsed = typeof sp.minPrice === "string" && sp.minPrice ? Number(sp.minPrice) : undefined;
+  const maxParsed = typeof sp.maxPrice === "string" && sp.maxPrice ? Number(sp.maxPrice) : undefined;
+  const minPrice = minParsed !== undefined && Number.isFinite(minParsed) ? minParsed : undefined;
+  const maxPrice = maxParsed !== undefined && Number.isFinite(maxParsed) ? maxParsed : undefined;
   const sort = typeof sp.sort === "string" ? sp.sort : "terpromosi";
 
   const where = buildCatalogWhere({ q, category, location, condition, minPrice, maxPrice, sort });
+  const now = new Date();
 
   const [products, promotedProducts, activeSponsors] = await Promise.all([
     prisma.product.findMany({
@@ -75,7 +83,12 @@ export default async function HomePage({
       },
     }),
     prisma.product.findMany({
-      where: { status: "TERSEDIA", isPromoted: true, user: { isActive: true } },
+      where: {
+        status: "TERSEDIA",
+        isPromoted: true,
+        OR: [{ promotedUntil: null }, { promotedUntil: { gt: now } }],
+        user: { isActive: true },
+      },
       orderBy: { createdAt: "desc" },
       take: 4,
       include: {

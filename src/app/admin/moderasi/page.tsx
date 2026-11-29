@@ -1,10 +1,12 @@
 import React from "react";
+import { requireAdminOrRedirect } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { AdminModerationClient } from "@/components/admin/AdminModerationClient";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminModerationPage() {
+  await requireAdminOrRedirect();
   const reports = await prisma.postReport.findMany({
     orderBy: [{ status: "asc" }, { createdAt: "desc" }],
     include: {

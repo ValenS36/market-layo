@@ -47,19 +47,29 @@ export async function confirmP2PTransactionDb(
 
     const decision = resolveP2PConfirmation(params.action, p2p.paymentStatus);
 
-    await tx.p2PTransaction.update({
-      where: { id: p2p.id },
+    const updatedTx = await tx.p2PTransaction.updateMany({
+      where: {
+        id: p2p.id,
+        sellerId: params.sellerId,
+        paymentStatus: { in: ["MENUNGGU_COD", "MENUNGGU_KONFIRMASI"] },
+      },
       data: {
         paymentStatus: decision.nextTxStatus,
         confirmedAt: decision.nextTxStatus === "TERJUAL" ? new Date() : null,
       },
     });
+    if (updatedTx.count !== 1) {
+      throw new ProductMutationError("Transaksi P2P ini sudah diproses oleh permintaan lain", 409);
+    }
 
     if (decision.nextProductStatus) {
-      await tx.product.update({
-        where: { id: p2p.productId },
+      const updatedProd = await tx.product.updateMany({
+        where: { id: p2p.productId, userId: params.sellerId, status: "TERSEDIA" },
         data: { status: decision.nextProductStatus },
       });
+      if (updatedProd.count !== 1) {
+        throw new ProductMutationError("Produk ini sudah terjual atau dihapus sebelumnya", 409);
+      }
     }
 
     if (decision.cancelCompetingPending) {

@@ -1,10 +1,12 @@
 import React from "react";
+import { requireAdminOrRedirect } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { AdminBadgeClient } from "@/components/admin/AdminBadgeClient";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminBadgesPage() {
+  await requireAdminOrRedirect();
   const apps = await prisma.badgeApplication.findMany({
     orderBy: { createdAt: "desc" },
     include: {

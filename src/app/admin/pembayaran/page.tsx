@@ -1,10 +1,12 @@
 import React from "react";
+import { requireAdminOrRedirect } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { AdminPaymentQueueClient } from "@/components/admin/AdminPaymentQueueClient";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminPaymentsPage() {
+  await requireAdminOrRedirect();
   const payments = await prisma.servicePayment.findMany({
     orderBy: [{ status: "asc" }, { createdAt: "desc" }],
     include: {

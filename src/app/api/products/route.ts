@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { buildCatalogOrderBy, buildCatalogWhere } from "@/lib/services/catalog";
+import {
+  buildCatalogOrderBy,
+  buildCatalogWhere,
+  isBoostCurrentlyActive,
+  parsePositiveInt,
+} from "@/lib/services/catalog";
 
 export async function GET(req: Request) {
   try {
@@ -12,20 +17,23 @@ export async function GET(req: Request) {
     const minPriceRaw = searchParams.get("minPrice");
     const maxPriceRaw = searchParams.get("maxPrice");
     const sort = searchParams.get("sort") || "terpromosi";
-    const page = Math.max(1, Number(searchParams.get("page") || "1"));
-    const pageSize = Math.min(24, Math.max(4, Number(searchParams.get("pageSize") || "12")));
+    const page = parsePositiveInt(searchParams.get("page"), 1, 1, 1000);
+    const pageSize = parsePositiveInt(searchParams.get("pageSize"), 12, 4, 24);
+
+    const minParsed = minPriceRaw ? Number(minPriceRaw) : undefined;
+    const maxParsed = maxPriceRaw ? Number(maxPriceRaw) : undefined;
 
     const where = buildCatalogWhere({
       q,
       category,
       location,
       condition,
-      minPrice: minPriceRaw ? Number(minPriceRaw) : undefined,
-      maxPrice: maxPriceRaw ? Number(maxPriceRaw) : undefined,
+      minPrice: Number.isFinite(minParsed) ? minParsed : undefined,
+      maxPrice: Number.isFinite(maxParsed) ? maxParsed : undefined,
       sort,
     });
 
-    const [items, total] = await Promise.all([
+    const [rawItems, total] = await Promise.all([
       prisma.product.findMany({
         where,
         orderBy: buildCatalogOrderBy(sort),
@@ -46,6 +54,12 @@ export async function GET(req: Request) {
       }),
       prisma.product.count({ where }),
     ]);
+
+    const now = new Date();
+    const items = rawItems.map((item) => ({
+      ...item,
+      isPromoted: isBoostCurrentlyActive(item, now),
+    }));
 
     return NextResponse.json({ items, total, page, pageSize });
   } catch (err) {

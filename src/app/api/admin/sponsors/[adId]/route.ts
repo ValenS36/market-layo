@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { AuthError, requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { getPackageDurationDays, type BoostOrSponsorTier } from "@/config/pricing";
 
 const patchAdSchema = z.object({
   status: z.enum(["AKTIF", "NONAKTIF"]).optional(),
@@ -22,9 +23,40 @@ export async function PATCH(
       return NextResponse.json({ error: "Data sponsor tidak valid" }, { status: 400 });
     }
 
+    const existing = await prisma.sponsorAd.findUnique({ where: { id: adId } });
+    if (!existing) {
+      return NextResponse.json({ error: "Iklan sponsor tidak ditemukan" }, { status: 404 });
+    }
+
+    if (
+      parsed.data.status === "AKTIF" &&
+      (existing.status === "MENUNGGU" || existing.status === "DITOLAK")
+    ) {
+      return NextResponse.json(
+        {
+          error:
+            "Pengajuan iklan web harus disetujui lewat halaman Verifikasi Bayar QR agar pembayaran ikut tercatat",
+        },
+        { status: 400 }
+      );
+    }
+
+    const now = new Date();
+    const needsWindow =
+      parsed.data.status === "AKTIF" && (!existing.startAt || !existing.endAt || existing.endAt < now);
+    const days = getPackageDurationDays(existing.packageTier as BoostOrSponsorTier);
+
     await prisma.sponsorAd.update({
       where: { id: adId },
-      data: parsed.data,
+      data: {
+        ...parsed.data,
+        ...(needsWindow
+          ? {
+              startAt: existing.startAt || now,
+              endAt: new Date(now.getTime() + days * 86400000),
+            }
+          : {}),
+      },
     });
     return NextResponse.json({ ok: true });
   } catch (err) {
