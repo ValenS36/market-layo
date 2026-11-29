@@ -6,6 +6,7 @@ import { ArrowLeft, Flag, Send } from "lucide-react";
 import { formatRupiah } from "@/lib/format";
 import { BrutalBadge } from "@/components/ui/BrutalBadge";
 import { BrutalButton } from "@/components/ui/BrutalButton";
+import { ReportModal } from "@/components/modals/ReportModal";
 
 export interface ChatMessageItem {
   id: string;
@@ -37,6 +38,7 @@ export function ChatRoomClient({
   const [messages, setMessages] = useState<ChatMessageItem[]>(initialMessages);
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
   const quickReplies =
@@ -112,13 +114,22 @@ export function ChatRoomClient({
             </p>
           </div>
         </div>
-        <Link
-          href={`/chat/${roomId}?report=1`}
-          className="inline-flex min-h-[44px] items-center gap-1 border-2 border-black bg-[#FF6B6B] px-2.5 text-xs font-bold"
+        <button
+          type="button"
+          onClick={() => setReportOpen(true)}
+          className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 border-2 border-black bg-[#FF6B6B] px-2.5 text-xs font-bold"
         >
           <Flag className="h-3.5 w-3.5" /> Lapor
-        </Link>
+        </button>
       </div>
+
+      <ReportModal
+        open={reportOpen}
+        onClose={() => setReportOpen(false)}
+        targetType="CHAT_ROOM"
+        targetId={roomId}
+        targetLabel={`Percakapan dengan ${peerName}`}
+      />
 
       {/* Product / DICARI Context Ribbon */}
       <div className="flex items-center justify-between gap-3 border-b-2 border-black bg-[#F4F1E8] px-3 py-2.5 md:px-4">

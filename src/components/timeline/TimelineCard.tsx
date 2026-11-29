@@ -7,6 +7,7 @@ import { BadgeCheck, Flag, MapPin, MessageSquare } from "lucide-react";
 import { BrutalBadge } from "@/components/ui/BrutalBadge";
 import { BrutalButton } from "@/components/ui/BrutalButton";
 import { BrutalCard } from "@/components/ui/BrutalCard";
+import { ReportModal } from "@/components/modals/ReportModal";
 import { formatRelativeTimeId, formatRupiah } from "@/lib/format";
 
 export interface TimelineCardItem {
@@ -39,6 +40,7 @@ export function TimelineCard({
 }) {
   const router = useRouter();
   const [chatLoading, setChatLoading] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
 
   const isDijual = item.postType === "DIJUAL";
   const isProductSold = item.product?.status === "TERJUAL";
@@ -158,13 +160,21 @@ export function TimelineCard({
           type="button"
           onClick={() => {
             if (!currentUserId) router.push("/login?next=/linimasa");
-            else router.push(`/linimasa?reportTimeline=${item.id}`);
+            else setReportOpen(true);
           }}
           className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 border-2 border-black bg-white px-2.5 text-xs font-bold text-[#52525B] hover:bg-[#FF6B6B] hover:text-black"
         >
           <Flag className="h-3.5 w-3.5" /> Lapor
         </button>
       </div>
+
+      <ReportModal
+        open={reportOpen}
+        onClose={() => setReportOpen(false)}
+        targetType="TIMELINE"
+        targetId={item.id}
+        targetLabel={item.title}
+      />
     </BrutalCard>
   );
 }

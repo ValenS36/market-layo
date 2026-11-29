@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { MessageSquare, ShoppingBag, Share2, Flag, Check } from "lucide-react";
 import { BrutalButton } from "@/components/ui/BrutalButton";
 import { P2PPaymentModal } from "@/components/modals/P2PPaymentModal";
+import { ReportModal } from "@/components/modals/ReportModal";
 
 export function ProductDetailActions({
   productId,
@@ -31,7 +32,7 @@ export function ProductDetailActions({
   const [p2pOpen, setP2pOpen] = useState(false);
   const [chatLoading, setChatLoading] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [reportNotice, setReportNotice] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
 
   async function handleChatSeller() {
     if (!isLoggedIn) {
@@ -126,20 +127,13 @@ export function ProductDetailActions({
                 router.push(`/login?next=${encodeURIComponent(`/barang/${productSlug}`)}`);
                 return;
               }
-              setReportNotice(true);
+              setReportOpen(true);
             }}
           >
             <Flag className="h-3.5 w-3.5" />
             Lapor Postingan
           </BrutalButton>
         </div>
-
-        {reportNotice && (
-          <div className="border-2 border-black bg-[#FFD23F] p-3 text-xs font-bold">
-            Modal pelaporan lengkap akan terbuka — gunakan Task 10 atau kirim laporan langsung di
-            API /api/reports.
-          </div>
-        )}
       </div>
 
       <P2PPaymentModal
@@ -150,6 +144,14 @@ export function ProductDetailActions({
         price={price}
         sellerName={sellerName}
         sellerQrisUrl={sellerQrisUrl}
+      />
+
+      <ReportModal
+        open={reportOpen}
+        onClose={() => setReportOpen(false)}
+        targetType="PRODUCT"
+        targetId={productId}
+        targetLabel={productTitle}
       />
     </>
   );
