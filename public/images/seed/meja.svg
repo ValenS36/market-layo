@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#F4F1E8"/>
+  <rect x="80" y="210" width="440" height="50" fill="#FFA552" stroke="#000000" stroke-width="10"/>
+  <rect x="110" y="260" width="40" height="210" fill="#000000"/>
+  <rect x="450" y="260" width="40" height="210" fill="#000000"/>
+  <rect x="150" y="140" width="300" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="8"/>
+  <text x="300" y="185" text-anchor="middle" font-family="monospace" font-size="26" font-weight="bold" fill="#000000">MEJA BELAJAR KOS</text>
+</svg>

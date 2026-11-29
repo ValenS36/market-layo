@@ -1,0 +1,426 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum SellerVerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ProductCondition {
+  BARU
+  BEKAS_90
+  BEKAS_80
+  BEKAS_MINUS
+}
+
+enum ProductStatus {
+  TERSEDIA
+  TERJUAL
+  DITUTUP
+  DIHAPUS
+}
+
+enum TimelinePostType {
+  DIJUAL
+  DICARI
+}
+
+enum TimelineStatus {
+  AKTIF
+  DITUTUP
+  DIHAPUS
+}
+
+enum P2PPaymentMethod {
+  COD
+  QR_PENJUAL
+}
+
+enum P2PStatus {
+  MENUNGGU_COD
+  MENUNGGU_KONFIRMASI
+  TERJUAL
+  DIBATALKAN
+}
+
+enum ReportTargetType {
+  PRODUCT
+  TIMELINE
+  CHAT_ROOM
+}
+
+enum ReportStatus {
+  BARU
+  DIHAPUS
+  DIABAIKAN
+}
+
+enum ServiceType {
+  BOOST
+  IKLAN_SPONSOR
+  LENCANA
+}
+
+enum PackageTier {
+  W1
+  M1
+  M3
+  ONE_TIME
+}
+
+enum PaymentVerifyStatus {
+  MENUNGGU_VERIFIKASI
+  DISETUJUI
+  DITOLAK
+}
+
+enum PromotionStatus {
+  MENUNGGU
+  AKTIF
+  KADALUARSA
+  DITOLAK
+}
+
+enum AdPlacement {
+  BERANDA
+  LINIMASA
+  KEDUANYA
+}
+
+enum AdSubmissionSource {
+  WA_ADMIN
+  WEB_FORM
+}
+
+enum AdStatus {
+  MENUNGGU
+  AKTIF
+  KADALUARSA
+  NONAKTIF
+  DITOLAK
+}
+
+enum BadgeStatus {
+  MENUNGGU
+  DISETUJUI
+  DITOLAK
+  DICABUT
+}
+
+model User {
+  id                String    @id @default(cuid())
+  fullName          String
+  email             String    @unique
+  passwordHash      String
+  avatarUrl         String?
+  defaultLocationId String?
+  defaultLocation   Location? @relation(fields: [defaultLocationId], references: [id], onDelete: SetNull)
+  role              Role      @default(USER)
+  isSeller          Boolean   @default(false)
+  isActive          Boolean   @default(true)
+  resetTokenHash    String?
+  resetTokenExpiresAt DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  sellerProfile        SellerProfile?
+  products             Product[]
+  timelinePosts        TimelinePost[]
+  buyerChatRooms       ChatRoom[]        @relation("ChatBuyer")
+  sellerChatRooms      ChatRoom[]        @relation("ChatSeller")
+  sentMessages         ChatMessage[]
+  buyerTransactions    P2PTransaction[]  @relation("P2PBuyer")
+  sellerTransactions   P2PTransaction[]  @relation("P2PSeller")
+  submittedReports     PostReport[]      @relation("Reporter")
+  reviewedReports      PostReport[]      @relation("ReportReviewer")
+  servicePayments      ServicePayment[]  @relation("PaymentUser")
+  verifiedPayments     ServicePayment[]  @relation("PaymentVerifier")
+  postPromotions       PostPromotion[]
+  sponsorAds           SponsorAd[]
+  badgeApplications    BadgeApplication[]
+  verifiedSellers      SellerProfile[]   @relation("SellerVerifier")
+}
+
+model SellerProfile {
+  id                 String                   @id @default(cuid())
+  userId             String                   @unique
+  user               User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  displayName        String
+  codAreaNote        String
+  identityDocPath    String?
+  verificationStatus SellerVerificationStatus @default(PENDING)
+  rejectionReason    String?
+  qrisImageUrl       String?
+  hasPaidBadge       Boolean                  @default(false)
+  badgeGrantedAt     DateTime?
+  verifiedById       String?
+  verifiedBy         User?                    @relation("SellerVerifier", fields: [verifiedById], references: [id], onDelete: SetNull)
+  verifiedAt         DateTime?
+  createdAt          DateTime                 @default(now())
+  updatedAt          DateTime                 @updatedAt
+
+  badgeApplications BadgeApplication[]
+}
+
+model Category {
+  id            String         @id @default(cuid())
+  name          String
+  slug          String         @unique
+  sortOrder     Int            @default(0)
+  products      Product[]
+  timelinePosts TimelinePost[]
+}
+
+model Location {
+  id            String         @id @default(cuid())
+  name          String
+  slug          String         @unique
+  sortOrder     Int            @default(0)
+  users         User[]
+  products      Product[]
+  timelinePosts TimelinePost[]
+}
+
+model Product {
+  id            String           @id @default(cuid())
+  userId        String
+  user          User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title         String
+  slug          String           @unique
+  description   String           @db.Text
+  price         Int
+  categoryId    String
+  category      Category         @relation(fields: [categoryId], references: [id])
+  locationId    String
+  location      Location         @relation(fields: [locationId], references: [id])
+  condition     ProductCondition
+  status        ProductStatus    @default(TERSEDIA)
+  isPromoted    Boolean          @default(false)
+  promotedUntil DateTime?
+  viewCount     Int              @default(0)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  images          ProductImage[]
+  views           ProductView[]
+  timelinePosts   TimelinePost[]
+  chatRooms       ChatRoom[]
+  p2pTransactions P2PTransaction[]
+  reports         PostReport[]
+  promotions      PostPromotion[]
+
+  @@index([status, isPromoted, createdAt])
+  @@index([categoryId, locationId, condition, price])
+  @@index([userId, status])
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  imageUrl  String
+  sortOrder Int     @default(0)
+
+  @@index([productId, sortOrder])
+}
+
+model ProductView {
+  id         String   @id @default(cuid())
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  viewerKey  String
+  viewedDate String
+  createdAt  DateTime @default(now())
+
+  @@unique([productId, viewerKey, viewedDate])
+  @@index([productId, viewedDate])
+}
+
+model TimelinePost {
+  id             String           @id @default(cuid())
+  userId         String
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  postType       TimelinePostType
+  productId      String?
+  product        Product?         @relation(fields: [productId], references: [id], onDelete: SetNull)
+  title          String
+  description    String           @db.Text
+  budgetEstimate Int?
+  categoryId     String
+  category       Category         @relation(fields: [categoryId], references: [id])
+  locationId     String
+  location       Location         @relation(fields: [locationId], references: [id])
+  status         TimelineStatus   @default(AKTIF)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  chatRooms ChatRoom[]
+  reports   PostReport[]
+
+  @@index([status, postType, createdAt])
+  @@index([productId, status])
+}
+
+model ChatRoom {
+  id             String        @id @default(cuid())
+  roomKey        String        @unique
+  productId      String?
+  product        Product?      @relation(fields: [productId], references: [id], onDelete: SetNull)
+  timelinePostId String?
+  timelinePost   TimelinePost? @relation(fields: [timelinePostId], references: [id], onDelete: SetNull)
+  buyerId        String
+  buyer          User          @relation("ChatBuyer", fields: [buyerId], references: [id], onDelete: Cascade)
+  sellerId       String
+  seller         User          @relation("ChatSeller", fields: [sellerId], references: [id], onDelete: Cascade)
+  lastMessage    String?       @db.Text
+  lastMessageAt  DateTime      @default(now())
+  createdAt      DateTime      @default(now())
+
+  messages ChatMessage[]
+  reports  PostReport[]
+
+  @@index([buyerId, lastMessageAt])
+  @@index([sellerId, lastMessageAt])
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  roomId    String
+  room      ChatRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  senderId  String
+  sender    User     @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  body      String   @db.Text
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([roomId, createdAt])
+}
+
+model P2PTransaction {
+  id               String           @id @default(cuid())
+  productId        String
+  product          Product          @relation(fields: [productId], references: [id], onDelete: Cascade)
+  buyerId          String
+  buyer            User             @relation("P2PBuyer", fields: [buyerId], references: [id], onDelete: Cascade)
+  sellerId         String
+  seller           User             @relation("P2PSeller", fields: [sellerId], references: [id], onDelete: Cascade)
+  paymentMethod    P2PPaymentMethod
+  proofStoragePath String?
+  buyerNote        String?          @db.Text
+  paymentStatus    P2PStatus
+  confirmedAt      DateTime?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([sellerId, paymentStatus])
+  @@index([buyerId, createdAt])
+  @@index([productId, paymentStatus])
+}
+
+model PostReport {
+  id             String           @id @default(cuid())
+  targetType     ReportTargetType
+  productId      String?
+  product        Product?         @relation(fields: [productId], references: [id], onDelete: SetNull)
+  timelinePostId String?
+  timelinePost   TimelinePost?    @relation(fields: [timelinePostId], references: [id], onDelete: SetNull)
+  chatRoomId     String?
+  chatRoom       ChatRoom?        @relation(fields: [chatRoomId], references: [id], onDelete: SetNull)
+  reporterId     String
+  reporter       User             @relation("Reporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  reason         String
+  detail         String?          @db.Text
+  status         ReportStatus     @default(BARU)
+  reviewedById   String?
+  reviewedBy     User?            @relation("ReportReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt     DateTime?
+  createdAt      DateTime         @default(now())
+
+  @@index([status, createdAt])
+}
+
+model ServicePayment {
+  id               String              @id @default(cuid())
+  userId           String
+  user             User                @relation("PaymentUser", fields: [userId], references: [id], onDelete: Cascade)
+  serviceType      ServiceType
+  packageTier      PackageTier
+  amount           Int
+  proofStoragePath String
+  status           PaymentVerifyStatus @default(MENUNGGU_VERIFIKASI)
+  adminNote        String?             @db.Text
+  verifiedById     String?
+  verifiedBy       User?               @relation("PaymentVerifier", fields: [verifiedById], references: [id], onDelete: SetNull)
+  verifiedAt       DateTime?
+  createdAt        DateTime            @default(now())
+
+  postPromotion    PostPromotion?
+  sponsorAd        SponsorAd?
+  badgeApplication BadgeApplication?
+
+  @@index([status, createdAt])
+}
+
+model PostPromotion {
+  id               String          @id @default(cuid())
+  productId        String
+  product          Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId           String
+  user             User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  servicePaymentId String          @unique
+  servicePayment   ServicePayment  @relation(fields: [servicePaymentId], references: [id], onDelete: Cascade)
+  packageTier      PackageTier
+  startAt          DateTime?
+  endAt            DateTime?
+  status           PromotionStatus @default(MENUNGGU)
+  createdAt        DateTime        @default(now())
+}
+
+model SponsorAd {
+  id               String             @id @default(cuid())
+  userId           String?
+  user             User?              @relation(fields: [userId], references: [id], onDelete: SetNull)
+  servicePaymentId String?            @unique
+  servicePayment   ServicePayment?    @relation(fields: [servicePaymentId], references: [id], onDelete: SetNull)
+  businessName     String
+  businessType     String
+  packageTier      PackageTier
+  placement        AdPlacement        @default(KEDUANYA)
+  submissionSource AdSubmissionSource @default(WEB_FORM)
+  bannerImageUrl   String
+  targetUrl        String
+  rotationWeight   Int                @default(1)
+  startAt          DateTime?
+  endAt            DateTime?
+  status           AdStatus           @default(MENUNGGU)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  @@index([status, placement, endAt])
+}
+
+model BadgeApplication {
+  id               String         @id @default(cuid())
+  sellerProfileId  String
+  sellerProfile    SellerProfile  @relation(fields: [sellerProfileId], references: [id], onDelete: Cascade)
+  userId           String
+  user             User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  servicePaymentId String         @unique
+  servicePayment   ServicePayment @relation(fields: [servicePaymentId], references: [id], onDelete: Cascade)
+  status           BadgeStatus    @default(MENUNGGU)
+  adminNote        String?        @db.Text
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}

@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ml-bg: #FFFDF5;
+  --color-ml-card: #FFFFFF;
+  --color-ml-ink: #000000;
+  --color-ml-dark: #111111;
+  --color-ml-muted: #52525B;
+  --color-ml-yellow: #FFD23F;
+  --color-ml-mint: #88D498;
+  --color-ml-orange: #FFA552;
+  --color-ml-sky: #74B9FF;
+  --color-ml-lavender: #C4B5FD;
+  --color-ml-coral: #FF6B6B;
+  --color-ml-concrete: #D4D4D8;
+  --color-ml-soft: #F4F1E8;
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #FFFDF5;
+    color: #000000;
+    font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+.brutal-shadow-sm {
+  box-shadow: 3px 3px 0px #000000;
+}
+
+.brutal-shadow-md {
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.brutal-shadow-lg {
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.brutal-press:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}

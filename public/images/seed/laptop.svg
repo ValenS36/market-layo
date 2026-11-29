@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#FFFDF5"/>
+  <rect x="110" y="130" width="380" height="230" fill="#74B9FF" stroke="#000000" stroke-width="10"/>
+  <rect x="135" y="155" width="330" height="180" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
+  <polygon points="75,375 525,375 565,445 35,445" fill="#D4D4D8" stroke="#000000" stroke-width="10"/>
+  <text x="300" y="255" text-anchor="middle" font-family="monospace" font-size="30" font-weight="bold" fill="#000000">THINKPAD X280</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="440" viewBox="0 0 400 440">
+  <rect width="400" height="440" fill="#FFFDF5" stroke="#000000" stroke-width="6"/>
+  <rect x="20" y="20" width="360" height="64" fill="#FFD23F" stroke="#000000" stroke-width="4"/>
+  <text x="200" y="59" text-anchor="middle" font-family="monospace" font-size="22" font-weight="bold" fill="#000000">QRIS MARKETLAYO</text>
+  <rect x="60" y="108" width="280" height="240" fill="#FFFFFF" stroke="#000000" stroke-width="4"/>
+  <g fill="#000000">
+    <rect x="84" y="132" width="60" height="60"/>
+    <rect x="96" y="144" width="36" height="36" fill="#FFFFFF"/>
+    <rect x="106" y="154" width="16" height="16"/>
+    <rect x="256" y="132" width="60" height="60"/>
+    <rect x="268" y="144" width="36" height="36" fill="#FFFFFF"/>
+    <rect x="278" y="154" width="16" height="16"/>
+    <rect x="84" y="264" width="60" height="60"/>
+    <rect x="96" y="276" width="36" height="36" fill="#FFFFFF"/>
+    <rect x="106" y="286" width="16" height="16"/>
+    <rect x="164" y="140" width="24" height="24"/>
+    <rect x="204" y="140" width="32" height="16"/>
+    <rect x="164" y="180" width="48" height="24"/>
+    <rect x="224" y="188" width="20" height="40"/>
+    <rect x="100" y="212" width="44" height="28"/>
+    <rect x="160" y="220" width="40" height="40"/>
+    <rect x="216" y="244" width="60" height="24"/>
+    <rect x="168" y="280" width="44" height="40"/>
+    <rect x="232" y="284" width="48" height="36"/>
+    <rect x="288" y="212" width="28" height="44"/>
+  </g>
+  <text x="200" y="382" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#000000">NMID: ID102026MARKETLAYO</text>
+  <text x="200" y="408" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#52525B">Jasa Platform (Boost / Sponsor / Lencana)</text>
+</svg>
