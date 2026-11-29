@@ -50,7 +50,7 @@ export default async function SellerAnalyticsPage() {
     price: p.price,
     status: p.status,
     isPromoted: isBoostCurrentlyActive(p),
-    thumbnailUrl: p.images[0]?.imageUrl || "/images/seed/kasur.svg",
+    thumbnailUrl: p.images[0]?.imageUrl || "/images/seed/kasur-1.jpg",
   }));
 
   const mappedTxs = completedTxs.map((t) => ({

@@ -15,6 +15,8 @@ import {
 } from "recharts";
 import type { SellerAnalyticsSummary } from "@/lib/services/analytics";
 import { formatRupiah } from "@/lib/format";
+import { AnimatedNumber } from "@/components/motion/AnimatedNumber";
+import { StaggerGrid } from "@/components/motion/StaggerGrid";
 import { BrutalBadge } from "@/components/ui/BrutalBadge";
 import { BrutalButton } from "@/components/ui/BrutalButton";
 import { BrutalCard } from "@/components/ui/BrutalCard";
@@ -86,13 +88,15 @@ export function SellerAnalyticsClient({
       </div>
 
       {/* 4 Colored Neo-Brutalism KPI Cards */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 md:gap-4">
+      <StaggerGrid animKey="seller-analytics-kpi" className="grid grid-cols-2 gap-3 lg:grid-cols-4 md:gap-4">
         <div className="border-2 md:border-[2.5px] border-black bg-[#C4B5FD] p-4 brutal-shadow-sm md:brutal-shadow-md">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase">TOTAL DILIHAT</span>
             <Eye className="h-4 w-4" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold md:text-3xl">{current.kpi.totalViews}</p>
+          <p className="mt-2 font-mono text-2xl font-bold md:text-3xl">
+            <AnimatedNumber value={current.kpi.totalViews} />
+          </p>
           <p className="mt-1 text-xs text-[#111111]">Pengunjung unik {range} hari</p>
         </div>
 
@@ -101,7 +105,9 @@ export function SellerAnalyticsClient({
             <span className="text-[11px] font-bold uppercase">MINAT CHAT</span>
             <MessageSquare className="h-4 w-4" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold md:text-3xl">{current.kpi.totalChats}</p>
+          <p className="mt-2 font-mono text-2xl font-bold md:text-3xl">
+            <AnimatedNumber value={current.kpi.totalChats} />
+          </p>
           <p className="mt-1 text-xs text-[#111111]">Ruang negosiasi dibuka</p>
         </div>
 
@@ -111,7 +117,7 @@ export function SellerAnalyticsClient({
             <ShoppingBag className="h-4 w-4" />
           </div>
           <p className="mt-2 font-mono text-2xl font-bold md:text-3xl">
-            {current.kpi.completedSales}
+            <AnimatedNumber value={current.kpi.completedSales} />
           </p>
           <p className="mt-1 text-xs text-[#111111]">Transaksi dikonfirmasi</p>
         </div>
@@ -122,11 +128,11 @@ export function SellerAnalyticsClient({
             <TrendingUp className="h-4 w-4" />
           </div>
           <p className="mt-2 font-mono text-xl font-bold md:text-2xl">
-            {formatRupiah(current.kpi.estimatedRevenue)}
+            <AnimatedNumber value={current.kpi.estimatedRevenue} format="rupiah" />
           </p>
           <p className="mt-1 text-xs text-[#111111]">Dari barang terkonfirmasi</p>
         </div>
-      </div>
+      </StaggerGrid>
 
       {/* Neo-Brutalism Trend Chart */}
       <BrutalCard className="p-5">
@@ -189,7 +195,7 @@ export function SellerAnalyticsClient({
                   <td className="p-2.5">
                     <div className="flex items-center gap-2.5">
                       <img
-                        src={p.thumbnailUrl || "/images/seed/kasur.svg"}
+                        src={p.thumbnailUrl || "/images/seed/kasur-1.jpg"}
                         alt={p.title}
                         className="h-11 w-11 shrink-0 border-2 border-black object-cover"
                       />

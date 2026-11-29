@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { pickRotatingSponsors } from "@/lib/sponsor-rotation";
+import { pickRotatingSponsors, stepCarouselIndex } from "@/lib/sponsor-rotation";
 import { buildCatalogWhere, buildCatalogOrderBy } from "@/lib/services/catalog";
 
 describe("Sponsor Rotation (>=7 Partners) & 4-Criteria Catalog Filter", () => {
@@ -30,5 +30,14 @@ describe("Sponsor Rotation (>=7 Partners) & 4-Criteria Catalog Filter", () => {
     expect(where.price).toEqual({ gte: 100000, lte: 500000 });
     const order = buildCatalogOrderBy("terpromosi");
     expect(order[0]).toEqual({ isPromoted: "desc" });
+  });
+
+  it("wraps horizontal SponsorCarousel indices cleanly forward and backward", () => {
+    expect(stepCarouselIndex(0, 7, 1)).toBe(1);
+    expect(stepCarouselIndex(6, 7, 1)).toBe(0);
+    expect(stepCarouselIndex(0, 7, -1)).toBe(6);
+    expect(stepCarouselIndex(1, 7, -3)).toBe(5);
+    expect(stepCarouselIndex(0, 1, 1)).toBe(0);
+    expect(stepCarouselIndex(2, 0, 1)).toBe(0);
   });
 });

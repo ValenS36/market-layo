@@ -9,8 +9,9 @@ import {
 } from "@/lib/services/catalog";
 import { AppShell } from "@/components/layout/AppShell";
 import { ProductCard, type ProductCardData } from "@/components/catalog/ProductCard";
-import { SponsorBanner } from "@/components/catalog/SponsorBanner";
+import { SponsorCarousel } from "@/components/catalog/SponsorCarousel";
 import { HomeFilterBar } from "@/components/catalog/HomeFilterBar";
+import { StaggerGrid } from "@/components/motion/StaggerGrid";
 import { BrutalButton } from "@/components/ui/BrutalButton";
 import { BrutalBadge } from "@/components/ui/BrutalBadge";
 
@@ -38,7 +39,7 @@ function mapProductToCard(p: {
     status: p.status,
     condition: p.condition,
     isPromoted: isBoostCurrentlyActive(p),
-    thumbnailUrl: p.images[0]?.imageUrl || "/images/seed/kasur.svg",
+    thumbnailUrl: p.images[0]?.imageUrl || "/images/seed/kasur-1.jpg",
     locationName: p.location.name,
     categoryName: p.category.name,
     sellerName: p.user.sellerProfile?.displayName || p.user.fullName,
@@ -113,13 +114,14 @@ export default async function HomePage({
     }),
   ]);
 
-  const featuredSponsor = pickRotatingSponsors(activeSponsors, 1)[0];
+  const rotatedSponsors = pickRotatingSponsors(activeSponsors, activeSponsors.length);
   const hasFilter =
     Boolean(q) ||
     category !== "semua" ||
     location !== "semua" ||
     condition !== "semua" ||
     Boolean(minPrice || maxPrice);
+  const filterKey = `${q || ""}-${category}-${location}-${condition}-${minPrice ?? ""}-${maxPrice ?? ""}-${sort}`;
 
   return (
     <AppShell initialQuery={q || ""}>
@@ -149,7 +151,7 @@ export default async function HomePage({
           </div>
         </section>
 
-        {featuredSponsor && <SponsorBanner ad={featuredSponsor} />}
+        {rotatedSponsors.length > 0 && <SponsorCarousel ads={rotatedSponsors} />}
 
         <HomeFilterBar
           q={q}
@@ -175,11 +177,11 @@ export default async function HomePage({
                 Promosikan Barangmu →
               </Link>
             </div>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            <StaggerGrid animKey="boost-strip" className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
               {promotedProducts.map((item) => (
                 <ProductCard key={`boost-${item.id}`} item={mapProductToCard(item)} />
               ))}
-            </div>
+            </StaggerGrid>
           </section>
         )}
 
@@ -213,11 +215,11 @@ export default async function HomePage({
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            <StaggerGrid animKey={filterKey} className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
               {products.map((item) => (
                 <ProductCard key={item.id} item={mapProductToCard(item)} />
               ))}
-            </div>
+            </StaggerGrid>
           )}
         </section>
       </div>

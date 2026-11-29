@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { X, Flag, CheckCircle2 } from "lucide-react";
+import { AnimatedModal } from "@/components/motion/AnimatedModal";
 import { BrutalButton } from "@/components/ui/BrutalButton";
 
 const REPORT_REASONS = [
@@ -30,8 +31,6 @@ export function ReportModal({
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  if (!open) return null;
-
   async function submitReport(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
@@ -53,8 +52,13 @@ export function ReportModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-      <div className="w-full max-w-md border-[3px] border-black bg-[#FFFDF5] p-5 brutal-shadow-lg">
+    <AnimatedModal
+      open={open}
+      onClose={onClose}
+      variant="center"
+      containerClassName="w-full max-w-md border-[3px] border-black bg-[#FFFDF5] p-5 brutal-shadow-lg"
+    >
+      <div>
         <div className="flex items-start justify-between gap-2 border-b-2 border-black pb-3">
           <div>
             <span className="border border-black bg-[#FF6B6B] px-2 py-0.5 text-[10px] font-bold uppercase">
@@ -131,6 +135,6 @@ export function ReportModal({
           </form>
         )}
       </div>
-    </div>
+    </AnimatedModal>
   );
 }

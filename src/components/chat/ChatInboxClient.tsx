@@ -51,7 +51,7 @@ export function ChatInboxClient({ rooms }: { rooms: InboxRoomItem[] }) {
               className="flex items-center gap-3 border-2 md:border-[2.5px] border-black bg-white p-3.5 brutal-shadow-sm hover:bg-[#FFFDF5]"
             >
               <img
-                src={room.thumbnailUrl || "/images/seed/kasur.svg"}
+                src={room.thumbnailUrl || "/images/seed/kasur-1.jpg"}
                 alt={room.contextTitle}
                 className="h-16 w-16 shrink-0 border-2 border-black object-cover"
               />

@@ -5,7 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CATEGORIES_MASTER, LOCATIONS_MASTER } from "@/config/master-data";
 import { BrutalButton } from "@/components/ui/BrutalButton";
-import { SponsorBanner, type SponsorBannerItem } from "@/components/catalog/SponsorBanner";
+import { SponsorCarousel } from "@/components/catalog/SponsorCarousel";
+import type { SponsorBannerItem } from "@/components/catalog/SponsorBanner";
+import { StaggerGrid } from "@/components/motion/StaggerGrid";
+import { popElement } from "@/lib/motion";
 import { TimelineCard, type TimelineCardItem } from "./TimelineCard";
 
 export function TimelineFeed({
@@ -56,8 +59,11 @@ export function TimelineFeed({
             <button
               key={tab.key}
               type="button"
-              onClick={() => updateQuery({ type: tab.key })}
-              className={`min-h-[44px] cursor-pointer border-r-2 last:border-r-0 border-black text-xs font-bold uppercase ${
+              onClick={(e) => {
+                popElement(e.currentTarget);
+                updateQuery({ type: tab.key });
+              }}
+              className={`min-h-[44px] cursor-pointer border-r-2 last:border-r-0 border-black text-xs font-bold uppercase brutal-interactive brutal-press ${
                 activeType === tab.key ? tab.bg : "bg-white hover:bg-[#F4F1E8]"
               }`}
             >
@@ -111,7 +117,10 @@ export function TimelineFeed({
         </Link>
       </div>
 
-      {/* Feed + Sponsor every 5 items */}
+      {/* Rotating Horizontal Sponsor Carousel */}
+      {sponsors.length > 0 && <SponsorCarousel ads={sponsors} compact />}
+
+      {/* Feed */}
       {posts.length === 0 ? (
         <div className="border-2 border-black bg-white p-8 text-center brutal-shadow-sm">
           <p className="font-display text-base font-bold">Belum ada postingan pada filter ini.</p>
@@ -120,21 +129,14 @@ export function TimelineFeed({
           </p>
         </div>
       ) : (
-        <div className="space-y-4">
-          {posts.map((post, idx) => {
-            const showSponsorAfter = (idx + 1) % 5 === 0 && sponsors.length > 0;
-            const ad = showSponsorAfter
-              ? sponsors[Math.floor(idx / 5) % sponsors.length]
-              : null;
-
-            return (
-              <React.Fragment key={post.id}>
-                <TimelineCard item={post} currentUserId={currentUserId} />
-                {ad && <SponsorBanner ad={ad} compact />}
-              </React.Fragment>
-            );
-          })}
-        </div>
+        <StaggerGrid
+          animKey={`${activeType}-${activeCategory}-${activeLocation}`}
+          className="space-y-4"
+        >
+          {posts.map((post) => (
+            <TimelineCard key={post.id} item={post} currentUserId={currentUserId} />
+          ))}
+        </StaggerGrid>
       )}
     </div>
   );

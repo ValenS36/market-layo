@@ -83,7 +83,7 @@ export default async function LinimasaPage({
           slug: row.product.slug,
           price: row.product.price,
           status: row.product.status,
-          thumbnailUrl: row.product.images[0]?.imageUrl || "/images/seed/kasur.svg",
+          thumbnailUrl: row.product.images[0]?.imageUrl || "/images/seed/kasur-1.jpg",
         }
       : null,
   }));

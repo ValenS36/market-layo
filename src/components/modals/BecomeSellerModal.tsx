@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { X, ShieldCheck, Clock } from "lucide-react";
+import { AnimatedModal } from "@/components/motion/AnimatedModal";
 import { BrutalButton } from "@/components/ui/BrutalButton";
 
 export function BecomeSellerModal({
@@ -14,11 +15,14 @@ export function BecomeSellerModal({
   onClose: () => void;
   verificationStatus?: "PENDING" | "APPROVED" | "REJECTED" | null;
 }) {
-  if (!open) return null;
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-      <div className="w-full max-w-md border-[3px] border-black bg-[#FFFDF5] p-6 brutal-shadow-lg">
+    <AnimatedModal
+      open={open}
+      onClose={onClose}
+      variant="center"
+      containerClassName="w-full max-w-md border-[3px] border-black bg-[#FFFDF5] p-6 brutal-shadow-lg"
+    >
+      <div>
         <div className="flex items-start justify-between gap-2 border-b-2 border-black pb-3">
           <div>
             <span className="border border-black bg-[#C4B5FD] px-2 py-0.5 text-[10px] font-bold uppercase">
@@ -80,6 +84,6 @@ export function BecomeSellerModal({
           </Link>
         </div>
       </div>
-    </div>
+    </AnimatedModal>
   );
 }

@@ -60,7 +60,7 @@ export default async function BarangSayaPage() {
     price: p.price,
     status: p.status,
     isPromoted: isBoostCurrentlyActive(p),
-    thumbnailUrl: p.images[0]?.imageUrl || "/images/seed/kasur.svg",
+    thumbnailUrl: p.images[0]?.imageUrl || "/images/seed/kasur-1.jpg",
     locationName: p.location.name,
     categoryName: p.category.name,
   }));

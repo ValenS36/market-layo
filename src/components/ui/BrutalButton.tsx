@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { popElement } from "@/lib/motion";
 
 type Variant = "yellow" | "white" | "mint" | "orange" | "sky" | "lavender" | "coral" | "concrete";
 
@@ -26,6 +29,7 @@ export function BrutalButton({
   className = "",
   children,
   disabled,
+  onClick,
   ...props
 }: BrutalButtonProps) {
   const effectiveVariant = disabled ? "concrete" : variant;
@@ -39,8 +43,12 @@ export function BrutalButton({
   return (
     <button
       disabled={disabled}
-      className={`inline-flex items-center justify-center gap-2 border-2 md:border-[2.5px] border-black font-bold font-display transition-transform ${
-        disabled ? "" : "brutal-shadow-sm md:brutal-shadow-md brutal-press cursor-pointer"
+      onClick={(e) => {
+        if (!disabled) popElement(e.currentTarget);
+        onClick?.(e);
+      }}
+      className={`inline-flex items-center justify-center gap-2 border-2 md:border-[2.5px] border-black font-bold font-display ${
+        disabled ? "" : "brutal-shadow-sm md:brutal-shadow-md brutal-interactive brutal-hover-lift brutal-press cursor-pointer"
       } ${VARIANT_CLASSES[effectiveVariant]} ${sizeClass} ${fullWidth ? "w-full" : ""} ${className}`}
       {...props}
     >

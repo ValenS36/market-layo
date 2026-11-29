@@ -1,3 +1,8 @@
+export function stepCarouselIndex(current: number, total: number, delta: number): number {
+  if (total <= 0) return 0;
+  return (((current + delta) % total) + total) % total;
+}
+
 export function pickRotatingSponsors<T extends { id: string; rotationWeight: number }>(
   ads: T[],
   count: number,

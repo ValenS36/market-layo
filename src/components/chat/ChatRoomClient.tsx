@@ -3,7 +3,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Flag, Send } from "lucide-react";
+import { animate } from "animejs";
 import { formatRupiah } from "@/lib/format";
+import { popElement, prefersReducedMotion } from "@/lib/motion";
 import { BrutalBadge } from "@/components/ui/BrutalBadge";
 import { BrutalButton } from "@/components/ui/BrutalButton";
 import { ReportModal } from "@/components/modals/ReportModal";
@@ -40,6 +42,8 @@ export function ChatRoomClient({
   const [sending, setSending] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
   const bottomRef = useRef<HTMLDivElement | null>(null);
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const prevCountRef = useRef<number>(initialMessages.length);
 
   const quickReplies =
     contextBanner.type === "DIJUAL"
@@ -48,6 +52,19 @@ export function ChatRoomClient({
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (messages.length > prevCountRef.current && listRef.current && !prefersReducedMotion()) {
+      const bubbles = listRef.current.querySelectorAll("[data-msg-row]");
+      const lastBubble = bubbles[bubbles.length - 1] as HTMLElement | undefined;
+      if (lastBubble) {
+        animate(lastBubble, {
+          y: [10, 0],
+          opacity: [0, 1],
+          duration: 220,
+          ease: "outQuad",
+        });
+      }
+    }
+    prevCountRef.current = messages.length;
   }, [messages.length]);
 
   useEffect(() => {
@@ -165,7 +182,7 @@ export function ChatRoomClient({
       </div>
 
       {/* Messages Area */}
-      <div className="flex-1 space-y-2.5 overflow-y-auto bg-[#FFFDF5] p-3 md:p-4">
+      <div ref={listRef} className="flex-1 space-y-2.5 overflow-y-auto bg-[#FFFDF5] p-3 md:p-4">
         {messages.length === 0 ? (
           <p className="mt-8 text-center text-xs font-bold text-[#52525B]">
             Mulai percakapan dengan mengirim pesan atau pilih saran cepat di bawah.
@@ -174,7 +191,11 @@ export function ChatRoomClient({
           messages.map((m) => {
             const isMine = m.senderId === currentUserId;
             return (
-              <div key={m.id} className={`flex ${isMine ? "justify-end" : "justify-start"}`}>
+              <div
+                key={m.id}
+                data-msg-row
+                className={`flex ${isMine ? "justify-end" : "justify-start"}`}
+              >
                 <div
                   className={`max-w-[80%] border-2 border-black px-3.5 py-2 text-sm brutal-shadow-sm ${
                     isMine ? "bg-[#74B9FF]" : "bg-white"
@@ -201,8 +222,11 @@ export function ChatRoomClient({
           <button
             key={chip}
             type="button"
-            onClick={() => sendMessage(chip)}
-            className="min-h-[36px] shrink-0 cursor-pointer border-2 border-black bg-[#F4F1E8] px-3 text-xs font-bold hover:bg-[#FFD23F]"
+            onClick={(e) => {
+              popElement(e.currentTarget);
+              sendMessage(chip);
+            }}
+            className="min-h-[36px] shrink-0 cursor-pointer border-2 border-black bg-[#F4F1E8] px-3 text-xs font-bold hover:bg-[#FFD23F] brutal-interactive brutal-press"
           >
             {chip}
           </button>

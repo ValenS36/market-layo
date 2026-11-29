@@ -1,23 +1,48 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, Newspaper, PlusCircle, MessageSquare, User } from "lucide-react";
+import { animate, createScope, spring } from "animejs";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export function MobileBottomNav({ unreadChatCount = 0 }: { unreadChatCount?: number }) {
   const pathname = usePathname();
+  const navRef = useRef<HTMLElement>(null);
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav || prefersReducedMotion()) return;
+
+    const scope = createScope({ root: navRef }).add(() => {
+      const activeIcon = nav.querySelector("[data-tab-active='true'] svg");
+      if (activeIcon) {
+        animate(activeIcon, {
+          scale: [0.85, 1.1, 1],
+          duration: 240,
+          ease: spring({ bounce: 0.25, duration: 240 }),
+        });
+      }
+    });
+
+    return () => {
+      scope.revert();
+    };
+  }, [pathname]);
+
   return (
     <nav
+      ref={navRef}
       aria-label="Navigasi Mobile"
       className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-5 border-t-[2.5px] border-black bg-white md:hidden"
     >
       <Link
         href="/"
-        className={`flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-bold ${
+        data-tab-active={isActive("/") ? "true" : "false"}
+        className={`flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-bold brutal-interactive active:scale-95 ${
           isActive("/") ? "bg-[#FFD23F]" : ""
         }`}
       >
@@ -26,7 +51,8 @@ export function MobileBottomNav({ unreadChatCount = 0 }: { unreadChatCount?: num
       </Link>
       <Link
         href="/linimasa"
-        className={`flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-bold ${
+        data-tab-active={isActive("/linimasa") ? "true" : "false"}
+        className={`flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-bold brutal-interactive active:scale-95 ${
           isActive("/linimasa") ? "bg-[#FFD23F]" : ""
         }`}
       >
@@ -35,14 +61,16 @@ export function MobileBottomNav({ unreadChatCount = 0 }: { unreadChatCount?: num
       </Link>
       <Link
         href="/posting/baru"
-        className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 border-x-2 border-black bg-[#FFD23F] text-[11px] font-bold"
+        data-tab-active={isActive("/posting") ? "true" : "false"}
+        className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 border-x-2 border-black bg-[#FFD23F] text-[11px] font-bold brutal-interactive active:scale-95"
       >
         <PlusCircle className="h-5 w-5" />
         <span>Posting</span>
       </Link>
       <Link
         href="/chat"
-        className={`relative flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-bold ${
+        data-tab-active={isActive("/chat") ? "true" : "false"}
+        className={`relative flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-bold brutal-interactive active:scale-95 ${
           isActive("/chat") ? "bg-[#FFD23F]" : ""
         }`}
       >
@@ -58,7 +86,8 @@ export function MobileBottomNav({ unreadChatCount = 0 }: { unreadChatCount?: num
       </Link>
       <Link
         href="/profil"
-        className={`flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-bold ${
+        data-tab-active={isActive("/profil") ? "true" : "false"}
+        className={`flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-bold brutal-interactive active:scale-95 ${
           isActive("/profil") ? "bg-[#FFD23F]" : ""
         }`}
       >

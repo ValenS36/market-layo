@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { X } from "lucide-react";
 import { CATEGORIES_MASTER, CONDITIONS_MASTER, LOCATIONS_MASTER } from "@/config/master-data";
+import { AnimatedModal } from "@/components/motion/AnimatedModal";
 import { BrutalButton } from "@/components/ui/BrutalButton";
 import { BrutalInput } from "@/components/ui/BrutalInput";
 
@@ -34,11 +35,14 @@ export function MobileFilterSheet({
     setDraft(values);
   }, [values, open]);
 
-  if (!open) return null;
-
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 md:items-center md:p-4">
-      <div className="max-h-[90vh] w-full overflow-y-auto border-t-[3px] border-black bg-[#FFFDF5] p-5 md:max-w-lg md:border-[3px] md:brutal-shadow-lg">
+    <AnimatedModal
+      open={open}
+      onClose={onClose}
+      variant="sheet"
+      containerClassName="max-h-[90vh] w-full overflow-y-auto border-t-[3px] border-black bg-[#FFFDF5] p-5 md:max-w-lg md:border-[3px] md:brutal-shadow-lg"
+    >
+      <div>
         <div className="flex items-center justify-between border-b-2 border-black pb-3">
           <h2 className="font-display text-lg font-bold">Filter 4 Kriteria & Urutkan</h2>
           <button
@@ -168,6 +172,6 @@ export function MobileFilterSheet({
           </BrutalButton>
         </div>
       </div>
-    </div>
+    </AnimatedModal>
   );
 }

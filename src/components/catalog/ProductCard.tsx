@@ -26,14 +26,14 @@ export function ProductCard({ item }: { item: ProductCardData }) {
   return (
     <Link
       href={`/barang/${item.slug}`}
-      className="group flex flex-col overflow-hidden border-2 border-black bg-white brutal-shadow-sm md:border-[2.5px] md:brutal-shadow-md transition-transform hover:-translate-y-0.5"
+      className="group flex flex-col overflow-hidden border-2 border-black bg-white brutal-shadow-sm md:border-[2.5px] md:brutal-shadow-md brutal-interactive hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
     >
-      <div className="relative aspect-square w-full border-b-2 border-black bg-[#F4F1E8]">
+      <div className="relative aspect-square w-full overflow-hidden border-b-2 border-black bg-[#F4F1E8]">
         <img
-          src={item.thumbnailUrl || "/images/seed/kasur.svg"}
+          src={item.thumbnailUrl || "/images/seed/kasur-1.jpg"}
           alt={item.title}
           loading="lazy"
-          className={`h-full w-full object-cover ${isSold ? "grayscale opacity-70" : ""}`}
+          className={`h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04] ${isSold ? "grayscale opacity-70" : ""}`}
         />
 
         <div className="absolute left-2 top-2 flex flex-wrap gap-1">

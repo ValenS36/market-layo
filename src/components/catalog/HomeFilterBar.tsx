@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { SlidersHorizontal } from "lucide-react";
 import { CATEGORIES_MASTER, CONDITIONS_MASTER, LOCATIONS_MASTER } from "@/config/master-data";
+import { popElement } from "@/lib/motion";
 import { MobileFilterSheet, type FilterValues } from "./MobileFilterSheet";
 
 export function HomeFilterBar({
@@ -46,8 +47,11 @@ export function HomeFilterBar({
       <div className="flex items-center gap-2 overflow-x-auto pb-1">
         <button
           type="button"
-          onClick={() => pushParams({ ...initialFilters, category: "semua" })}
-          className={`min-h-[44px] shrink-0 cursor-pointer border-2 border-black px-3.5 text-xs font-bold ${
+          onClick={(e) => {
+            popElement(e.currentTarget);
+            pushParams({ ...initialFilters, category: "semua" });
+          }}
+          className={`min-h-[44px] shrink-0 cursor-pointer border-2 border-black px-3.5 text-xs font-bold brutal-interactive brutal-press ${
             initialFilters.category === "semua" ? "bg-[#FFD23F]" : "bg-white hover:bg-[#F4F1E8]"
           }`}
         >
@@ -57,8 +61,11 @@ export function HomeFilterBar({
           <button
             key={cat.slug}
             type="button"
-            onClick={() => pushParams({ ...initialFilters, category: cat.slug })}
-            className={`min-h-[44px] shrink-0 cursor-pointer border-2 border-black px-3.5 text-xs font-bold ${
+            onClick={(e) => {
+              popElement(e.currentTarget);
+              pushParams({ ...initialFilters, category: cat.slug });
+            }}
+            className={`min-h-[44px] shrink-0 cursor-pointer border-2 border-black px-3.5 text-xs font-bold brutal-interactive brutal-press ${
               initialFilters.category === cat.slug
                 ? "bg-[#FFD23F]"
                 : "bg-white hover:bg-[#F4F1E8]"

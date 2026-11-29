@@ -90,7 +90,7 @@ export default async function PublicSellerProfilePage({
                     status: item.status,
                     condition: item.condition,
                     isPromoted: item.isPromoted,
-                    thumbnailUrl: item.images[0]?.imageUrl || "/images/seed/kasur.svg",
+                    thumbnailUrl: item.images[0]?.imageUrl || "/images/seed/kasur-1.jpg",
                     locationName: item.location.name,
                     categoryName: item.category.name,
                     sellerName: displayName,

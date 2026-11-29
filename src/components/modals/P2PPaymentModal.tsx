@@ -1,10 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { X, AlertTriangle, CheckCircle2, Banknote, QrCode } from "lucide-react";
+import { animate } from "animejs";
+import { AnimatedModal } from "@/components/motion/AnimatedModal";
 import { BrutalButton } from "@/components/ui/BrutalButton";
 import { ImageCompressorInput } from "@/components/ui/ImageCompressorInput";
 import { formatRupiah } from "@/lib/format";
+import { popElement, prefersReducedMotion } from "@/lib/motion";
 
 export function P2PPaymentModal({
   open,
@@ -29,8 +32,17 @@ export function P2PPaymentModal({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const successRef = useRef<HTMLDivElement>(null);
 
-  if (!open) return null;
+  useEffect(() => {
+    if (!submitted || !successRef.current || prefersReducedMotion()) return;
+    animate(successRef.current, {
+      scale: [0.95, 1],
+      opacity: [0.3, 1],
+      duration: 260,
+      ease: "outBack(1.2)",
+    });
+  }, [submitted]);
 
   async function submitP2P(e: React.FormEvent) {
     e.preventDefault();
@@ -58,8 +70,13 @@ export function P2PPaymentModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-      <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto border-[3px] border-black bg-[#FFFDF5] p-5 brutal-shadow-lg">
+    <AnimatedModal
+      open={open}
+      onClose={onClose}
+      variant="center"
+      containerClassName="max-h-[92vh] w-full max-w-lg overflow-y-auto border-[3px] border-black bg-[#FFFDF5] p-5 brutal-shadow-lg"
+    >
+      <div>
         <div className="flex items-start justify-between gap-2 border-b-2 border-black pb-3">
           <div>
             <span className="border border-black bg-[#FFD23F] px-2 py-0.5 text-[10px] font-bold uppercase">
@@ -83,7 +100,7 @@ export function P2PPaymentModal({
         </div>
 
         {submitted ? (
-          <div className="mt-5 space-y-4">
+          <div ref={successRef} className="mt-5 space-y-4">
             <div className="border-2 border-black bg-[#88D498] p-4">
               <div className="flex items-center gap-2 font-display text-base font-bold">
                 <CheckCircle2 className="h-5 w-5" />
@@ -113,9 +130,12 @@ export function P2PPaymentModal({
             <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
-                onClick={() => setMethod("COD")}
-                className={`flex min-h-[56px] cursor-pointer flex-col items-center justify-center gap-1 border-2 border-black p-2.5 text-xs font-bold ${
-                  method === "COD" ? "bg-[#88D498] brutal-shadow-sm" : "bg-white"
+                onClick={(e) => {
+                  popElement(e.currentTarget);
+                  setMethod("COD");
+                }}
+                className={`flex min-h-[56px] cursor-pointer flex-col items-center justify-center gap-1 border-2 border-black p-2.5 text-xs font-bold brutal-interactive brutal-press ${
+                  method === "COD" ? "bg-[#88D498] brutal-shadow-sm" : "bg-white hover:bg-[#F4F1E8]"
                 }`}
               >
                 <Banknote className="h-5 w-5" />
@@ -123,9 +143,12 @@ export function P2PPaymentModal({
               </button>
               <button
                 type="button"
-                onClick={() => setMethod("QR_PENJUAL")}
-                className={`flex min-h-[56px] cursor-pointer flex-col items-center justify-center gap-1 border-2 border-black p-2.5 text-xs font-bold ${
-                  method === "QR_PENJUAL" ? "bg-[#74B9FF] brutal-shadow-sm" : "bg-white"
+                onClick={(e) => {
+                  popElement(e.currentTarget);
+                  setMethod("QR_PENJUAL");
+                }}
+                className={`flex min-h-[56px] cursor-pointer flex-col items-center justify-center gap-1 border-2 border-black p-2.5 text-xs font-bold brutal-interactive brutal-press ${
+                  method === "QR_PENJUAL" ? "bg-[#74B9FF] brutal-shadow-sm" : "bg-white hover:bg-[#F4F1E8]"
                 }`}
               >
                 <QrCode className="h-5 w-5" />
@@ -197,6 +220,6 @@ export function P2PPaymentModal({
           </form>
         )}
       </div>
-    </div>
+    </AnimatedModal>
   );
 }

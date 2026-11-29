@@ -186,13 +186,7 @@ async function main() {
       isPromoted: true,
       promotedUntil: future30,
       viewCount: 142,
-      images: [
-        "/images/seed/kasur.svg",
-        "/images/seed/meja.svg",
-        "/images/seed/kasur.svg",
-        "/images/seed/meja.svg",
-        "/images/seed/kasur.svg",
-      ],
+      images: ["/images/seed/kasur-1.jpg", "/images/seed/kasur-2.jpg"],
     },
     {
       id: "prod_laptop_x280",
@@ -209,7 +203,7 @@ async function main() {
       isPromoted: true,
       promotedUntil: future30,
       viewCount: 210,
-      images: ["/images/seed/laptop.svg", "/images/seed/buku.svg"],
+      images: ["/images/seed/laptop-1.jpg", "/images/seed/laptop-2.jpg"],
     },
     {
       id: "prod_rice_cooker",
@@ -226,7 +220,7 @@ async function main() {
       isPromoted: false,
       promotedUntil: null,
       viewCount: 68,
-      images: ["/images/seed/ricecooker.svg"],
+      images: ["/images/seed/ricecooker.jpg"],
     },
     {
       id: "prod_meja_belajar",
@@ -243,7 +237,7 @@ async function main() {
       isPromoted: false,
       promotedUntil: null,
       viewCount: 54,
-      images: ["/images/seed/meja.svg"],
+      images: ["/images/seed/meja.jpg"],
     },
     {
       id: "prod_paket_buku",
@@ -260,7 +254,7 @@ async function main() {
       isPromoted: false,
       promotedUntil: null,
       viewCount: 39,
-      images: ["/images/seed/buku.svg"],
+      images: ["/images/seed/buku.jpg"],
     },
     {
       id: "prod_sepeda_lipat",
@@ -277,7 +271,7 @@ async function main() {
       isPromoted: false,
       promotedUntil: null,
       viewCount: 195,
-      images: ["/images/seed/sepeda.svg"],
+      images: ["/images/seed/sepeda.jpg"],
     },
   ];
 
@@ -304,6 +298,28 @@ async function main() {
           },
         },
       });
+    } else {
+      const currentImages = await prisma.productImage.findMany({
+        where: { productId: p.id },
+        orderBy: { sortOrder: "asc" },
+      });
+      const onlyLegacySeedSvgs =
+        currentImages.length === 0 ||
+        currentImages.every(
+          (img) => img.imageUrl.startsWith("/images/seed/") && img.imageUrl.endsWith(".svg")
+        );
+      if (onlyLegacySeedSvgs) {
+        await prisma.$transaction([
+          prisma.productImage.deleteMany({ where: { productId: p.id } }),
+          prisma.productImage.createMany({
+            data: p.images.map((url, idx) => ({
+              productId: p.id,
+              imageUrl: url,
+              sortOrder: idx,
+            })),
+          }),
+        ]);
+      }
     }
   }
 

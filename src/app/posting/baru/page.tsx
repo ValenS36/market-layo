@@ -46,7 +46,7 @@ export default async function PostingBaruPage({
       id: p.id,
       title: p.title,
       price: p.price,
-      thumbnailUrl: p.images[0]?.imageUrl || "/images/seed/kasur.svg",
+      thumbnailUrl: p.images[0]?.imageUrl || "/images/seed/kasur-1.jpg",
       hasActiveTimelinePost: p.timelinePosts.length > 0,
     }));
   }

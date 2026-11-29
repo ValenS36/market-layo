@@ -3,6 +3,8 @@ import Link from "next/link";
 import { requireAdminOrRedirect } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { formatRupiah } from "@/lib/format";
+import { AnimatedNumber } from "@/components/motion/AnimatedNumber";
+import { StaggerGrid } from "@/components/motion/StaggerGrid";
 import { BrutalBadge } from "@/components/ui/BrutalBadge";
 import { AdminSellerQueueClient } from "@/components/admin/AdminSellerQueueClient";
 import { AdminPaymentQueueClient } from "@/components/admin/AdminPaymentQueueClient";
@@ -82,10 +84,12 @@ export default async function AdminDashboardPage() {
       </div>
 
       {/* 4 KPI Cards (Verbatim Spec 10.2 & Figma 09) */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <StaggerGrid animKey="admin-kpi" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div className="border-2 md:border-[2.5px] border-black bg-[#C4B5FD] p-5 brutal-shadow-md">
           <p className="font-mono text-[11px] font-bold uppercase">PENGGUNA AKTIF</p>
-          <p className="mt-2 font-mono text-3xl font-bold">{activeUsersCount}</p>
+          <p className="mt-2 font-mono text-3xl font-bold">
+            <AnimatedNumber value={activeUsersCount} />
+          </p>
           <p className="mt-2 text-xs font-medium">
             Target Skenario Dasar Th 1: 500 ({userPct >= 0 ? `+${userPct}%` : `${userPct}%`})
           </p>
@@ -94,7 +98,8 @@ export default async function AdminDashboardPage() {
         <div className="border-2 md:border-[2.5px] border-black bg-[#88D498] p-5 brutal-shadow-md">
           <p className="font-mono text-[11px] font-bold uppercase">PENJUAL &amp; POSTINGAN</p>
           <p className="mt-2 font-mono text-3xl font-bold">
-            {activeSellersCount} / {activeProductsCount}
+            <AnimatedNumber value={activeSellersCount} /> /{" "}
+            <AnimatedNumber value={activeProductsCount} />
           </p>
           <p className="mt-2 text-xs font-medium">
             Penjual KTP Valid / Barang Aktif (Target: ~181 penjual)
@@ -103,7 +108,9 @@ export default async function AdminDashboardPage() {
 
         <div className="border-2 md:border-[2.5px] border-black bg-[#FFA552] p-5 brutal-shadow-md">
           <p className="font-mono text-[11px] font-bold uppercase">MITRA SPONSOR AKTIF</p>
-          <p className="mt-2 font-mono text-3xl font-bold">{activeSponsorsCount} MITRA</p>
+          <p className="mt-2 font-mono text-3xl font-bold">
+            <AnimatedNumber value={activeSponsorsCount} suffix=" MITRA" />
+          </p>
           <p className="mt-2 text-xs font-medium">
             Rotasi Merata Beranda &amp; Linimasa (Target: ≥7 mitra)
           </p>
@@ -111,13 +118,15 @@ export default async function AdminDashboardPage() {
 
         <div className="border-2 md:border-[2.5px] border-black bg-[#FFD23F] p-5 brutal-shadow-md">
           <p className="font-mono text-[11px] font-bold uppercase">PENDAPATAN JASA BLN INI</p>
-          <p className="mt-2 font-mono text-2xl font-bold">{formatRupiah(totalMonthRev)}</p>
+          <p className="mt-2 font-mono text-2xl font-bold">
+            <AnimatedNumber value={totalMonthRev} format="rupiah" />
+          </p>
           <p className="mt-2 text-[11px] font-bold">
             Boost {formatRupiah(boostRev)} • Sponsor {formatRupiah(sponsorRev)} • Lencana{" "}
             {formatRupiah(badgeRev)}
           </p>
         </div>
-      </div>
+      </StaggerGrid>
 
       {/* Priority Queues */}
       <section className="space-y-3">
