@@ -1,8 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { MapPin, BadgeCheck } from "lucide-react";
-import { BrutalBadge } from "@/components/ui/BrutalBadge";
-import { getConditionLabel } from "@/config/master-data";
+import { BadgeCheck } from "lucide-react";
+import { getConditionShortLabel } from "@/config/master-data";
 import { formatRupiah } from "@/lib/format";
 
 export interface ProductCardData {
@@ -26,9 +25,9 @@ export function ProductCard({ item }: { item: ProductCardData }) {
   return (
     <Link
       href={`/barang/${item.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white brutal-shadow-sm brutal-interactive hover:-translate-y-0.5 hover:border-[#CBD5E1] hover:shadow-[0_10px_24px_-6px_rgba(15,23,42,0.10)] active:scale-[0.99]"
+      className="group flex flex-col rounded-2xl border border-[#E2E8F0]/85 bg-white p-3 shadow-[0_2px_12px_rgba(15,23,42,0.04)] brutal-interactive hover:-translate-y-0.5 hover:border-[#BFDBFE] hover:shadow-[0_14px_28px_-10px_rgba(15,23,42,0.12)] active:scale-[0.99]"
     >
-      <div className="relative aspect-square w-full overflow-hidden border-b border-[#F1F5F9] bg-[#F1F5F9]">
+      <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#F8FAFC]">
         <img
           src={item.thumbnailUrl || "/images/seed/kasur-1.jpg"}
           alt={item.title}
@@ -38,53 +37,56 @@ export function ProductCard({ item }: { item: ProductCardData }) {
           }`}
         />
 
-        <div className="absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
-          <BrutalBadge tone={isSold ? "concrete" : "mint"} className="shadow-xs backdrop-blur-xs">
-            {item.status}
-          </BrutalBadge>
-          {item.isPromoted && !isSold && (
-            <BrutalBadge tone="sky" className="shadow-xs backdrop-blur-xs">
+        {/* Single minimalist top-left status pill */}
+        <div className="absolute left-2 top-2">
+          {isSold ? (
+            <span className="inline-flex items-center rounded-full bg-[#0F172A]/85 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-xs">
+              Terjual
+            </span>
+          ) : item.isPromoted ? (
+            <span className="inline-flex items-center rounded-full bg-[#2563EB] px-2.5 py-0.5 text-[10px] font-semibold text-white shadow-xs">
               ★ Boost
-            </BrutalBadge>
+            </span>
+          ) : (
+            <span className="inline-flex items-center rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold text-[#047857] shadow-xs backdrop-blur-xs">
+              Tersedia
+            </span>
           )}
         </div>
 
-        {isSold && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#0F172A]/25 backdrop-blur-[1px]">
-            <span className="rounded-full bg-[#0F172A]/85 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white shadow-sm">
-              Sudah Terjual
-            </span>
-          </div>
+        {/* Minimalist verified seller emblem */}
+        {item.sellerVerifiedBadge && (
+          <span
+            title="Penjual Terverifikasi"
+            className="absolute right-2 top-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/90 text-[#2563EB] shadow-xs backdrop-blur-xs"
+          >
+            <BadgeCheck className="h-3.5 w-3.5" />
+          </span>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col justify-between p-3.5">
+      <div className="flex flex-1 flex-col justify-between pt-3">
         <div>
-          <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-[#0F172A] transition-colors group-hover:text-[#2563EB] md:text-[15px]">
+          <h3 className="line-clamp-2 min-h-[2.45rem] text-[13px] font-semibold leading-snug text-[#0F172A] transition-colors group-hover:text-[#2563EB] md:text-[15px]">
             {item.title}
           </h3>
-          <p className="mt-1.5 font-mono text-base font-bold text-[#0F172A] md:text-lg">
+          <p className="mt-1 truncate text-[11px] font-medium text-[#64748B]">
+            {getConditionShortLabel(item.condition)} • {item.locationName}
+          </p>
+          <p className="mt-2 font-mono text-base font-bold tracking-tight text-[#0F172A] md:text-[17px]">
             {formatRupiah(item.price)}
           </p>
         </div>
 
-        <div className="mt-3 space-y-1 border-t border-[#F1F5F9] pt-2.5 text-xs text-[#64748B]">
-          <p className="font-medium text-[#334155]">{getConditionLabel(item.condition)}</p>
-          <div className="flex items-center justify-between gap-1.5">
-            <span className="inline-flex items-center gap-1 truncate">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#2563EB]" />
-              {item.locationName}
-            </span>
-            {item.sellerVerifiedBadge && (
-              <span
-                title="Penjual Terverifikasi"
-                className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-1.5 py-0.5 text-[10px] font-semibold text-[#2563EB]"
-              >
-                <BadgeCheck className="h-3 w-3" />
-              </span>
-            )}
-          </div>
-        </div>
+        <span
+          className={`mt-3 flex w-full items-center justify-center rounded-full py-2 text-xs font-semibold transition-colors ${
+            isSold
+              ? "bg-[#F1F5F9] text-[#64748B]"
+              : "bg-[#2563EB] text-white group-hover:bg-[#1D4ED8]"
+          }`}
+        >
+          {isSold ? "Sudah Terjual" : "Lihat Detail"}
+        </span>
       </div>
     </Link>
   );

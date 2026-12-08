@@ -44,3 +44,7 @@ export const CONDITIONS_MASTER: ConditionItem[] = [
 export function getConditionLabel(code: string): string {
   return CONDITIONS_MASTER.find((c) => c.code === code)?.label ?? code;
 }
+
+export function getConditionShortLabel(code: string): string {
+  return CONDITIONS_MASTER.find((c) => c.code === code)?.shortLabel ?? code;
+}

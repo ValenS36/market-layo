@@ -9,11 +9,17 @@ import {
 } from "@/lib/services/catalog";
 import { AppShell } from "@/components/layout/AppShell";
 import { ProductCard, type ProductCardData } from "@/components/catalog/ProductCard";
-import { SponsorCarousel } from "@/components/catalog/SponsorCarousel";
+import { SponsorHeroBanner } from "@/components/catalog/SponsorHeroBanner";
+import {
+  BottomSponsorCtaBanner,
+  CategoryShowcaseStrip,
+  CommunityTimelineBanner,
+  SellerSpotlightBanner,
+  TrustValueStrip,
+} from "@/components/catalog/HomePromoBanners";
 import { HomeFilterBar } from "@/components/catalog/HomeFilterBar";
 import { StaggerGrid } from "@/components/motion/StaggerGrid";
 import { BrutalButton } from "@/components/ui/BrutalButton";
-import { BrutalBadge } from "@/components/ui/BrutalBadge";
 
 export const dynamic = "force-dynamic";
 
@@ -123,46 +129,20 @@ export default async function HomePage({
     Boolean(minPrice || maxPrice);
   const filterKey = `${q || ""}-${category}-${location}-${condition}-${minPrice ?? ""}-${maxPrice ?? ""}-${sort}`;
 
+  const splitCatalogForBanner = !hasFilter && products.length > 4;
+  const firstBatchProducts = splitCatalogForBanner ? products.slice(0, 4) : products;
+  const restBatchProducts = splitCatalogForBanner ? products.slice(4) : [];
+
   return (
     <AppShell initialQuery={q || ""}>
-      <div className="space-y-6">
-        {/* Top Hero & Sponsor Strip */}
-        <section className="flex flex-col justify-between gap-5 rounded-2xl bg-gradient-to-r from-[#0F172A] via-[#1E3A8A] to-[#2563EB] p-6 text-white shadow-md md:flex-row md:items-center md:p-8">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded-full border border-white/20 bg-white/15 px-3 py-1 text-[11px] font-semibold tracking-wide text-white backdrop-blur-xs">
-                Wilayah Indralaya • UNSRI
-              </span>
-              <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-[#DBEAFE] backdrop-blur-xs">
-                P2P COD / QRIS Langsung
-              </span>
-            </div>
-            <h1 className="mt-3 text-2xl font-bold leading-tight tracking-[-0.02em] text-white md:text-3xl">
-              Katalog Barang Bekas Kos &amp; Kampus
-            </h1>
-            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#CBD5E1]">
-              Cari perabotan kos, laptop, buku kuliah &amp; perlengkapan di sekitar Indralaya
-              dengan status jelas tanpa nomor HP terbuka.
-            </p>
-          </div>
-          <div className="flex shrink-0 flex-wrap gap-2.5">
-            <Link
-              href="/linimasa"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/25 bg-white/15 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-xs brutal-interactive hover:bg-white/25 brutal-press"
-            >
-              Buka Linimasa
-            </Link>
-            <Link
-              href="/posting/baru"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#0F172A] shadow-sm brutal-interactive hover:bg-[#F8FAFC] brutal-hover-lift brutal-press"
-            >
-              + Posting
-            </Link>
-          </div>
-        </section>
+      <div className="space-y-8">
+        {/* 1. Wide Immersive Hero Banner (Sponsor Lokal Carousel) */}
+        <SponsorHeroBanner ads={rotatedSponsors} />
 
-        {rotatedSponsors.length > 0 && <SponsorCarousel ads={rotatedSponsors} />}
+        {/* 2. Clean 4-Column Trust & P2P Value Strip */}
+        <TrustValueStrip />
 
+        {/* 3. Filter Chips & Criteria Bar */}
         <HomeFilterBar
           q={q}
           initialFilters={{
@@ -175,22 +155,26 @@ export default async function HomePage({
           }}
         />
 
-        {/* Strip Dipromosikan (Boost) */}
+        {/* 4. Airy Featured / Dipromosikan (Boost) Catalog Row */}
         {!hasFilter && promotedProducts.length > 0 && (
-          <section className="space-y-3 rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF]/70 p-4 md:p-5">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <BrutalBadge tone="sky">★ Dipromosikan (Boost)</BrutalBadge>
-                <span className="text-xs font-semibold text-[#475569]">Tampil Prioritas</span>
+          <section className="space-y-4">
+            <div className="flex items-end justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-bold text-[#0F172A] md:text-xl">
+                  Pilihan Dipromosikan
+                </h2>
+                <p className="text-xs text-[#64748B]">
+                  Barang pilihan mahasiswa UNSRI yang paling banyak dicari minggu ini
+                </p>
               </div>
               <Link
                 href="/barang-saya"
-                className="text-xs font-semibold text-[#2563EB] hover:underline"
+                className="shrink-0 text-xs font-semibold text-[#2563EB] hover:underline"
               >
                 Promosikan Barangmu →
               </Link>
             </div>
-            <StaggerGrid animKey="boost-strip" className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            <StaggerGrid animKey="boost-strip" className="grid grid-cols-2 gap-3.5 md:grid-cols-4 md:gap-4">
               {promotedProducts.map((item) => (
                 <ProductCard key={`boost-${item.id}`} item={mapProductToCard(item)} />
               ))}
@@ -198,14 +182,27 @@ export default async function HomePage({
           </section>
         )}
 
-        {/* Main Katalog Grid */}
-        <section className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold tracking-[-0.015em] text-[#0F172A]">
-              {hasFilter ? `Hasil Pencarian (${products.length})` : "Katalog Terbaru"}
-            </h2>
-            <span className="font-mono text-xs font-semibold text-[#64748B]">
-              {products.length} barang ditampilkan
+        {/* 5. Mid-Scroll Banner #1 — Linimasa Komunitas & Request DICARI */}
+        {!hasFilter && <CommunityTimelineBanner />}
+
+        {/* 6. Visual Category Icon Strip */}
+        {!hasFilter && <CategoryShowcaseStrip activeCategory={category} />}
+
+        {/* 7. Main Katalog Grid (interleaved mid-scroll Seller Banner when > 4 items) */}
+        <section className="space-y-4">
+          <div className="flex items-end justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-bold tracking-[-0.015em] text-[#0F172A] md:text-xl">
+                {hasFilter ? `Hasil Pencarian (${products.length})` : "Katalog Terbaru"}
+              </h2>
+              {!hasFilter && (
+                <p className="text-xs text-[#64748B]">
+                  Listing terbaru perabotan kos, laptop, dan kebutuhan kuliah sekitar Indralaya
+                </p>
+              )}
+            </div>
+            <span className="shrink-0 font-mono text-xs font-semibold text-[#64748B]">
+              {products.length} barang
             </span>
           </div>
 
@@ -215,7 +212,7 @@ export default async function HomePage({
                 Barang yang kamu cari belum ada di katalog
               </h3>
               <p className="mt-1 text-sm text-[#64748B]">
-                Coba ubah filter atau buat postingan <strong>DICARI</strong> di Linimasa agar
+                Coba ubah filter atau buat postingan <strong>Dicari</strong> di Linimasa agar
                 penjual Indralaya bisa langsung menawarkan ke kamu!
               </p>
               <div className="mt-4 flex flex-wrap justify-center gap-3">
@@ -223,18 +220,36 @@ export default async function HomePage({
                   <BrutalButton variant="white">Reset Pencarian</BrutalButton>
                 </Link>
                 <Link href="/posting/baru?type=dicari">
-                  <BrutalButton variant="yellow">+ Buat Postingan DICARI</BrutalButton>
+                  <BrutalButton variant="yellow">+ Buat Postingan Dicari</BrutalButton>
                 </Link>
               </div>
             </div>
           ) : (
-            <StaggerGrid animKey={filterKey} className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-              {products.map((item) => (
-                <ProductCard key={item.id} item={mapProductToCard(item)} />
-              ))}
-            </StaggerGrid>
+            <div className="space-y-7">
+              <StaggerGrid animKey={filterKey} className="grid grid-cols-2 gap-3.5 md:grid-cols-4 md:gap-4">
+                {firstBatchProducts.map((item) => (
+                  <ProductCard key={item.id} item={mapProductToCard(item)} />
+                ))}
+              </StaggerGrid>
+
+              {splitCatalogForBanner && restBatchProducts.length > 0 && (
+                <>
+                  {/* 8. Mid-Scroll Banner #2 — Seller Verification & 0% Commission */}
+                  <SellerSpotlightBanner />
+
+                  <StaggerGrid animKey={`${filterKey}-rest`} className="grid grid-cols-2 gap-3.5 md:grid-cols-4 md:gap-4">
+                    {restBatchProducts.map((item) => (
+                      <ProductCard key={item.id} item={mapProductToCard(item)} />
+                    ))}
+                  </StaggerGrid>
+                </>
+              )}
+            </div>
           )}
         </section>
+
+        {/* 9. Closing Sponsor CTA Banner right above Footer */}
+        <BottomSponsorCtaBanner />
       </div>
     </AppShell>
   );

@@ -79,7 +79,7 @@ export function HomeFilterBar({
       </div>
 
       {/* Desktop 4-criteria bar + Mobile Filter Sheet button */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[#E2E8F0] bg-white p-3 brutal-shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[#E2E8F0]/85 bg-white p-3 shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
         <div className="hidden flex-wrap items-center gap-2 md:flex">
           <select
             aria-label="Filter Area Kos"
