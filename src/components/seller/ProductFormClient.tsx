@@ -80,22 +80,22 @@ export function ProductFormClient({
     <div className="mx-auto max-w-2xl space-y-5">
       <Link
         href="/barang-saya"
-        className="inline-flex min-h-[44px] items-center gap-2 border-2 border-black bg-white px-3 text-sm font-bold brutal-shadow-sm"
+        className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-4 text-sm font-semibold text-[#0F172A] shadow-xs hover:bg-[#F8FAFC]"
       >
         <ArrowLeft className="h-4 w-4" /> Kembali ke Barang Saya
       </Link>
 
-      <BrutalCard className="p-6">
-        <h1 className="font-display text-2xl font-bold">
+      <BrutalCard className="p-6 md:p-7">
+        <h1 className="text-2xl font-bold text-[#0F172A]">
           {mode === "create" ? "Tambah Barang ke Katalog" : "Edit Informasi Barang"}
         </h1>
-        <p className="mt-1 text-xs text-[#52525B]">
+        <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
           Mendukung hingga 8 foto (disarankan 5 foto agar pembeli melihat kondisi jelas; kompresi
           otomatis &lt;300 KB/foto).
         </p>
 
         <form onSubmit={submitForm} className="mt-5 space-y-4">
-          <div className="border-2 border-black bg-[#F4F1E8] p-4 space-y-3">
+          <div className="space-y-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
             <ImageCompressorInput
               scope="product"
               label={`Foto Barang (${images.length}/8)`}
@@ -106,17 +106,20 @@ export function ProductFormClient({
               }
             />
             {images.length > 0 && (
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-4 gap-2.5">
                 {images.map((url, idx) => (
-                  <div key={`${url}-${idx}`} className="relative border-2 border-black bg-white">
+                  <div
+                    key={`${url}-${idx}`}
+                    className="relative overflow-hidden rounded-xl border border-[#E2E8F0] bg-white"
+                  >
                     <img src={url} alt={`Foto ${idx + 1}`} className="aspect-square w-full object-cover" />
                     <button
                       type="button"
                       onClick={() => setImages((prev) => prev.filter((_, i) => i !== idx))}
                       aria-label="Hapus foto"
-                      className="absolute right-1 top-1 flex h-6 w-6 cursor-pointer items-center justify-center border border-black bg-[#FF6B6B]"
+                      className="absolute right-1.5 top-1.5 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-[#EF4444] text-white shadow-xs hover:bg-[#DC2626]"
                     >
-                      <Trash2 className="h-3 w-3" />
+                      <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 ))}
@@ -146,11 +149,13 @@ export function ProductFormClient({
             />
 
             <div>
-              <label className="mb-1.5 block text-sm font-bold">Kondisi Barang</label>
+              <label className="mb-1.5 block text-sm font-semibold text-[#334155]">
+                Kondisi Barang
+              </label>
               <select
                 value={condition}
                 onChange={(e) => setCondition(e.target.value)}
-                className="min-h-[44px] w-full border-2 border-black bg-white px-3 text-sm font-bold"
+                className="min-h-[44px] w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/15"
               >
                 {CONDITIONS_MASTER.map((c) => (
                   <option key={c.code} value={c.code}>
@@ -163,11 +168,13 @@ export function ProductFormClient({
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-sm font-bold">Kategori</label>
+              <label className="mb-1.5 block text-sm font-semibold text-[#334155]">
+                Kategori
+              </label>
               <select
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="min-h-[44px] w-full border-2 border-black bg-white px-3 text-sm font-bold"
+                className="min-h-[44px] w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/15"
               >
                 {CATEGORIES_MASTER.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -177,11 +184,13 @@ export function ProductFormClient({
               </select>
             </div>
             <div>
-              <label className="mb-1.5 block text-sm font-bold">Area Kos / COD</label>
+              <label className="mb-1.5 block text-sm font-semibold text-[#334155]">
+                Area Kos / COD
+              </label>
               <select
                 value={locationId}
                 onChange={(e) => setLocationId(e.target.value)}
-                className="min-h-[44px] w-full border-2 border-black bg-white px-3 text-sm font-bold"
+                className="min-h-[44px] w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/15"
               >
                 {LOCATIONS_MASTER.map((l) => (
                   <option key={l.id} value={l.id}>
@@ -193,7 +202,7 @@ export function ProductFormClient({
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-bold">
+            <label className="mb-1.5 block text-sm font-semibold text-[#334155]">
               Deskripsi Lengkap, Minus &amp; Preferensi COD
             </label>
             <textarea
@@ -202,12 +211,14 @@ export function ProductFormClient({
               placeholder="Jelaskan kondisi detail, pemakaian berapa lama, minus bila ada, dan titik COD..."
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full border-2 border-black bg-white p-3 text-sm focus:outline-none focus:shadow-[3px_3px_0px_#000]"
+              className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-sm text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/15"
             />
           </div>
 
           {error && (
-            <div className="border-2 border-black bg-[#FF6B6B] p-3 text-sm font-bold">{error}</div>
+            <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3 text-sm font-semibold text-[#B91C1C]">
+              {error}
+            </div>
           )}
 
           <BrutalButton

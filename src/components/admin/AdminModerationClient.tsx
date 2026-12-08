@@ -38,9 +38,9 @@ export function AdminModerationClient({ rows }: { rows: AdminReportRow[] }) {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3.5">
       {rows.map((r) => (
-        <BrutalCard key={r.id} className="p-4">
+        <BrutalCard key={r.id} className="p-4 md:p-5">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
@@ -51,10 +51,10 @@ export function AdminModerationClient({ rows }: { rows: AdminReportRow[] }) {
                   {r.status}
                 </BrutalBadge>
               </div>
-              <p className="font-display text-base font-bold">{r.targetLabel}</p>
-              <p className="text-xs font-bold text-black">Alasan: {r.reason}</p>
-              {r.detail && <p className="text-xs text-[#52525B]">{r.detail}</p>}
-              <p className="font-mono text-[11px] text-[#52525B]">
+              <p className="text-base font-bold text-[#0F172A]">{r.targetLabel}</p>
+              <p className="text-xs font-semibold text-[#B91C1C]">Alasan: {r.reason}</p>
+              {r.detail && <p className="text-xs text-[#64748B]">{r.detail}</p>}
+              <p className="font-mono text-[11px] text-[#64748B]">
                 Pelapor: {r.reporterName} • {formatRelativeTimeId(r.createdAt)}
               </p>
             </div>

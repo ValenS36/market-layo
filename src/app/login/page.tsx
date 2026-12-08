@@ -50,15 +50,15 @@ function LoginForm() {
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-10">
       <Link
         href="/"
-        className="mb-6 inline-flex w-fit items-center border-2 border-black bg-[#FFD23F] px-3 py-1.5 font-display text-lg font-bold brutal-shadow-sm"
+        className="mb-6 inline-flex w-fit items-center rounded-xl bg-[#2563EB] px-4 py-2 text-lg font-bold tracking-tight text-white shadow-sm hover:bg-[#1D4ED8]"
       >
-        MARKETLAYO
+        MarketLayo
       </Link>
 
-      <BrutalCard className="p-6">
-        <h1 className="font-display text-2xl font-bold">Masuk ke MarketLayo</h1>
-        <p className="mt-1 text-sm text-[#52525B]">
-          Terbuka untuk mahasiswa UNSRI & warga wilayah Indralaya.
+      <BrutalCard className="p-6 md:p-7">
+        <h1 className="text-2xl font-bold text-[#0F172A]">Masuk ke MarketLayo</h1>
+        <p className="mt-1 text-sm text-[#64748B]">
+          Terbuka untuk mahasiswa UNSRI &amp; warga wilayah Indralaya.
         </p>
 
         <form onSubmit={submitLogin} className="mt-5 space-y-4">
@@ -82,13 +82,18 @@ function LoginForm() {
           />
 
           <div className="flex justify-end">
-            <Link href="/lupa-password" className="text-xs font-bold underline">
+            <Link
+              href="/lupa-password"
+              className="text-xs font-semibold text-[#2563EB] hover:underline"
+            >
               Lupa kata sandi?
             </Link>
           </div>
 
           {error && (
-            <div className="border-2 border-black bg-[#FF6B6B] p-3 text-sm font-bold">{error}</div>
+            <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3 text-sm font-semibold text-[#B91C1C]">
+              {error}
+            </div>
           )}
 
           <BrutalButton type="submit" fullWidth disabled={loading}>
@@ -96,36 +101,38 @@ function LoginForm() {
           </BrutalButton>
         </form>
 
-        <div className="mt-5 border-t-2 border-black pt-4">
-          <p className="text-xs font-bold uppercase text-[#52525B]">Akun Demo Lokal (Sekali Klik):</p>
-          <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <div className="mt-6 border-t border-[#E2E8F0] pt-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#64748B]">
+            Akun Demo Lokal (Sekali Klik):
+          </p>
+          <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
             <button
               type="button"
               onClick={() => fillDemo("raka@unsri.ac.id")}
-              className="min-h-[44px] cursor-pointer border-2 border-black bg-[#88D498] px-2 py-1 text-xs font-bold hover:opacity-90"
+              className="min-h-[40px] cursor-pointer rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] px-2.5 py-1.5 text-xs font-semibold text-[#047857] hover:bg-[#D1FAE5]"
             >
               Penjual (Raka)
             </button>
             <button
               type="button"
               onClick={() => fillDemo("budi@unsri.ac.id")}
-              className="min-h-[44px] cursor-pointer border-2 border-black bg-[#74B9FF] px-2 py-1 text-xs font-bold hover:opacity-90"
+              className="min-h-[40px] cursor-pointer rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-2.5 py-1.5 text-xs font-semibold text-[#1D4ED8] hover:bg-[#DBEAFE]"
             >
               Umum (Budi)
             </button>
             <button
               type="button"
               onClick={() => fillDemo("admin@marketlayo.id")}
-              className="min-h-[44px] cursor-pointer border-2 border-black bg-[#C4B5FD] px-2 py-1 text-xs font-bold hover:opacity-90"
+              className="min-h-[40px] cursor-pointer rounded-xl border border-[#C7D2FE] bg-[#EEF2FF] px-2.5 py-1.5 text-xs font-semibold text-[#4338CA] hover:bg-[#E0E7FF]"
             >
               Admin
             </button>
           </div>
         </div>
 
-        <p className="mt-5 text-center text-sm">
+        <p className="mt-5 text-center text-sm text-[#475569]">
           Belum punya akun?{" "}
-          <Link href="/register" className="font-bold underline">
+          <Link href="/register" className="font-semibold text-[#2563EB] hover:underline">
             Daftar Masyarakat Umum →
           </Link>
         </p>
@@ -136,7 +143,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-center font-bold">Memuat...</div>}>
+    <Suspense fallback={<div className="p-8 text-center font-semibold text-[#64748B]">Memuat...</div>}>
       <LoginForm />
     </Suspense>
   );

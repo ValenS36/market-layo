@@ -25,17 +25,17 @@ export default async function VerifikasiLencanaPage() {
       <div className="mx-auto max-w-2xl space-y-4">
         <Link
           href="/profil"
-          className="inline-flex min-h-[44px] items-center gap-1.5 border-2 border-black bg-white px-3 text-sm font-bold brutal-shadow-sm"
+          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-4 text-sm font-semibold text-[#0F172A] shadow-xs hover:bg-[#F8FAFC]"
         >
           <ArrowLeft className="h-4 w-4" /> Kembali ke Profil
         </Link>
 
         {sellerProfile?.hasPaidBadge ? (
-          <BrutalCard className="bg-[#74B9FF] p-6">
-            <div className="flex items-center gap-2 font-display text-xl font-bold">
+          <BrutalCard className="border-[#BFDBFE] bg-[#EFF6FF] p-6">
+            <div className="flex items-center gap-2 text-xl font-bold text-[#1D4ED8]">
               <BadgeCheck className="h-6 w-6" /> Lencana Penjual Terverifikasi Aktif Permanen!
             </div>
-            <p className="mt-2 text-sm">
+            <p className="mt-2 text-sm text-[#1E3A8A]">
               Lencana biru tampil di profil toko dan setiap kartu barang yang kamu tayangkan di
               MarketLayo.
             </p>

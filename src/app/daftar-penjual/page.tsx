@@ -76,37 +76,37 @@ export default function DaftarPenjualPage() {
     <div className="mx-auto max-w-2xl px-4 py-8">
       <Link
         href="/profil"
-        className="mb-5 inline-flex min-h-[44px] items-center gap-2 border-2 border-black bg-white px-3 py-2 text-sm font-bold brutal-shadow-sm"
+        className="mb-5 inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-semibold text-[#0F172A] shadow-xs hover:bg-[#F8FAFC]"
       >
         <ArrowLeft className="h-4 w-4" />
         Kembali ke Profil
       </Link>
 
-      <BrutalCard className="p-6">
-        <div className="mb-4 inline-block border-2 border-black bg-[#C4B5FD] px-2.5 py-1 text-xs font-bold uppercase">
+      <BrutalCard className="p-6 md:p-7">
+        <div className="mb-3 inline-block rounded-full border border-[#C7D2FE] bg-[#EEF2FF] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#4338CA]">
           Verifikasi Identitas Penjual
         </div>
-        <h1 className="font-display text-2xl font-bold md:text-3xl">
+        <h1 className="text-2xl font-bold text-[#0F172A] md:text-3xl">
           Daftar Menjadi Penjual MarketLayo
         </h1>
-        <p className="mt-1.5 text-sm text-[#52525B]">
+        <p className="mt-1.5 text-sm leading-relaxed text-[#64748B]">
           Wajib unggah KTP atau KTM agar ekosistem jual-beli Indralaya bebas akun fiktif. File
           identitas disimpan di folder privat terenkripsi aksesnya — hanya kamu dan Admin yang bisa
           melihat.
         </p>
 
         {loadingStatus ? (
-          <div className="mt-6 border-2 border-black bg-[#F4F1E8] p-6 text-sm font-bold">
+          <div className="mt-6 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-sm font-semibold text-[#64748B]">
             Memeriksa status verifikasi...
           </div>
         ) : isSeller || existingProfile?.verificationStatus === "APPROVED" ? (
-          <div className="mt-6 space-y-4 border-2 border-black bg-[#88D498] p-5">
-            <div className="flex items-center gap-2 font-display text-lg font-bold">
+          <div className="mt-6 space-y-4 rounded-2xl border border-[#A7F3D0] bg-[#ECFDF5] p-5">
+            <div className="flex items-center gap-2 text-lg font-bold text-[#047857]">
               <ShieldCheck className="h-5 w-5" />
               Akun Penjual Kamu Sudah Aktif!
             </div>
-            <p className="text-sm">
-              Kamu sudah bisa menambah barang ke katalog Barang Saya dan memposting DIJUAL di
+            <p className="text-sm text-[#065F46]">
+              Kamu sudah bisa menambah barang ke katalog Barang Saya dan memposting Dijual di
               Linimasa.
             </p>
             <div className="flex flex-wrap gap-3">
@@ -119,24 +119,24 @@ export default function DaftarPenjualPage() {
             </div>
           </div>
         ) : existingProfile?.verificationStatus === "PENDING" ? (
-          <div className="mt-6 space-y-3 border-2 border-black bg-[#FFD23F] p-5">
-            <div className="flex items-center gap-2 font-display text-lg font-bold">
+          <div className="mt-6 space-y-3 rounded-2xl border border-[#FDE68A] bg-[#FFFBEB] p-5">
+            <div className="flex items-center gap-2 text-lg font-bold text-[#B45309]">
               <Clock className="h-5 w-5" />
               Pengajuan Sedang Ditinjau Admin
             </div>
-            <p className="text-sm">
+            <p className="text-sm text-[#78350F]">
               Nama Tampilan: <strong>{existingProfile.displayName}</strong> • Area COD:{" "}
               <strong>{existingProfile.codAreaNote}</strong>.
             </p>
-            <p className="text-xs text-[#111111]">
+            <p className="text-xs text-[#92400E]">
               Sementara menunggu persetujuan Admin, kamu tetap bisa berbelanja, chat penjual, dan
-              membuat postingan DICARI.
+              membuat postingan Dicari.
             </p>
           </div>
         ) : (
           <form onSubmit={submitApplication} className="mt-6 space-y-5">
             {existingProfile?.verificationStatus === "REJECTED" && (
-              <div className="flex items-start gap-2.5 border-2 border-black bg-[#FF6B6B] p-4 text-sm font-bold">
+              <div className="flex items-start gap-2.5 rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-4 text-sm font-semibold text-[#B91C1C]">
                 <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
                 <div>
                   <p>Pengajuan sebelumnya ditolak Admin.</p>
@@ -165,7 +165,7 @@ export default function DaftarPenjualPage() {
               required
             />
 
-            <div className="border-2 border-black bg-[#F4F1E8] p-4">
+            <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
               <ImageCompressorInput
                 scope="seller-identity"
                 label="Unggah Foto KTP / KTM (Wajib — Storage Privat)"
@@ -173,13 +173,13 @@ export default function DaftarPenjualPage() {
                 onUploaded={({ relativePath }) => setIdentityDocPath(relativePath)}
               />
               {identityDocPath && (
-                <p className="mt-2 font-mono text-xs font-bold">
+                <p className="mt-2 font-mono text-xs font-semibold text-[#047857]">
                   ✓ File privat tersimpan: {identityDocPath}
                 </p>
               )}
             </div>
 
-            <div className="border-2 border-black bg-white p-4">
+            <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
               <ImageCompressorInput
                 scope="qris"
                 label="Unggah QRIS Pribadi Penjual (Opsional)"
@@ -187,16 +187,16 @@ export default function DaftarPenjualPage() {
                 onUploaded={({ url }) => setQrisImageUrl(url)}
               />
               {qrisImageUrl && (
-                <p className="mt-2 font-mono text-xs font-bold">✓ QRIS terunggah</p>
+                <p className="mt-2 font-mono text-xs font-semibold text-[#047857]">✓ QRIS terunggah</p>
               )}
             </div>
 
-            <label className="flex min-h-[44px] cursor-pointer items-start gap-2.5 border-2 border-black bg-[#FFFDF5] p-3 text-xs">
+            <label className="flex min-h-[44px] cursor-pointer items-start gap-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs text-[#334155]">
               <input
                 type="checkbox"
                 checked={agreeSellerRules}
                 onChange={(e) => setAgreeSellerRules(e.target.checked)}
-                className="mt-0.5 h-4 w-4 accent-black"
+                className="mt-0.5 h-4 w-4 accent-[#2563EB]"
               />
               <span>
                 Saya menjamin keaslian identitas KTP/KTM, bersedia bertransaksi langsung (COD / QRIS
@@ -205,7 +205,7 @@ export default function DaftarPenjualPage() {
             </label>
 
             {error && (
-              <div className="border-2 border-black bg-[#FF6B6B] p-3 text-sm font-bold">
+              <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3 text-sm font-semibold text-[#B91C1C]">
                 {error}
               </div>
             )}

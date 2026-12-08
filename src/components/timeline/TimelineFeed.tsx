@@ -43,18 +43,18 @@ export function TimelineFeed({
   return (
     <div className="mx-auto max-w-[680px] space-y-5">
       {/* Header & Tabs */}
-      <div className="border-2 md:border-[2.5px] border-black bg-white p-4 brutal-shadow-sm">
-        <h1 className="font-display text-2xl font-bold">Linimasa Komunitas Indralaya</h1>
-        <p className="mt-1 text-xs text-[#52525B]">
-          Feed kronologis terbaru penawaran DIJUAL &amp; permintaan DICARI mahasiswa/warga
+      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 brutal-shadow-sm">
+        <h1 className="text-2xl font-bold text-[#0F172A]">Linimasa Komunitas Indralaya</h1>
+        <p className="mt-1 text-xs text-[#64748B]">
+          Feed kronologis terbaru penawaran Dijual &amp; permintaan Dicari mahasiswa/warga
           Indralaya.
         </p>
 
-        <div className="mt-4 grid grid-cols-3 border-2 border-black">
+        <div className="mt-4 grid grid-cols-3 gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] p-1">
           {[
-            { key: "semua", label: "Semua", bg: "bg-[#FFD23F]" },
-            { key: "DIJUAL", label: "Dijual", bg: "bg-[#88D498]" },
-            { key: "DICARI", label: "Dicari", bg: "bg-[#FFA552]" },
+            { key: "semua", label: "Semua", activeBg: "bg-[#2563EB] text-white shadow-xs" },
+            { key: "DIJUAL", label: "Dijual", activeBg: "bg-[#10B981] text-white shadow-xs" },
+            { key: "DICARI", label: "Dicari", activeBg: "bg-[#0F172A] text-white shadow-xs" },
           ].map((tab) => (
             <button
               key={tab.key}
@@ -63,8 +63,8 @@ export function TimelineFeed({
                 popElement(e.currentTarget);
                 updateQuery({ type: tab.key });
               }}
-              className={`min-h-[44px] cursor-pointer border-r-2 last:border-r-0 border-black text-xs font-bold uppercase brutal-interactive brutal-press ${
-                activeType === tab.key ? tab.bg : "bg-white hover:bg-[#F4F1E8]"
+              className={`min-h-[40px] cursor-pointer rounded-full text-xs font-semibold brutal-interactive brutal-press ${
+                activeType === tab.key ? tab.activeBg : "text-[#475569] hover:text-[#0F172A]"
               }`}
             >
               {tab.label}
@@ -72,12 +72,12 @@ export function TimelineFeed({
           ))}
         </div>
 
-        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <select
             aria-label="Filter area kos linimasa"
             value={activeLocation}
             onChange={(e) => updateQuery({ location: e.target.value })}
-            className="min-h-[44px] border-2 border-black bg-[#FFFDF5] px-3 text-xs font-bold"
+            className="min-h-[42px] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-xs font-semibold text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none"
           >
             <option value="semua">Semua Area Kos</option>
             {LOCATIONS_MASTER.map((l) => (
@@ -91,7 +91,7 @@ export function TimelineFeed({
             aria-label="Filter kategori linimasa"
             value={activeCategory}
             onChange={(e) => updateQuery({ category: e.target.value })}
-            className="min-h-[44px] border-2 border-black bg-[#FFFDF5] px-3 text-xs font-bold"
+            className="min-h-[42px] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-xs font-semibold text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none"
           >
             <option value="semua">Semua Kategori</option>
             {CATEGORIES_MASTER.map((c) => (
@@ -122,10 +122,10 @@ export function TimelineFeed({
 
       {/* Feed */}
       {posts.length === 0 ? (
-        <div className="border-2 border-black bg-white p-8 text-center brutal-shadow-sm">
-          <p className="font-display text-base font-bold">Belum ada postingan pada filter ini.</p>
-          <p className="mt-1 text-xs text-[#52525B]">
-            Jadilah yang pertama memposting permintaan DICARI atau penawaran DIJUAL!
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-8 text-center brutal-shadow-sm">
+          <p className="text-base font-bold text-[#0F172A]">Belum ada postingan pada filter ini.</p>
+          <p className="mt-1 text-xs text-[#64748B]">
+            Jadilah yang pertama memposting permintaan Dicari atau penawaran Dijual!
           </p>
         </div>
       ) : (

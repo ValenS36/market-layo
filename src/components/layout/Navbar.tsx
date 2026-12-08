@@ -73,29 +73,29 @@ export function Navbar({
   }
 
   const navLinkClass = (href: string) =>
-    `px-2.5 py-1.5 text-sm font-bold brutal-interactive ${
+    `rounded-full px-3.5 py-1.5 text-sm font-semibold brutal-interactive ${
       pathname === href
-        ? "bg-white text-black border-2 border-black brutal-shadow-sm"
-        : "text-black border-2 border-transparent hover:border-black hover:bg-[#FFFDF5]"
+        ? "bg-[#EFF6FF] text-[#2563EB]"
+        : "text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
     }`;
 
   return (
     <header
       ref={headerRef}
-      className={`sticky top-0 z-40 border-b-[2.5px] border-black bg-[#FF8A1F] transition-shadow duration-150 ${
-        scrolled ? "shadow-[0_4px_0px_#000000]" : ""
+      className={`sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md transition-shadow duration-200 ${
+        scrolled ? "shadow-[0_4px_16px_rgba(15,23,42,0.06)]" : ""
       }`}
     >
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-3 md:px-6">
         <div className="flex items-center gap-4 lg:gap-6">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center border-2 border-black bg-[#111111] px-3 py-1 font-display text-base font-bold tracking-tight text-[#FFD23F] shadow-[3px_3px_0px_#FFFDF5] brutal-interactive brutal-hover-lift brutal-press md:text-lg"
+            className="inline-flex min-h-[42px] items-center rounded-xl bg-[#2563EB] px-3.5 py-1.5 text-base font-bold tracking-tight text-white shadow-sm brutal-interactive hover:bg-[#1D4ED8] brutal-press md:text-lg"
           >
-            MARKETLAYO
+            MarketLayo
           </Link>
 
-          <nav className="hidden items-center gap-1.5 md:flex">
+          <nav className="hidden items-center gap-1 md:flex">
             <Link
               href="/"
               data-nav-active={pathname === "/" ? "true" : "false"}
@@ -130,7 +130,7 @@ export function Navbar({
               <Link
                 href="/admin"
                 data-nav-active={pathname.startsWith("/admin") ? "true" : "false"}
-                className="inline-flex items-center gap-1 border-2 border-black bg-[#C4B5FD] px-2.5 py-1.5 text-xs font-bold text-black brutal-shadow-sm brutal-interactive brutal-hover-lift brutal-press"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#C7D2FE] bg-[#EEF2FF] px-3 py-1.5 text-xs font-semibold text-[#4338CA] brutal-interactive hover:bg-[#E0E7FF]"
               >
                 <ShieldAlert className="h-3.5 w-3.5" />
                 Admin
@@ -140,18 +140,18 @@ export function Navbar({
         </div>
 
         <form onSubmit={submitSearch} className="hidden max-w-md flex-1 md:flex">
-          <div className="flex w-full border-2 border-black bg-white brutal-shadow-sm transition-shadow focus-within:shadow-[4px_4px_0px_#000]">
+          <div className="flex w-full items-center overflow-hidden rounded-full border border-[#E2E8F0] bg-[#F8FAFC] transition-all focus-within:border-[#2563EB] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#2563EB]/15">
             <input
               type="search"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Cari kasur, laptop, buku di Indralaya..."
-              className="min-h-[44px] w-full bg-transparent px-3 text-sm text-black placeholder:text-[#52525B] focus:outline-none"
+              className="min-h-[42px] w-full bg-transparent px-4 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none"
             />
             <button
               type="submit"
               aria-label="Cari produk"
-              className="flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center border-l-2 border-black bg-[#111111] px-3 font-bold text-[#FFD23F] transition-colors hover:bg-[#27272A]"
+              className="flex min-h-[42px] min-w-[44px] cursor-pointer items-center justify-center px-3 text-[#64748B] transition-colors hover:text-[#2563EB]"
             >
               <Search className="h-4 w-4" />
             </button>
@@ -162,13 +162,13 @@ export function Navbar({
           <Link
             href="/chat"
             aria-label="Inbox Chat"
-            className="relative flex min-h-[44px] min-w-[44px] items-center justify-center border-2 border-black bg-white text-black brutal-shadow-sm brutal-interactive brutal-hover-lift brutal-press"
+            className="relative flex min-h-[42px] min-w-[42px] items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[#334155] shadow-xs brutal-interactive hover:border-[#CBD5E1] hover:bg-[#F8FAFC] brutal-press"
           >
-            <MessageSquare className="h-5 w-5" />
+            <MessageSquare className="h-4 w-4" />
             {unreadChatCount > 0 && (
               <span
                 data-unread-badge="true"
-                className="absolute -right-1.5 -top-1.5 flex h-5 min-w-[20px] items-center justify-center border-2 border-white bg-[#111111] px-1 font-mono text-[10px] font-bold text-[#FFD23F]"
+                className="absolute -right-1 -top-1 flex h-5 min-w-[20px] items-center justify-center rounded-full border-2 border-white bg-[#EF4444] px-1 font-mono text-[10px] font-bold text-white"
               >
                 {unreadChatCount > 9 ? "9+" : unreadChatCount}
               </span>
@@ -177,16 +177,16 @@ export function Navbar({
 
           <Link
             href="/posting/baru"
-            className="hidden min-h-[44px] items-center gap-1.5 border-2 border-black bg-[#88D498] px-3.5 py-2 font-display text-sm font-bold text-black hover:bg-[#77c988] brutal-shadow-sm brutal-interactive brutal-hover-lift brutal-press md:inline-flex"
+            className="hidden min-h-[42px] items-center gap-1.5 rounded-full bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white shadow-sm brutal-interactive hover:bg-[#1D4ED8] brutal-press md:inline-flex"
           >
             <Plus className="h-4 w-4" />
-            POSTING
+            Posting
           </Link>
 
           {user ? (
             <Link
               href="/profil"
-              className="inline-flex min-h-[44px] items-center gap-2 border-2 border-black bg-[#74B9FF] px-3 py-1.5 font-display text-xs font-bold text-black hover:bg-[#5caaf7] brutal-shadow-sm brutal-interactive brutal-hover-lift brutal-press"
+              className="inline-flex h-[42px] min-w-[42px] items-center justify-center rounded-full bg-[#0F172A] px-3 text-xs font-semibold text-white shadow-xs brutal-interactive hover:bg-[#1E293B] brutal-press"
               title={user.fullName}
             >
               <span>{user.fullName.slice(0, 2).toUpperCase()}</span>
@@ -194,7 +194,7 @@ export function Navbar({
           ) : (
             <Link
               href="/login"
-              className="inline-flex min-h-[44px] items-center border-2 border-black bg-white px-3.5 py-2 font-display text-xs font-bold text-black hover:bg-[#FFFDF5] brutal-shadow-sm brutal-interactive brutal-hover-lift brutal-press"
+              className="inline-flex min-h-[42px] items-center rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] shadow-xs brutal-interactive hover:bg-[#F8FAFC] brutal-press"
             >
               Masuk
             </Link>
@@ -205,20 +205,20 @@ export function Navbar({
       {/* Mobile inline search bar */}
       <form
         onSubmit={submitSearch}
-        className="border-t-2 border-black bg-[#FF9D42] px-4 py-2 md:hidden"
+        className="border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 md:hidden"
       >
-        <div className="flex w-full border-2 border-black bg-white">
+        <div className="flex w-full items-center overflow-hidden rounded-full border border-[#E2E8F0] bg-white focus-within:border-[#2563EB]">
           <input
             type="search"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Cari barang bekas Indralaya..."
-            className="min-h-[44px] w-full bg-transparent px-3 text-sm text-black placeholder:text-[#52525B] focus:outline-none"
+            className="min-h-[42px] w-full bg-transparent px-4 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none"
           />
           <button
             type="submit"
             aria-label="Cari"
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center border-l-2 border-black bg-[#111111] text-[#FFD23F]"
+            className="flex min-h-[42px] min-w-[44px] items-center justify-center text-[#64748B] hover:text-[#2563EB]"
           >
             <Search className="h-4 w-4" />
           </button>

@@ -99,11 +99,11 @@ export function MyProductsClient({
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      <div className="flex flex-col justify-between gap-4 border-2 md:border-[2.5px] border-black bg-white p-5 sm:flex-row sm:items-center brutal-shadow-sm">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 sm:flex-row sm:items-center brutal-shadow-sm">
         <div>
-          <h1 className="font-display text-2xl font-bold">Barang Saya &amp; Konfirmasi P2P</h1>
-          <p className="mt-1 text-xs text-[#52525B]">
-            Ubah status TERSEDIA / TERJUAL, proses pengajuan beli pembeli, atau ajukan Boost.
+          <h1 className="text-2xl font-bold text-[#0F172A]">Barang Saya &amp; Konfirmasi P2P</h1>
+          <p className="mt-1 text-xs text-[#64748B]">
+            Ubah status Tersedia / Terjual, proses pengajuan beli pembeli, atau ajukan Boost.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -117,31 +117,35 @@ export function MyProductsClient({
 
       {/* Incoming P2P Transactions Notification Panel */}
       {incomingP2P.length > 0 && (
-        <div className="space-y-3 border-[2.5px] border-black bg-[#FFD23F] p-4 md:p-5 brutal-shadow-md">
-          <div className="flex items-center gap-2 font-display text-lg font-bold">
-            <Bell className="h-5 w-5" />
-            <span>{incomingP2P.length} USER INGIN TRANSAKSI (P2P)</span>
+        <div className="space-y-3 rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF] p-5 brutal-shadow-sm">
+          <div className="flex items-center gap-2 text-lg font-bold text-[#0F172A]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563EB] text-white">
+              <Bell className="h-4 w-4" />
+            </div>
+            <span>{incomingP2P.length} User Ingin Transaksi (P2P)</span>
           </div>
           <div className="space-y-3">
             {incomingP2P.map((tx) => (
               <div
                 key={tx.id}
-                className="flex flex-col justify-between gap-3 border-2 border-black bg-white p-4 md:flex-row md:items-center"
+                className="flex flex-col justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-xs md:flex-row md:items-center"
               >
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-display text-base font-bold">{tx.productTitle}</span>
+                    <span className="text-base font-bold text-[#0F172A]">{tx.productTitle}</span>
                     <BrutalBadge tone={tx.paymentMethod === "QR_PENJUAL" ? "sky" : "mint"}>
-                      {tx.paymentMethod === "QR_PENJUAL" ? "QRIS PENJUAL" : "COD TUNAI"}
+                      {tx.paymentMethod === "QR_PENJUAL" ? "QRIS Penjual" : "COD Tunai"}
                     </BrutalBadge>
                   </div>
-                  <p className="text-xs font-medium">
-                    Pembeli: <strong>{tx.buyerName}</strong> • Nominal:{" "}
-                    <strong className="font-mono">{formatRupiah(tx.productPrice)}</strong> •{" "}
-                    {formatRelativeTimeId(tx.createdAt)}
+                  <p className="text-xs font-medium text-[#334155]">
+                    Pembeli: <strong className="text-[#0F172A]">{tx.buyerName}</strong> • Nominal:{" "}
+                    <strong className="font-mono text-[#0F172A]">
+                      {formatRupiah(tx.productPrice)}
+                    </strong>{" "}
+                    • {formatRelativeTimeId(tx.createdAt)}
                   </p>
                   {tx.buyerNote && (
-                    <p className="border-l-2 border-black pl-2 text-xs text-[#52525B]">
+                    <p className="border-l-2 border-[#2563EB] pl-2.5 text-xs text-[#64748B]">
                       Catatan: {tx.buyerNote}
                     </p>
                   )}
@@ -186,7 +190,7 @@ export function MyProductsClient({
       )}
 
       {/* Filter Tabs */}
-      <div className="grid grid-cols-4 border-2 border-black bg-white">
+      <div className="grid grid-cols-4 gap-1 rounded-full border border-[#E2E8F0] bg-white p-1 shadow-xs">
         {[
           { key: "ALL", label: `Semua (${products.length})` },
           { key: "TERSEDIA", label: "Tersedia" },
@@ -197,8 +201,10 @@ export function MyProductsClient({
             key={t.key}
             type="button"
             onClick={() => setTab(t.key as typeof tab)}
-            className={`min-h-[44px] cursor-pointer border-r-2 last:border-r-0 border-black text-xs font-bold ${
-              tab === t.key ? "bg-[#FFD23F]" : "hover:bg-[#F4F1E8]"
+            className={`min-h-[40px] cursor-pointer rounded-full text-xs font-semibold transition-colors ${
+              tab === t.key
+                ? "bg-[#2563EB] text-white shadow-xs"
+                : "text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
             }`}
           >
             {t.label}
@@ -209,8 +215,8 @@ export function MyProductsClient({
       {/* Product List */}
       {filtered.length === 0 ? (
         <BrutalCard className="p-8 text-center">
-          <p className="font-display text-base font-bold">Belum ada barang di tab ini.</p>
-          <Link href="/barang-saya/tambah" className="mt-3 inline-block">
+          <p className="text-base font-bold text-[#0F172A]">Belum ada barang di tab ini.</p>
+          <Link href="/barang-saya/tambah" className="mt-4 inline-block">
             <BrutalButton variant="yellow">+ Tambah Barang Sekarang</BrutalButton>
           </Link>
         </BrutalCard>
@@ -225,23 +231,25 @@ export function MyProductsClient({
                     <img
                       src={item.thumbnailUrl}
                       alt={item.title}
-                      className="h-20 w-20 shrink-0 border-2 border-black object-cover"
+                      className="h-20 w-20 shrink-0 rounded-xl border border-[#E2E8F0] object-cover"
                     />
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <BrutalBadge tone={isSold ? "concrete" : "mint"}>
                           {item.status}
                         </BrutalBadge>
-                        {item.isPromoted && <BrutalBadge tone="yellow">★ BOOST</BrutalBadge>}
+                        {item.isPromoted && <BrutalBadge tone="sky">★ Boost</BrutalBadge>}
                       </div>
                       <Link
                         href={`/barang/${item.slug}`}
-                        className="block font-display text-base font-bold hover:underline"
+                        className="block text-base font-bold text-[#0F172A] hover:text-[#2563EB] hover:underline"
                       >
                         {item.title}
                       </Link>
-                      <p className="font-mono text-sm font-bold">{formatRupiah(item.price)}</p>
-                      <p className="text-xs text-[#52525B]">
+                      <p className="font-mono text-sm font-bold text-[#0F172A]">
+                        {formatRupiah(item.price)}
+                      </p>
+                      <p className="text-xs text-[#64748B]">
                         {item.categoryName} • {item.locationName}
                       </p>
                     </div>
@@ -250,7 +258,7 @@ export function MyProductsClient({
                   <div className="flex flex-wrap gap-2">
                     <BrutalButton
                       type="button"
-                      variant={isSold ? "mint" : "concrete"}
+                      variant={isSold ? "mint" : "white"}
                       size="sm"
                       disabled={busyId === item.id}
                       onClick={() => handleToggleStatus(item)}
@@ -287,14 +295,14 @@ export function MyProductsClient({
 
       {/* Private QR Proof Preview Modal */}
       {proofPreviewUrl && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-md border-[3px] border-black bg-[#FFFDF5] p-5 brutal-shadow-lg">
-            <div className="flex items-center justify-between border-b-2 border-black pb-2.5">
-              <h3 className="font-display text-base font-bold">Bukti Pembayaran QRIS (Privat)</h3>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+              <h3 className="text-base font-bold text-[#0F172A]">Bukti Pembayaran QRIS (Privat)</h3>
               <button
                 type="button"
                 onClick={() => setProofPreviewUrl(null)}
-                className="flex min-h-[44px] min-w-[44px] items-center justify-center border-2 border-black bg-white"
+                className="flex min-h-[40px] min-w-[40px] cursor-pointer items-center justify-center rounded-full border border-[#E2E8F0] bg-[#F8FAFC] text-[#334155] hover:bg-[#F1F5F9]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -302,7 +310,7 @@ export function MyProductsClient({
             <img
               src={proofPreviewUrl}
               alt="Bukti pembayaran pembeli"
-              className="mt-4 max-h-96 w-full border-2 border-black bg-white object-contain"
+              className="mt-4 max-h-96 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] object-contain p-2"
             />
           </div>
         </div>
@@ -310,12 +318,12 @@ export function MyProductsClient({
 
       {/* Confirm Delete Product Modal */}
       {deleteTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-md border-[3px] border-black bg-[#FFFDF5] p-5 brutal-shadow-lg">
-            <h3 className="font-display text-lg font-bold">Hapus Barang dari Katalog?</h3>
-            <p className="mt-2 text-sm text-[#52525B]">
-              Barang <strong>{deleteTarget.title}</strong> dan postingan DIJUAL terkait di Linimasa
-              akan dihapus permanen dari daftar publik.
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-2xl">
+            <h3 className="text-lg font-bold text-[#0F172A]">Hapus Barang dari Katalog?</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
+              Barang <strong className="text-[#0F172A]">{deleteTarget.title}</strong> dan postingan
+              Dijual terkait di Linimasa akan dihapus permanen dari daftar publik.
             </p>
             <div className="mt-5 grid grid-cols-2 gap-3">
               <BrutalButton type="button" variant="white" onClick={() => setDeleteTarget(null)}>

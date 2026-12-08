@@ -68,60 +68,68 @@ export default async function AdminDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
         <div>
-          <h1 className="font-display text-2xl font-bold md:text-3xl">
-            DASHBOARD ADMIN — SKENARIO DASAR
+          <h1 className="text-2xl font-bold text-[#0F172A] md:text-3xl">
+            Dashboard Admin — Skenario Dasar
           </h1>
-          <p className="text-xs text-[#52525B] md:text-sm">
+          <p className="mt-0.5 text-xs text-[#64748B] md:text-sm">
             Pemantauan KPI monetisasi Opsi 1, verifikasi KTP/KTM privat, dan moderasi komunitas.
           </p>
         </div>
-        <div className="flex gap-2">
-          <BrutalBadge tone="yellow">TARGET TH 1: Rp 6.750.000</BrutalBadge>
+        <div className="flex flex-wrap gap-2">
+          <BrutalBadge tone="mint">TARGET TH 1: Rp 6.750.000</BrutalBadge>
           <BrutalBadge tone="white">OPSI 1 • MYSQL</BrutalBadge>
         </div>
       </div>
 
-      {/* 4 KPI Cards (Verbatim Spec 10.2 & Figma 09) */}
+      {/* 4 Clean KPI Cards (Figma 09 Clean Theme v2) */}
       <StaggerGrid animKey="admin-kpi" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="border-2 md:border-[2.5px] border-black bg-[#C4B5FD] p-5 brutal-shadow-md">
-          <p className="font-mono text-[11px] font-bold uppercase">PENGGUNA AKTIF</p>
-          <p className="mt-2 font-mono text-3xl font-bold">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 brutal-shadow-sm">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#64748B]">
+            PENGGUNA AKTIF
+          </p>
+          <p className="mt-2 font-mono text-3xl font-bold text-[#0F172A]">
             <AnimatedNumber value={activeUsersCount} />
           </p>
-          <p className="mt-2 text-xs font-medium">
+          <p className="mt-2 text-xs font-medium text-[#64748B]">
             Target Skenario Dasar Th 1: 500 ({userPct >= 0 ? `+${userPct}%` : `${userPct}%`})
           </p>
         </div>
 
-        <div className="border-2 md:border-[2.5px] border-black bg-[#88D498] p-5 brutal-shadow-md">
-          <p className="font-mono text-[11px] font-bold uppercase">PENJUAL &amp; POSTINGAN</p>
+        <div className="rounded-2xl border border-[#2563EB] bg-[#2563EB] p-5 text-white brutal-shadow-md">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-wide text-white/85">
+            PENJUAL &amp; POSTINGAN
+          </p>
           <p className="mt-2 font-mono text-3xl font-bold">
             <AnimatedNumber value={activeSellersCount} /> /{" "}
             <AnimatedNumber value={activeProductsCount} />
           </p>
-          <p className="mt-2 text-xs font-medium">
+          <p className="mt-2 text-xs font-medium text-white/85">
             Penjual KTP Valid / Barang Aktif (Target: ~181 penjual)
           </p>
         </div>
 
-        <div className="border-2 md:border-[2.5px] border-black bg-[#FFA552] p-5 brutal-shadow-md">
-          <p className="font-mono text-[11px] font-bold uppercase">MITRA SPONSOR AKTIF</p>
-          <p className="mt-2 font-mono text-3xl font-bold">
-            <AnimatedNumber value={activeSponsorsCount} suffix=" MITRA" />
+        <div className="rounded-2xl border border-[#FED7AA] bg-[#FFF7ED] p-5 text-[#9A3412] brutal-shadow-sm">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#C2410C]">
+            MITRA SPONSOR AKTIF
           </p>
-          <p className="mt-2 text-xs font-medium">
+          <p className="mt-2 font-mono text-3xl font-bold">
+            <AnimatedNumber value={activeSponsorsCount} suffix=" Mitra" />
+          </p>
+          <p className="mt-2 text-xs font-medium text-[#C2410C]">
             Rotasi Merata Beranda &amp; Linimasa (Target: ≥7 mitra)
           </p>
         </div>
 
-        <div className="border-2 md:border-[2.5px] border-black bg-[#FFD23F] p-5 brutal-shadow-md">
-          <p className="font-mono text-[11px] font-bold uppercase">PENDAPATAN JASA BLN INI</p>
-          <p className="mt-2 font-mono text-2xl font-bold">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 brutal-shadow-sm">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#64748B]">
+            PENDAPATAN JASA BLN INI
+          </p>
+          <p className="mt-2 font-mono text-2xl font-bold text-[#0F172A]">
             <AnimatedNumber value={totalMonthRev} format="rupiah" />
           </p>
-          <p className="mt-2 text-[11px] font-bold">
+          <p className="mt-2 text-[11px] font-semibold text-[#64748B]">
             Boost {formatRupiah(boostRev)} • Sponsor {formatRupiah(sponsorRev)} • Lencana{" "}
             {formatRupiah(badgeRev)}
           </p>
@@ -130,16 +138,19 @@ export default async function AdminDashboardPage() {
 
       {/* Priority Queues */}
       <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="font-display text-lg font-bold">
+        <div className="flex items-center justify-between rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-4 py-2.5">
+          <h2 className="text-sm font-bold text-[#0F172A] md:text-base">
             Antrean Verifikasi KTP/KTM Penjual Terbaru
           </h2>
-          <Link href="/admin/penjual" className="text-xs font-bold underline">
+          <Link
+            href="/admin/penjual"
+            className="text-xs font-semibold text-[#2563EB] hover:underline"
+          >
             Buka Semua Penjual →
           </Link>
         </div>
         {pendingSellers.length === 0 ? (
-          <div className="border-2 border-black bg-white p-4 text-xs font-bold text-[#52525B]">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 text-xs font-semibold text-[#64748B]">
             Semua pengajuan penjual sudah ditinjau.
           </div>
         ) : (
@@ -160,16 +171,19 @@ export default async function AdminDashboardPage() {
       </section>
 
       <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="font-display text-lg font-bold">
+        <div className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] px-4 py-2.5">
+          <h2 className="text-sm font-bold text-[#0F172A] md:text-base">
             Antrean Verifikasi Bukti Bayar QR Jasa
           </h2>
-          <Link href="/admin/pembayaran" className="text-xs font-bold underline">
+          <Link
+            href="/admin/pembayaran"
+            className="text-xs font-semibold text-[#2563EB] hover:underline"
+          >
             Buka Semua Pembayaran →
           </Link>
         </div>
         {pendingPayments.length === 0 ? (
-          <div className="border-2 border-black bg-white p-4 text-xs font-bold text-[#52525B]">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 text-xs font-semibold text-[#64748B]">
             Tidak ada bukti transfer jasa menunggu verifikasi.
           </div>
         ) : (

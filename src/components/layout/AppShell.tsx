@@ -29,7 +29,7 @@ export async function AppShell({
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FFFDF5]">
+    <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#0F172A]">
       <Navbar user={user} unreadChatCount={unreadChatCount} initialQuery={initialQuery} />
       <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 md:px-6">
         <PageReveal>{children}</PageReveal>

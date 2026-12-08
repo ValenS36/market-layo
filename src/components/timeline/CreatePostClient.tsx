@@ -104,10 +104,10 @@ export function CreatePostClient({
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-bold md:text-3xl">
+        <h1 className="text-2xl font-bold text-[#0F172A] md:text-3xl">
           Buat Postingan di Linimasa
         </h1>
-        <p className="mt-1 text-sm text-[#52525B]">
+        <p className="mt-1 text-sm text-[#64748B]">
           Pilih jenis postingan sesuai kebutuhanmu di komunitas MarketLayo Indralaya.
         </p>
       </div>
@@ -120,12 +120,14 @@ export function CreatePostClient({
             setError(null);
             setPostType("DICARI");
           }}
-          className={`flex min-h-[84px] cursor-pointer flex-col items-start justify-between border-2 md:border-[2.5px] border-black p-4 text-left ${
-            postType === "DICARI" ? "bg-[#FFA552] brutal-shadow-md" : "bg-white hover:bg-[#F4F1E8]"
+          className={`flex min-h-[88px] cursor-pointer flex-col items-start justify-between rounded-2xl border p-4 text-left transition-all ${
+            postType === "DICARI"
+              ? "border-[#2563EB] bg-[#EFF6FF] ring-2 ring-[#2563EB]/20 shadow-sm"
+              : "border-[#E2E8F0] bg-white hover:bg-[#F8FAFC]"
           }`}
         >
-          <BrutalBadge tone="orange">DICARI (PERMINTAAN)</BrutalBadge>
-          <p className="mt-2 font-display text-sm font-bold">
+          <BrutalBadge tone="orange">Dicari (Permintaan)</BrutalBadge>
+          <p className="mt-2 text-sm font-semibold text-[#0F172A]">
             Butuh barang bekas? Posting kriteria &amp; anggaranmu.
           </p>
         </button>
@@ -133,25 +135,25 @@ export function CreatePostClient({
         <button
           type="button"
           onClick={handleSelectDijualTab}
-          className={`flex min-h-[84px] cursor-pointer flex-col items-start justify-between border-2 md:border-[2.5px] border-black p-4 text-left ${
+          className={`flex min-h-[88px] cursor-pointer flex-col items-start justify-between rounded-2xl border p-4 text-left transition-all ${
             !isSeller
-              ? "bg-[#D4D4D8] text-[#111111]"
+              ? "border-[#E2E8F0] bg-[#F1F5F9] text-[#475569]"
               : postType === "DIJUAL"
-              ? "bg-[#88D498] brutal-shadow-md"
-              : "bg-white hover:bg-[#F4F1E8]"
+              ? "border-[#10B981] bg-[#ECFDF5] ring-2 ring-[#10B981]/20 shadow-sm"
+              : "border-[#E2E8F0] bg-white hover:bg-[#F8FAFC]"
           }`}
         >
           <div className="flex w-full items-center justify-between gap-2">
-            <BrutalBadge tone={isSeller ? "mint" : "concrete"}>DIJUAL (PENAWARAN)</BrutalBadge>
+            <BrutalBadge tone={isSeller ? "mint" : "concrete"}>Dijual (Penawaran)</BrutalBadge>
             {!isSeller && (
-              <span className="inline-flex items-center gap-1 border border-black bg-white px-2 py-0.5 text-[10px] font-bold">
-                <Lock className="h-3 w-3" /> KHUSUS PENJUAL
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#E2E8F0] bg-white px-2.5 py-0.5 text-[10px] font-semibold text-[#475569]">
+                <Lock className="h-3 w-3" /> Khusus Penjual
               </span>
             )}
           </div>
-          <p className="mt-2 font-display text-sm font-bold">
+          <p className="mt-2 text-sm font-semibold text-[#0F172A]">
             {isSeller
-              ? "Pilih 1 barang TERSEDIA dari Barang Saya untuk ditawarkan."
+              ? "Pilih 1 barang Tersedia dari Barang Saya untuk ditawarkan."
               : "Terkunci untuk Pengguna Umum — Klik untuk daftar menjadi Penjual."}
           </p>
         </button>
@@ -161,13 +163,13 @@ export function CreatePostClient({
         <form onSubmit={handleSubmit} className="space-y-5">
           {postType === "DIJUAL" ? (
             <>
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-black pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3.5">
                 <div>
-                  <h2 className="font-display text-lg font-bold">
+                  <h2 className="text-lg font-bold text-[#0F172A]">
                     Pilih 1 Barang dari Katalog Barang Saya
                   </h2>
-                  <p className="text-xs text-[#52525B]">
-                    Aturan Linimasa: maksimal 1 produk untuk 1 postingan DIJUAL aktif.
+                  <p className="text-xs text-[#64748B]">
+                    Aturan Linimasa: maksimal 1 produk untuk 1 postingan Dijual aktif.
                   </p>
                 </div>
                 <Link href="/barang-saya/tambah">
@@ -178,14 +180,14 @@ export function CreatePostClient({
               </div>
 
               {sellerProducts.length === 0 ? (
-                <div className="border-2 border-black bg-[#F4F1E8] p-5 text-center">
-                  <p className="text-sm font-bold">
-                    Belum ada barang berstatus TERSEDIA di menu Barang Saya.
+                <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center">
+                  <p className="text-sm font-bold text-[#0F172A]">
+                    Belum ada barang berstatus Tersedia di menu Barang Saya.
                   </p>
-                  <p className="mt-1 text-xs text-[#52525B]">
+                  <p className="mt-1 text-xs text-[#64748B]">
                     Tambahkan barang ke katalog terlebih dahulu sebelum mempostingnya ke Linimasa.
                   </p>
-                  <Link href="/barang-saya/tambah" className="mt-3 inline-block">
+                  <Link href="/barang-saya/tambah" className="mt-4 inline-block">
                     <BrutalButton type="button" variant="yellow">
                       + Tambah Barang ke Katalog →
                     </BrutalButton>
@@ -198,12 +200,12 @@ export function CreatePostClient({
                     return (
                       <label
                         key={prod.id}
-                        className={`flex items-center gap-3 border-2 border-black p-3 ${
+                        className={`flex items-center gap-3 rounded-xl border p-3 transition-all ${
                           prod.hasActiveTimelinePost
-                            ? "cursor-not-allowed bg-[#D4D4D8] opacity-70"
+                            ? "cursor-not-allowed border-[#E2E8F0] bg-[#F1F5F9] opacity-65"
                             : selected
-                            ? "cursor-pointer bg-[#88D498]/40 brutal-shadow-sm"
-                            : "cursor-pointer bg-white hover:bg-[#FFFDF5]"
+                            ? "cursor-pointer border-[#2563EB] bg-[#EFF6FF]/60 ring-1 ring-[#2563EB]"
+                            : "cursor-pointer border-[#E2E8F0] bg-white hover:bg-[#F8FAFC]"
                         }`}
                       >
                         <input
@@ -213,19 +215,21 @@ export function CreatePostClient({
                           disabled={prod.hasActiveTimelinePost}
                           checked={selected}
                           onChange={() => setSelectedProductId(prod.id)}
-                          className="h-4 w-4 accent-black"
+                          className="h-4 w-4 accent-[#2563EB]"
                         />
                         <img
                           src={prod.thumbnailUrl}
                           alt={prod.title}
-                          className="h-14 w-14 shrink-0 border-2 border-black object-cover"
+                          className="h-14 w-14 shrink-0 rounded-xl border border-[#E2E8F0] object-cover"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate font-display text-sm font-bold">{prod.title}</p>
-                          <p className="font-mono text-xs font-bold">{formatRupiah(prod.price)}</p>
+                          <p className="truncate text-sm font-bold text-[#0F172A]">{prod.title}</p>
+                          <p className="font-mono text-xs font-bold text-[#2563EB]">
+                            {formatRupiah(prod.price)}
+                          </p>
                           {prod.hasActiveTimelinePost && (
-                            <span className="mt-1 inline-flex items-center gap-1 border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold">
-                              <CheckCircle2 className="h-3 w-3" /> Sudah aktif di Linimasa
+                            <span className="mt-1 inline-flex items-center gap-1 rounded-full border border-[#E2E8F0] bg-white px-2 py-0.5 text-[10px] font-semibold text-[#475569]">
+                              <CheckCircle2 className="h-3 w-3 text-[#10B981]" /> Sudah aktif di Linimasa
                             </span>
                           )}
                         </div>
@@ -236,7 +240,7 @@ export function CreatePostClient({
               )}
 
               <div>
-                <label className="mb-1.5 block text-sm font-bold">
+                <label className="mb-1.5 block text-sm font-semibold text-[#334155]">
                   Catatan / Caption Linimasa
                 </label>
                 <textarea
@@ -245,7 +249,7 @@ export function CreatePostClient({
                   placeholder="Contoh: Butuh cepat sebelum akhir pekan, masih bisa nego tipis untuk ambil di Gang Lampung!"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full border-2 border-black bg-white p-3 text-sm focus:outline-none focus:shadow-[3px_3px_0px_#000]"
+                  className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-sm text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/15"
                 />
               </div>
             </>
@@ -262,11 +266,13 @@ export function CreatePostClient({
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-sm font-bold">Kategori</label>
+                  <label className="mb-1.5 block text-sm font-semibold text-[#334155]">
+                    Kategori
+                  </label>
                   <select
                     value={categoryId}
                     onChange={(e) => setCategoryId(e.target.value)}
-                    className="min-h-[44px] w-full border-2 border-black bg-white px-3 text-sm font-bold"
+                    className="min-h-[44px] w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-sm font-semibold text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none"
                   >
                     {CATEGORIES_MASTER.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -276,11 +282,13 @@ export function CreatePostClient({
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-sm font-bold">Area Kos Indralaya</label>
+                  <label className="mb-1.5 block text-sm font-semibold text-[#334155]">
+                    Area Kos Indralaya
+                  </label>
                   <select
                     value={locationId}
                     onChange={(e) => setLocationId(e.target.value)}
-                    className="min-h-[44px] w-full border-2 border-black bg-white px-3 text-sm font-bold"
+                    className="min-h-[44px] w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-sm font-semibold text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none"
                   >
                     {LOCATIONS_MASTER.map((l) => (
                       <option key={l.id} value={l.id}>
@@ -302,7 +310,7 @@ export function CreatePostClient({
               />
 
               <div>
-                <label className="mb-1.5 block text-sm font-bold">
+                <label className="mb-1.5 block text-sm font-semibold text-[#334155]">
                   Deskripsi Kebutuhan &amp; Preferensi COD
                 </label>
                 <textarea
@@ -311,19 +319,21 @@ export function CreatePostClient({
                   placeholder="Jelaskan kondisi yang diharapkan dan area COD yang nyaman..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full border-2 border-black bg-white p-3 text-sm focus:outline-none focus:shadow-[3px_3px_0px_#000]"
+                  className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-sm text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/15"
                 />
               </div>
             </>
           )}
 
           {error && (
-            <div className="border-2 border-black bg-[#FF6B6B] p-3 text-sm font-bold">{error}</div>
+            <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3 text-sm font-semibold text-[#B91C1C]">
+              {error}
+            </div>
           )}
 
           <BrutalButton
             type="submit"
-            variant={postType === "DIJUAL" ? "mint" : "orange"}
+            variant={postType === "DIJUAL" ? "mint" : "yellow"}
             fullWidth
             size="lg"
             disabled={submitting || (postType === "DIJUAL" && !selectedProductId)}
@@ -331,8 +341,8 @@ export function CreatePostClient({
             {submitting
               ? "Menerbitkan..."
               : postType === "DIJUAL"
-              ? "Terbitkan Postingan DIJUAL →"
-              : "Terbitkan Permintaan DICARI →"}
+              ? "Terbitkan Postingan Dijual →"
+              : "Terbitkan Permintaan Dicari →"}
           </BrutalButton>
         </form>
       </BrutalCard>

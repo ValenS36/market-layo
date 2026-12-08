@@ -95,12 +95,12 @@ export function ServiceCheckoutForm({
 
   if (done) {
     return (
-      <BrutalCard className="mx-auto max-w-xl p-6 space-y-4">
-        <div className="border-2 border-black bg-[#88D498] p-4">
-          <div className="flex items-center gap-2 font-display text-lg font-bold">
+      <BrutalCard className="mx-auto max-w-xl space-y-4 p-6">
+        <div className="rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] p-4">
+          <div className="flex items-center gap-2 text-lg font-bold text-[#047857]">
             <CheckCircle2 className="h-5 w-5" /> Pengajuan &amp; Bukti Bayar Diterima!
           </div>
-          <p className="mt-1.5 text-sm">
+          <p className="mt-1.5 text-sm text-[#065F46]">
             Pembayaran sebesar <strong>{formatRupiah(selectedPkg.price)}</strong> sedang menunggu
             verifikasi mutasi Admin. Layanan otomatis aktif segera setelah disetujui.
           </p>
@@ -118,33 +118,39 @@ export function ServiceCheckoutForm({
   }
 
   return (
-    <BrutalCard className="mx-auto max-w-2xl p-6">
-      <h1 className="font-display text-2xl font-bold">{title}</h1>
-      <p className="mt-1 text-sm text-[#52525B]">{subtitle}</p>
+    <BrutalCard className="mx-auto max-w-2xl p-6 md:p-7">
+      <h1 className="text-2xl font-bold text-[#0F172A]">{title}</h1>
+      <p className="mt-1 text-sm text-[#64748B]">{subtitle}</p>
 
       <form onSubmit={submitCheckout} className="mt-5 space-y-5">
         <div>
-          <label className="mb-2 block text-xs font-bold uppercase">Pilih Paket (Opsi 1)</label>
+          <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-[#475569]">
+            Pilih Paket (Opsi 1)
+          </label>
           <div className={`grid gap-3 ${packages.length > 1 ? "sm:grid-cols-3" : "grid-cols-1"}`}>
             {packages.map((pkg) => (
               <button
                 key={pkg.tier}
                 type="button"
                 onClick={() => setSelectedTier(pkg.tier)}
-                className={`flex min-h-[76px] cursor-pointer flex-col items-start justify-between border-2 border-black p-3 text-left ${
-                  selectedTier === pkg.tier ? "bg-[#FFD23F] brutal-shadow-sm" : "bg-white"
+                className={`flex min-h-[80px] cursor-pointer flex-col items-start justify-between rounded-xl border p-3.5 text-left transition-all ${
+                  selectedTier === pkg.tier
+                    ? "border-[#2563EB] bg-[#EFF6FF] ring-2 ring-[#2563EB]/20 shadow-xs"
+                    : "border-[#E2E8F0] bg-white hover:bg-[#F8FAFC]"
                 }`}
               >
-                <span className="text-xs font-bold uppercase">{pkg.label}</span>
-                <span className="font-mono text-lg font-bold">{formatRupiah(pkg.price)}</span>
-                {pkg.note && <span className="text-[11px] text-[#111111]">{pkg.note}</span>}
+                <span className="text-xs font-semibold uppercase text-[#475569]">{pkg.label}</span>
+                <span className="font-mono text-lg font-bold text-[#0F172A]">
+                  {formatRupiah(pkg.price)}
+                </span>
+                {pkg.note && <span className="text-[11px] text-[#64748B]">{pkg.note}</span>}
               </button>
             ))}
           </div>
         </div>
 
         {serviceKind === "IKLAN_SPONSOR" && (
-          <div className="space-y-4 border-2 border-black bg-[#FFFDF5] p-4">
+          <div className="space-y-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
             <BrutalInput
               id="bizName"
               label="Nama Usaha / Mitra"
@@ -162,13 +168,13 @@ export function ServiceCheckoutForm({
               required
             />
             <div>
-              <label className="mb-1.5 block text-sm font-bold">
+              <label className="mb-1.5 block text-sm font-semibold text-[#334155]">
                 Penempatan Slot Rotasi (Tanpa Tambahan Biaya)
               </label>
               <select
                 value={placement}
                 onChange={(e) => setPlacement(e.target.value as typeof placement)}
-                className="min-h-[44px] w-full border-2 border-black bg-white px-3 text-sm font-bold"
+                className="min-h-[44px] w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 text-sm font-semibold text-[#0F172A] focus:border-[#2563EB] focus:outline-none"
               >
                 <option value="KEDUANYA">Beranda &amp; Linimasa Komunitas</option>
                 <option value="BERANDA">Banner Beranda Saja</option>
@@ -193,22 +199,22 @@ export function ServiceCheckoutForm({
         )}
 
         {/* QR Platform + Private Proof Upload */}
-        <div className="space-y-4 border-2 border-black bg-[#F4F1E8] p-4">
+        <div className="space-y-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
           <div className="flex flex-col items-center gap-4 sm:flex-row">
             <img
               src={platformQrisUrl}
               alt="QRIS Statis Platform MarketLayo"
-              className="h-52 w-48 shrink-0 border-2 border-black bg-white object-contain"
+              className="h-52 w-48 shrink-0 rounded-xl border border-[#E2E8F0] bg-white object-contain p-2 shadow-xs"
             />
             <div className="space-y-2 text-xs">
-              <p className="font-display text-base font-bold">
+              <p className="text-base font-bold text-[#0F172A]">
                 Scan QR Platform MarketLayo — {formatRupiah(selectedPkg.price)}
               </p>
-              <p className="text-[#111111]">
+              <p className="leading-relaxed text-[#475569]">
                 Transfer tepat sesuai nominal paket yang dipilih melalui M-Banking / DANA / GoPay /
                 OVO / ShopeePay, lalu unggah screenshot bukti bayar di bawah ini.
               </p>
-              <p className="border border-black bg-[#FFD23F] px-2 py-1 font-bold">
+              <p className="rounded-lg border border-[#BFDBFE] bg-[#EFF6FF] px-3 py-1.5 font-semibold text-[#1D4ED8]">
                 Bukti bayar disimpan privat dan hanya diperiksa oleh Admin.
               </p>
             </div>
@@ -219,11 +225,17 @@ export function ServiceCheckoutForm({
             label="Unggah Bukti Pembayaran QR (Wajib)"
             onUploaded={({ relativePath }) => setProofPath(relativePath)}
           />
-          {proofPath && <p className="font-mono text-xs font-bold">✓ Bukti terunggah privat</p>}
+          {proofPath && (
+            <p className="font-mono text-xs font-semibold text-[#047857]">
+              ✓ Bukti terunggah privat
+            </p>
+          )}
         </div>
 
         {error && (
-          <div className="border-2 border-black bg-[#FF6B6B] p-3 text-sm font-bold">{error}</div>
+          <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3 text-sm font-semibold text-[#B91C1C]">
+            {error}
+          </div>
         )}
 
         <BrutalButton

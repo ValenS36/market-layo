@@ -40,16 +40,16 @@ export function MobileFilterSheet({
       open={open}
       onClose={onClose}
       variant="sheet"
-      containerClassName="max-h-[90vh] w-full overflow-y-auto border-t-[3px] border-black bg-[#FFFDF5] p-5 md:max-w-lg md:border-[3px] md:brutal-shadow-lg"
+      containerClassName="max-h-[90vh] w-full overflow-y-auto rounded-t-3xl border border-[#E2E8F0] bg-white p-5 shadow-2xl md:max-w-lg md:rounded-2xl"
     >
       <div>
-        <div className="flex items-center justify-between border-b-2 border-black pb-3">
-          <h2 className="font-display text-lg font-bold">Filter 4 Kriteria & Urutkan</h2>
+        <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3.5">
+          <h2 className="text-lg font-bold text-[#0F172A]">Filter 4 Kriteria &amp; Urutkan</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup filter"
-            className="flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center border-2 border-black bg-white"
+            className="flex min-h-[40px] min-w-[40px] cursor-pointer items-center justify-center rounded-full border border-[#E2E8F0] bg-[#F8FAFC] text-[#334155] hover:bg-[#F1F5F9]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -57,11 +57,13 @@ export function MobileFilterSheet({
 
         <div className="mt-4 space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-bold uppercase">1. Kategori Barang</label>
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#475569]">
+              1. Kategori Barang
+            </label>
             <select
               value={draft.category}
               onChange={(e) => setDraft({ ...draft, category: e.target.value })}
-              className="min-h-[44px] w-full border-2 border-black bg-white px-3 text-sm font-bold"
+              className="min-h-[44px] w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none"
             >
               <option value="semua">Semua Kategori</option>
               {CATEGORIES_MASTER.map((c) => (
@@ -73,13 +75,13 @@ export function MobileFilterSheet({
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-bold uppercase">
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#475569]">
               2. Area Kos Indralaya
             </label>
             <select
               value={draft.location}
               onChange={(e) => setDraft({ ...draft, location: e.target.value })}
-              className="min-h-[44px] w-full border-2 border-black bg-white px-3 text-sm font-bold"
+              className="min-h-[44px] w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none"
             >
               <option value="semua">Semua Area Kos</option>
               {LOCATIONS_MASTER.map((l) => (
@@ -91,11 +93,13 @@ export function MobileFilterSheet({
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-bold uppercase">3. Kondisi Barang</label>
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#475569]">
+              3. Kondisi Barang
+            </label>
             <select
               value={draft.condition}
               onChange={(e) => setDraft({ ...draft, condition: e.target.value })}
-              className="min-h-[44px] w-full border-2 border-black bg-white px-3 text-sm font-bold"
+              className="min-h-[44px] w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none"
             >
               <option value="semua">Semua Kondisi</option>
               {CONDITIONS_MASTER.map((c) => (
@@ -107,7 +111,9 @@ export function MobileFilterSheet({
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-bold uppercase">4. Rentang Harga (Rp)</label>
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#475569]">
+              4. Rentang Harga (Rp)
+            </label>
             <div className="grid grid-cols-2 gap-3">
               <BrutalInput
                 type="number"
@@ -127,7 +133,9 @@ export function MobileFilterSheet({
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-bold uppercase">Urutkan Hasil</label>
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#475569]">
+              Urutkan Hasil
+            </label>
             <div className="grid grid-cols-3 gap-2">
               {[
                 { key: "terpromosi", label: "Prioritas" },
@@ -138,8 +146,10 @@ export function MobileFilterSheet({
                   key={opt.key}
                   type="button"
                   onClick={() => setDraft({ ...draft, sort: opt.key })}
-                  className={`min-h-[44px] cursor-pointer border-2 border-black text-xs font-bold ${
-                    draft.sort === opt.key ? "bg-[#FFD23F]" : "bg-white"
+                  className={`min-h-[42px] cursor-pointer rounded-xl border text-xs font-semibold transition-colors ${
+                    draft.sort === opt.key
+                      ? "border-[#2563EB] bg-[#2563EB] text-white shadow-xs"
+                      : "border-[#E2E8F0] bg-[#F8FAFC] text-[#334155] hover:bg-[#F1F5F9]"
                   }`}
                 >
                   {opt.label}
@@ -149,7 +159,7 @@ export function MobileFilterSheet({
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-3 border-t-2 border-black pt-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 border-t border-[#E2E8F0] pt-4">
           <BrutalButton
             type="button"
             variant="white"

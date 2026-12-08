@@ -19,10 +19,10 @@ export default async function AdminBadgesPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-bold">
+        <h1 className="text-2xl font-bold text-[#0F172A]">
           Kelola Lencana Penjual Terverifikasi (Rp15.000)
         </h1>
-        <p className="text-xs text-[#52525B]">
+        <p className="mt-1 text-xs text-[#64748B]">
           Persetujuan awal diproses lewat antrean Verifikasi Bayar QR; cabut lencana di sini bila
           penjual melanggar aturan komunitas.
         </p>

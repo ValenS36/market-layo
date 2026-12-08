@@ -14,10 +14,10 @@ export default async function AdminSponsorsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-bold">
+        <h1 className="text-2xl font-bold text-[#0F172A]">
           Kelola Slot &amp; Rotasi Iklan Sponsor Lokal
         </h1>
-        <p className="text-xs text-[#52525B]">
+        <p className="mt-1 text-xs text-[#64748B]">
           Tambahkan mitra sponsor dari jalur WhatsApp Admin atau kelola status mitra yang mendaftar
           lewat website (rotasi ≥7 mitra).
         </p>

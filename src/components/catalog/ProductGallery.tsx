@@ -47,37 +47,39 @@ export function ProductGallery({
 
   return (
     <div ref={rootRef} className="space-y-3">
-      <div className="relative aspect-[4/3] w-full overflow-hidden border-2 md:border-[2.5px] border-black bg-[#F4F1E8] brutal-shadow-sm md:brutal-shadow-md">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F1F5F9] brutal-shadow-sm">
         <img
           ref={imgRef}
           src={safeImages[activeIndex]}
           alt={`${title} foto ${activeIndex + 1}`}
-          className={`h-full w-full object-cover bg-[#F4F1E8] ${isSold ? "grayscale opacity-75" : ""}`}
+          className={`h-full w-full object-cover bg-[#F1F5F9] ${isSold ? "grayscale opacity-70" : ""}`}
         />
 
         <div className="absolute left-3 top-3 flex gap-1.5">
           <span
-            className={`border-2 border-black px-2.5 py-0.5 text-xs font-bold uppercase ${
-              isSold ? "bg-[#D4D4D8]" : "bg-[#88D498]"
+            className={`rounded-full border px-3 py-0.5 text-xs font-semibold uppercase shadow-xs backdrop-blur-xs ${
+              isSold
+                ? "border-[#E2E8F0] bg-[#F1F5F9] text-[#475569]"
+                : "border-[#A7F3D0] bg-[#ECFDF5]/95 text-[#047857]"
             }`}
           >
-            {isSold ? "TERJUAL" : "TERSEDIA"}
+            {isSold ? "Terjual" : "Tersedia"}
           </span>
           {isPromoted && !isSold && (
-            <span className="border-2 border-black bg-[#FFD23F] px-2.5 py-0.5 text-xs font-bold uppercase">
-              ★ BOOST
+            <span className="rounded-full border border-[#BFDBFE] bg-[#EFF6FF]/95 px-3 py-0.5 text-xs font-semibold uppercase text-[#1D4ED8] shadow-xs backdrop-blur-xs">
+              ★ Boost
             </span>
           )}
         </div>
 
-        <span className="absolute right-3 top-3 border-2 border-black bg-black px-2.5 py-1 font-mono text-xs font-bold text-white">
-          {activeIndex + 1} / {safeImages.length} FOTO
+        <span className="absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 font-mono text-xs font-bold text-[#0F172A] shadow-xs backdrop-blur-xs">
+          {activeIndex + 1} / {safeImages.length} Foto
         </span>
 
         {isSold && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/30">
-            <div className="border-[3px] border-black bg-[#D4D4D8] px-5 py-2 font-display text-lg font-bold uppercase brutal-shadow-md">
-              SUDAH TERJUAL
+          <div className="absolute inset-0 flex items-center justify-center bg-[#0F172A]/25 backdrop-blur-[1px]">
+            <div className="rounded-full bg-[#0F172A]/85 px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white shadow-md">
+              Sudah Terjual
             </div>
           </div>
         )}
@@ -91,7 +93,7 @@ export function ProductGallery({
                 setDirection(-1);
                 setActiveIndex((prev) => (prev - 1 + safeImages.length) % safeImages.length);
               }}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 border-2 border-black bg-white px-3 text-xs font-bold brutal-shadow-sm brutal-interactive brutal-press"
+              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 rounded-full bg-white/95 px-3.5 text-xs font-semibold text-[#0F172A] shadow-sm backdrop-blur-xs brutal-interactive hover:bg-white brutal-press"
             >
               <ChevronLeft className="h-4 w-4" /> Sebelumnya
             </button>
@@ -102,7 +104,7 @@ export function ProductGallery({
                 setDirection(1);
                 setActiveIndex((prev) => (prev + 1) % safeImages.length);
               }}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 border-2 border-black bg-white px-3 text-xs font-bold brutal-shadow-sm brutal-interactive brutal-press"
+              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 rounded-full bg-white/95 px-3.5 text-xs font-semibold text-[#0F172A] shadow-sm backdrop-blur-xs brutal-interactive hover:bg-white brutal-press"
             >
               Berikutnya <ChevronRight className="h-4 w-4" />
             </button>
@@ -111,7 +113,7 @@ export function ProductGallery({
       </div>
 
       {safeImages.length > 1 && (
-        <div className="grid grid-cols-5 gap-2">
+        <div className="grid grid-cols-5 gap-2.5">
           {safeImages.map((img, idx) => (
             <button
               key={`${img}-${idx}`}
@@ -121,8 +123,10 @@ export function ProductGallery({
                 setDirection(idx >= activeIndex ? 1 : -1);
                 setActiveIndex(idx);
               }}
-              className={`aspect-square cursor-pointer overflow-hidden border-2 border-black bg-white brutal-interactive ${
-                activeIndex === idx ? "ring-2 ring-black bg-[#FFD23F] p-0.5" : "opacity-80 hover:opacity-100"
+              className={`aspect-square cursor-pointer overflow-hidden rounded-xl border bg-white brutal-interactive ${
+                activeIndex === idx
+                  ? "border-[#2563EB] ring-2 ring-[#2563EB] ring-offset-1"
+                  : "border-[#E2E8F0] opacity-75 hover:opacity-100"
               }`}
             >
               <img src={img} alt={`Thumb ${idx + 1}`} className="h-full w-full object-cover" />

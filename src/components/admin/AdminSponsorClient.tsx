@@ -78,8 +78,8 @@ export function AdminSponsorClient({ rows }: { rows: AdminSponsorRow[] }) {
 
   return (
     <div className="space-y-6">
-      <BrutalCard className="bg-[#C4B5FD]/30 p-5">
-        <h2 className="font-display text-lg font-bold">
+      <BrutalCard className="border-[#BFDBFE] bg-[#EFF6FF]/60 p-5 md:p-6">
+        <h2 className="text-lg font-bold text-[#0F172A]">
           Input Manual Iklan Sponsor (Jalur WA Admin)
         </h2>
         <form onSubmit={addManualWaSponsor} className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -100,7 +100,7 @@ export function AdminSponsorClient({ rows }: { rows: AdminSponsorRow[] }) {
           <select
             value={packageTier}
             onChange={(e) => setPackageTier(e.target.value as typeof packageTier)}
-            className="min-h-[44px] border-2 border-black bg-white px-3 text-sm font-bold"
+            className="min-h-[44px] rounded-xl border border-[#E2E8F0] bg-white px-3.5 text-sm font-semibold text-[#0F172A] focus:border-[#2563EB] focus:outline-none"
           >
             <option value="W1">1 Minggu (Rp 45.000)</option>
             <option value="M1">1 Bulan (Rp 150.000)</option>
@@ -109,7 +109,7 @@ export function AdminSponsorClient({ rows }: { rows: AdminSponsorRow[] }) {
           <select
             value={placement}
             onChange={(e) => setPlacement(e.target.value as typeof placement)}
-            className="min-h-[44px] border-2 border-black bg-white px-3 text-sm font-bold"
+            className="min-h-[44px] rounded-xl border border-[#E2E8F0] bg-white px-3.5 text-sm font-semibold text-[#0F172A] focus:border-[#2563EB] focus:outline-none"
           >
             <option value="KEDUANYA">Beranda &amp; Linimasa</option>
             <option value="BERANDA">Beranda Saja</option>
@@ -127,7 +127,7 @@ export function AdminSponsorClient({ rows }: { rows: AdminSponsorRow[] }) {
           </BrutalButton>
         </form>
         {errorMsg && (
-          <div className="mt-3 border-2 border-black bg-[#FF6B6B] p-2.5 text-xs font-bold">
+          <div className="mt-3 rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs font-semibold text-[#B91C1C]">
             {errorMsg}
           </div>
         )}
@@ -139,14 +139,14 @@ export function AdminSponsorClient({ rows }: { rows: AdminSponsorRow[] }) {
             <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-display text-base font-bold">{ad.businessName}</span>
+                  <span className="text-base font-bold text-[#0F172A]">{ad.businessName}</span>
                   <BrutalBadge tone={ad.status === "AKTIF" ? "mint" : "concrete"}>
                     {ad.status}
                   </BrutalBadge>
                   <BrutalBadge tone="white">{ad.submissionSource}</BrutalBadge>
-                  <BrutalBadge tone="orange">{ad.placement}</BrutalBadge>
+                  <BrutalBadge tone="sky">{ad.placement}</BrutalBadge>
                 </div>
-                <p className="text-xs text-[#52525B]">
+                <p className="text-xs text-[#64748B]">
                   {ad.businessType} • Paket {ad.packageTier}
                   {ad.endAt
                     ? ` • Sampai ${new Date(ad.endAt).toLocaleDateString("id-ID")}`
@@ -158,7 +158,7 @@ export function AdminSponsorClient({ rows }: { rows: AdminSponsorRow[] }) {
                   aria-label={`Penempatan ${ad.businessName}`}
                   value={ad.placement}
                   onChange={(e) => updateAd(ad.id, { placement: e.target.value })}
-                  className="min-h-[44px] border-2 border-black bg-white px-2.5 text-xs font-bold"
+                  className="min-h-[40px] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-xs font-semibold text-[#0F172A] focus:border-[#2563EB] focus:outline-none"
                 >
                   <option value="KEDUANYA">Beranda &amp; Linimasa</option>
                   <option value="BERANDA">Beranda</option>
@@ -166,7 +166,7 @@ export function AdminSponsorClient({ rows }: { rows: AdminSponsorRow[] }) {
                 </select>
                 <BrutalButton
                   type="button"
-                  variant={ad.status === "AKTIF" ? "concrete" : "mint"}
+                  variant={ad.status === "AKTIF" ? "white" : "mint"}
                   size="sm"
                   onClick={() =>
                     updateAd(ad.id, { status: ad.status === "AKTIF" ? "NONAKTIF" : "AKTIF" })

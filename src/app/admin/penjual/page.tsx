@@ -17,8 +17,8 @@ export default async function AdminSellersPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-bold">Verifikasi KTP/KTM &amp; Kelola Penjual</h1>
-        <p className="text-xs text-[#52525B]">
+        <h1 className="text-2xl font-bold text-[#0F172A]">Verifikasi KTP/KTM &amp; Kelola Penjual</h1>
+        <p className="mt-1 text-xs text-[#64748B]">
           Tinjau dokumen KTP/KTM dari penyimpanan privat, setujui/tolak penjual, hapus permanen foto
           KTP pasca persetujuan, atau nonaktifkan akun bermasalah.
         </p>

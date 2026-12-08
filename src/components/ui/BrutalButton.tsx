@@ -6,14 +6,14 @@ import { popElement } from "@/lib/motion";
 type Variant = "yellow" | "white" | "mint" | "orange" | "sky" | "lavender" | "coral" | "concrete";
 
 const VARIANT_CLASSES: Record<Variant, string> = {
-  yellow: "bg-[#FFD23F] text-black hover:bg-[#f7c82c]",
-  white: "bg-white text-black hover:bg-[#F4F1E8]",
-  mint: "bg-[#88D498] text-black hover:bg-[#77c988]",
-  orange: "bg-[#FFA552] text-black hover:bg-[#f5973d]",
-  sky: "bg-[#74B9FF] text-black hover:bg-[#5caaf7]",
-  lavender: "bg-[#C4B5FD] text-black hover:bg-[#b4a1fc]",
-  coral: "bg-[#FF6B6B] text-black hover:bg-[#f55656]",
-  concrete: "bg-[#D4D4D8] text-[#52525B] cursor-not-allowed",
+  yellow: "bg-[#2563EB] text-white border-[#2563EB] hover:bg-[#1D4ED8] shadow-sm",
+  white: "bg-white text-[#0F172A] border-[#E2E8F0] hover:bg-[#F8FAFC] hover:border-[#CBD5E1] shadow-sm",
+  mint: "bg-[#10B981] text-white border-[#10B981] hover:bg-[#059669] shadow-sm",
+  orange: "bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE] hover:bg-[#DBEAFE]",
+  sky: "bg-[#0EA5E9] text-white border-[#0EA5E9] hover:bg-[#0284C7] shadow-sm",
+  lavender: "bg-[#4F46E5] text-white border-[#4F46E5] hover:bg-[#4338CA] shadow-sm",
+  coral: "bg-[#EF4444] text-white border-[#EF4444] hover:bg-[#DC2626] shadow-sm",
+  concrete: "bg-[#F1F5F9] text-[#94A3B8] border-[#E2E8F0] cursor-not-allowed",
 };
 
 interface BrutalButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -35,10 +35,10 @@ export function BrutalButton({
   const effectiveVariant = disabled ? "concrete" : variant;
   const sizeClass =
     size === "sm"
-      ? "min-h-[44px] px-3 py-2 text-xs"
+      ? "min-h-[40px] px-3.5 py-2 text-xs"
       : size === "lg"
       ? "min-h-[48px] px-6 py-3 text-base"
-      : "min-h-[44px] px-4 py-2.5 text-sm";
+      : "min-h-[44px] px-4.5 py-2.5 text-sm";
 
   return (
     <button
@@ -47,8 +47,8 @@ export function BrutalButton({
         if (!disabled) popElement(e.currentTarget);
         onClick?.(e);
       }}
-      className={`inline-flex items-center justify-center gap-2 border-2 md:border-[2.5px] border-black font-bold font-display ${
-        disabled ? "" : "brutal-shadow-sm md:brutal-shadow-md brutal-interactive brutal-hover-lift brutal-press cursor-pointer"
+      className={`inline-flex items-center justify-center gap-2 rounded-full border font-semibold tracking-[-0.01em] ${
+        disabled ? "" : "brutal-interactive brutal-hover-lift brutal-press cursor-pointer"
       } ${VARIANT_CLASSES[effectiveVariant]} ${sizeClass} ${fullWidth ? "w-full" : ""} ${className}`}
       {...props}
     >

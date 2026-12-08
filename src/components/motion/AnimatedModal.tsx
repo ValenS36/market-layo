@@ -76,7 +76,7 @@ export function AnimatedModal({
       onClick={(e) => {
         if (e.target === overlayRef.current) onClose();
       }}
-      className={`fixed inset-0 z-50 flex justify-center bg-black/60 ${
+      className={`fixed inset-0 z-50 flex justify-center bg-slate-900/45 backdrop-blur-xs ${
         variant === "sheet" ? "items-end md:items-center md:p-4" : "items-center p-4"
       } ${overlayClassName}`}
     >

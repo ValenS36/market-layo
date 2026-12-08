@@ -30,7 +30,7 @@ export default async function PromosiBarangPage({
       <div className="mx-auto max-w-2xl space-y-4">
         <Link
           href="/barang-saya"
-          className="inline-flex min-h-[44px] items-center gap-1.5 border-2 border-black bg-white px-3 text-sm font-bold brutal-shadow-sm"
+          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-4 text-sm font-semibold text-[#0F172A] shadow-xs hover:bg-[#F8FAFC]"
         >
           <ArrowLeft className="h-4 w-4" /> Kembali ke Barang Saya
         </Link>

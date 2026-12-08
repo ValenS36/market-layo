@@ -44,37 +44,37 @@ export default async function PublicSellerProfilePage({
         <BrutalCard className="p-5 md:p-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div className="flex items-center gap-4">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center border-2 border-black bg-[#74B9FF] font-display text-xl font-bold">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#2563EB] text-xl font-bold text-white shadow-sm">
                 {displayName.slice(0, 2).toUpperCase()}
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="font-display text-2xl font-bold">{displayName}</h1>
-                  <BrutalBadge tone="mint">PENJUAL TERVERIFIKASI</BrutalBadge>
+                  <h1 className="text-2xl font-bold text-[#0F172A]">{displayName}</h1>
+                  <BrutalBadge tone="mint">Penjual Terverifikasi</BrutalBadge>
                   {seller.sellerProfile?.hasPaidBadge && (
                     <BrutalBadge tone="sky">
-                      <BadgeCheck className="h-3.5 w-3.5" /> ✓ TERVERIFIKASI
+                      <BadgeCheck className="h-3.5 w-3.5" /> ✓ Terverifikasi
                     </BrutalBadge>
                   )}
                 </div>
-                <p className="mt-1 flex items-center gap-1.5 text-sm text-[#52525B]">
-                  <MapPin className="h-4 w-4 text-black" />
+                <p className="mt-1 flex items-center gap-1.5 text-sm text-[#64748B]">
+                  <MapPin className="h-4 w-4 text-[#2563EB]" />
                   Area COD: {seller.sellerProfile?.codAreaNote || seller.defaultLocation?.name || "Indralaya"}
                 </p>
               </div>
             </div>
-            <p className="inline-flex items-center gap-1.5 border-2 border-black bg-[#F4F1E8] px-3 py-2 text-xs font-bold">
-              <Lock className="h-3.5 w-3.5" /> Kontak via Chat Sistem
+            <p className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-semibold text-[#475569]">
+              <Lock className="h-3.5 w-3.5 text-[#2563EB]" /> Kontak via Chat Sistem
             </p>
           </div>
         </BrutalCard>
 
         <section className="space-y-3">
-          <h2 className="font-display text-xl font-bold">
+          <h2 className="text-xl font-bold text-[#0F172A]">
             Etalase Barang ({seller.products.length})
           </h2>
           {seller.products.length === 0 ? (
-            <BrutalCard className="p-6 text-center text-sm text-[#52525B]">
+            <BrutalCard className="p-6 text-center text-sm text-[#64748B]">
               Penjual ini belum memiliki barang di etalase.
             </BrutalCard>
           ) : (

@@ -16,16 +16,75 @@ import {
 } from "lucide-react";
 import { animate, createScope } from "animejs";
 import type { SponsorBannerItem } from "@/components/catalog/SponsorBanner";
-import { BrutalBadge } from "@/components/ui/BrutalBadge";
 import { prefersReducedMotion, popElement } from "@/lib/motion";
 import { stepCarouselIndex } from "@/lib/sponsor-rotation";
 
 const SLIDE_THEMES = [
-  { bg: "bg-[#C4B5FD]", badgeTone: "yellow" as const, iconBg: "bg-[#FFD23F]" },
-  { bg: "bg-[#FFD23F]", badgeTone: "white" as const, iconBg: "bg-[#88D498]" },
-  { bg: "bg-[#88D498]", badgeTone: "yellow" as const, iconBg: "bg-white" },
-  { bg: "bg-[#74B9FF]", badgeTone: "yellow" as const, iconBg: "bg-[#FFD23F]" },
-  { bg: "bg-[#FFA552]", badgeTone: "white" as const, iconBg: "bg-white" },
+  {
+    bg: "bg-gradient-to-r from-[#0F172A] via-[#1E3A8A] to-[#1D4ED8] text-white border-[#1E3A8A]",
+    badge: "bg-white/15 text-white border-white/25",
+    iconBox: "bg-white/15 text-white border-white/20",
+    subPill: "bg-white/15 text-[#DBEAFE] border-white/20",
+    arrowBtn: "bg-white/15 text-white border-white/25 hover:bg-white/25",
+    ctaBtn: "bg-white text-[#0F172A] border-white hover:bg-[#F8FAFC]",
+    dotActive: "bg-white",
+    dotIdle: "bg-white/35 hover:bg-white/60",
+    mutedText: "text-[#CBD5E1]",
+    progressTrack: "bg-white/15",
+    progressFill: "bg-white",
+  },
+  {
+    bg: "bg-gradient-to-r from-[#EFF6FF] to-[#DBEAFE] text-[#0F172A] border-[#BFDBFE]",
+    badge: "bg-[#2563EB] text-white border-[#2563EB]",
+    iconBox: "bg-white text-[#2563EB] border-[#BFDBFE]",
+    subPill: "bg-white/80 text-[#1E3A8A] border-[#BFDBFE]",
+    arrowBtn: "bg-white text-[#0F172A] border-[#BFDBFE] hover:bg-[#F8FAFC]",
+    ctaBtn: "bg-[#2563EB] text-white border-[#2563EB] hover:bg-[#1D4ED8]",
+    dotActive: "bg-[#2563EB]",
+    dotIdle: "bg-[#93C5FD] hover:bg-[#60A5FA]",
+    mutedText: "text-[#475569]",
+    progressTrack: "bg-[#BFDBFE]/60",
+    progressFill: "bg-[#2563EB]",
+  },
+  {
+    bg: "bg-gradient-to-r from-[#ECFDF5] to-[#D1FAE5] text-[#0F172A] border-[#A7F3D0]",
+    badge: "bg-[#059669] text-white border-[#059669]",
+    iconBox: "bg-white text-[#059669] border-[#A7F3D0]",
+    subPill: "bg-white/80 text-[#065F46] border-[#A7F3D0]",
+    arrowBtn: "bg-white text-[#0F172A] border-[#A7F3D0] hover:bg-[#F8FAFC]",
+    ctaBtn: "bg-[#0F172A] text-white border-[#0F172A] hover:bg-[#1E293B]",
+    dotActive: "bg-[#059669]",
+    dotIdle: "bg-[#6EE7B7] hover:bg-[#34D399]",
+    mutedText: "text-[#475569]",
+    progressTrack: "bg-[#A7F3D0]/60",
+    progressFill: "bg-[#059669]",
+  },
+  {
+    bg: "bg-gradient-to-r from-[#EEF2FF] to-[#E0E7FF] text-[#0F172A] border-[#C7D2FE]",
+    badge: "bg-[#4F46E5] text-white border-[#4F46E5]",
+    iconBox: "bg-white text-[#4F46E5] border-[#C7D2FE]",
+    subPill: "bg-white/80 text-[#3730A3] border-[#C7D2FE]",
+    arrowBtn: "bg-white text-[#0F172A] border-[#C7D2FE] hover:bg-[#F8FAFC]",
+    ctaBtn: "bg-[#4F46E5] text-white border-[#4F46E5] hover:bg-[#4338CA]",
+    dotActive: "bg-[#4F46E5]",
+    dotIdle: "bg-[#A5B4FC] hover:bg-[#818CF8]",
+    mutedText: "text-[#475569]",
+    progressTrack: "bg-[#C7D2FE]/60",
+    progressFill: "bg-[#4F46E5]",
+  },
+  {
+    bg: "bg-gradient-to-r from-[#FFFBEB] to-[#FEF3C7] text-[#0F172A] border-[#FDE68A]",
+    badge: "bg-[#D97706] text-white border-[#D97706]",
+    iconBox: "bg-white text-[#D97706] border-[#FDE68A]",
+    subPill: "bg-white/85 text-[#92400E] border-[#FDE68A]",
+    arrowBtn: "bg-white text-[#0F172A] border-[#FDE68A] hover:bg-[#FFFBEB]",
+    ctaBtn: "bg-[#0F172A] text-white border-[#0F172A] hover:bg-[#1E293B]",
+    dotActive: "bg-[#D97706]",
+    dotIdle: "bg-[#FCD34D] hover:bg-[#FBBF24]",
+    mutedText: "text-[#64748B]",
+    progressTrack: "bg-[#FDE68A]/60",
+    progressFill: "bg-[#D97706]",
+  },
 ];
 
 function getBusinessIcon(businessType: string) {
@@ -153,15 +212,19 @@ export function SponsorCarousel({
           goTo(diff < 0 ? 1 : -1);
         }
       }}
-      className={`overflow-hidden border-2 md:border-[2.5px] border-black ${theme.bg} brutal-shadow-sm md:brutal-shadow-md transition-colors duration-200`}
+      className={`overflow-hidden rounded-2xl border ${theme.bg} brutal-shadow-sm transition-colors duration-200`}
     >
-      <div className={compact ? "p-3 md:p-3.5" : "p-3.5 md:p-4"}>
+      <div className={compact ? "p-3.5 md:p-4" : "p-4 md:p-5"}>
         {/* Top bar: Badge + Counter + Arrows */}
-        <div className="mb-2.5 flex items-center justify-between gap-2">
+        <div className="mb-3 flex items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <BrutalBadge tone={theme.badgeTone}>SPONSOR LOKAL</BrutalBadge>
-            <span className="font-mono text-[11px] font-bold text-black">
-              {safeIndex + 1} / {total} MITRA
+            <span
+              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${theme.badge}`}
+            >
+              Sponsor Lokal
+            </span>
+            <span className={`font-mono text-[11px] font-semibold ${theme.mutedText}`}>
+              {safeIndex + 1} / {total} Mitra
             </span>
           </div>
 
@@ -174,7 +237,7 @@ export function SponsorCarousel({
                   popElement(e.currentTarget);
                   goTo(-1);
                 }}
-                className="flex h-9 w-9 cursor-pointer items-center justify-center border-2 border-black bg-white text-black brutal-shadow-sm brutal-interactive brutal-press"
+                className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border shadow-xs brutal-interactive brutal-press ${theme.arrowBtn}`}
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -185,7 +248,7 @@ export function SponsorCarousel({
                   popElement(e.currentTarget);
                   goTo(1);
                 }}
-                className="flex h-9 w-9 cursor-pointer items-center justify-center border-2 border-black bg-white text-black brutal-shadow-sm brutal-interactive brutal-press"
+                className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border shadow-xs brutal-interactive brutal-press ${theme.arrowBtn}`}
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -198,13 +261,13 @@ export function SponsorCarousel({
           ref={slideRef}
           className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
         >
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3.5">
             <div
-              className={`flex shrink-0 items-center justify-center border-2 border-black ${theme.iconBg} ${
+              className={`flex shrink-0 items-center justify-center rounded-2xl border shadow-xs ${theme.iconBox} ${
                 compact ? "h-12 w-12" : "h-14 w-14 md:h-16 md:w-16"
               }`}
             >
-              <BusinessIcon className="h-6 w-6 text-black md:h-7 md:w-7" />
+              <BusinessIcon className="h-6 w-6 md:h-7 md:w-7" />
             </div>
 
             {!compact &&
@@ -213,15 +276,17 @@ export function SponsorCarousel({
                 <img
                   src={currentAd.bannerImageUrl}
                   alt={currentAd.businessName}
-                  className="hidden h-16 w-32 border-2 border-black object-cover md:block"
+                  className="hidden h-16 w-32 rounded-xl border border-white/25 object-cover shadow-xs md:block"
                 />
               )}
 
             <div className="min-w-0">
-              <span className="inline-block border border-black bg-white/80 px-1.5 py-0.5 text-[11px] font-bold text-[#111111]">
+              <span
+                className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${theme.subPill}`}
+              >
                 {currentAd.businessType}
               </span>
-              <h3 className="mt-1 truncate font-display text-base font-bold text-black md:text-lg">
+              <h3 className="mt-1 truncate text-base font-bold tracking-[-0.01em] md:text-lg">
                 {currentAd.businessName}
               </h3>
             </div>
@@ -233,14 +298,14 @@ export function SponsorCarousel({
                 href={currentAd.targetUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-1.5 border-2 border-black bg-white px-3.5 py-2 font-display text-xs font-bold text-black brutal-shadow-sm brutal-interactive brutal-hover-lift brutal-press"
+                className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold shadow-sm brutal-interactive brutal-hover-lift brutal-press ${theme.ctaBtn}`}
               >
                 Kunjungi Mitra <ExternalLink className="h-3.5 w-3.5" />
               </a>
             ) : (
               <Link
                 href={currentAd.targetUrl || "/sponsor"}
-                className="inline-flex min-h-[44px] items-center gap-1.5 border-2 border-black bg-white px-3.5 py-2 font-display text-xs font-bold text-black brutal-shadow-sm brutal-interactive brutal-hover-lift brutal-press"
+                className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold shadow-sm brutal-interactive brutal-hover-lift brutal-press ${theme.ctaBtn}`}
               >
                 Info Mitra &amp; Pasang Iklan →
               </Link>
@@ -250,7 +315,7 @@ export function SponsorCarousel({
 
         {/* Bottom Indicator Dots */}
         {total > 1 && (
-          <div className="mt-3 flex items-center justify-between gap-3">
+          <div className="mt-3.5 flex items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Pilih sponsor">
               {ads.map((item, idx) => (
                 <button
@@ -259,13 +324,13 @@ export function SponsorCarousel({
                   aria-label={`Lihat sponsor ${idx + 1}: ${item.businessName}`}
                   aria-selected={idx === safeIndex}
                   onClick={() => jumpTo(idx)}
-                  className={`h-2.5 cursor-pointer border border-black transition-all duration-200 ${
-                    idx === safeIndex ? "w-6 bg-black" : "w-2.5 bg-white hover:bg-[#F4F1E8]"
+                  className={`h-2 cursor-pointer rounded-full transition-all duration-200 ${
+                    idx === safeIndex ? `w-6 ${theme.dotActive}` : `w-2 ${theme.dotIdle}`
                   }`}
                 />
               ))}
             </div>
-            <span className="hidden text-[11px] font-bold text-black/80 sm:inline">
+            <span className={`hidden text-[11px] font-medium sm:inline ${theme.mutedText}`}>
               {paused ? "Dijeda" : "Geser / klik panah untuk sponsor lain"}
             </span>
           </div>
@@ -274,11 +339,11 @@ export function SponsorCarousel({
 
       {/* Slim Auto-play Progress Bar */}
       {total > 1 && (
-        <div className="h-1 w-full bg-black/15">
+        <div className={`h-1 w-full ${theme.progressTrack}`}>
           <div
             ref={progressRef}
             style={{ transformOrigin: "left center", transform: paused ? "scaleX(0)" : undefined }}
-            className="h-full w-full bg-black"
+            className={`h-full w-full ${theme.progressFill}`}
           />
         </div>
       )}

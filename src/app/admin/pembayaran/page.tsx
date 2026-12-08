@@ -19,8 +19,8 @@ export default async function AdminPaymentsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-bold">Verifikasi Bukti Bayar QR Jasa Platform</h1>
-        <p className="text-xs text-[#52525B]">
+        <h1 className="text-2xl font-bold text-[#0F172A]">Verifikasi Bukti Bayar QR Jasa Platform</h1>
+        <p className="mt-1 text-xs text-[#64748B]">
           Saat Admin klik Setujui &amp; Aktifkan, layanan Boost, Iklan Sponsor, atau Lencana aktif
           otomatis secara atomik.
         </p>

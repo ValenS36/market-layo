@@ -20,8 +20,8 @@ export default async function AdminModerationPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-bold">Moderasi Laporan Spam &amp; Pelanggaran</h1>
-        <p className="text-xs text-[#52525B]">
+        <h1 className="text-2xl font-bold text-[#0F172A]">Moderasi Laporan Spam &amp; Pelanggaran</h1>
+        <p className="mt-1 text-xs text-[#64748B]">
           Menangani laporan produk, postingan linimasa, maupun ruang chat antar pengguna.
         </p>
       </div>

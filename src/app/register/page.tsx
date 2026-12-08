@@ -45,15 +45,15 @@ export default function RegisterPage() {
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-10">
       <Link
         href="/"
-        className="mb-6 inline-flex w-fit items-center border-2 border-black bg-[#FFD23F] px-3 py-1.5 font-display text-lg font-bold brutal-shadow-sm"
+        className="mb-6 inline-flex w-fit items-center rounded-xl bg-[#2563EB] px-4 py-2 text-lg font-bold tracking-tight text-white shadow-sm hover:bg-[#1D4ED8]"
       >
-        MARKETLAYO
+        MarketLayo
       </Link>
 
-      <BrutalCard className="p-6">
-        <h1 className="font-display text-2xl font-bold">Daftar Akun MarketLayo</h1>
-        <p className="mt-1 text-sm text-[#52525B]">
-          Langsung bisa membeli, chat penjual, dan posting permintaan DICARI. Untuk berjualan,
+      <BrutalCard className="p-6 md:p-7">
+        <h1 className="text-2xl font-bold text-[#0F172A]">Daftar Akun MarketLayo</h1>
+        <p className="mt-1 text-sm leading-relaxed text-[#64748B]">
+          Langsung bisa membeli, chat penjual, dan posting permintaan Dicari. Untuk berjualan,
           lanjutkan verifikasi KTP/KTM terpisah setelah masuk.
         </p>
 
@@ -86,14 +86,14 @@ export default function RegisterPage() {
           />
 
           <div className="space-y-1.5">
-            <label htmlFor="loc" className="block text-sm font-bold">
+            <label htmlFor="loc" className="block text-sm font-semibold text-[#334155]">
               Area Kos / Domisili Indralaya
             </label>
             <select
               id="loc"
               value={defaultLocationId}
               onChange={(e) => setDefaultLocationId(e.target.value)}
-              className="min-h-[44px] w-full border-2 border-black bg-white px-3 py-2 text-sm font-medium focus:outline-none focus:shadow-[3px_3px_0px_#000]"
+              className="min-h-[44px] w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-sm font-medium text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/15"
             >
               {LOCATIONS_MASTER.map((loc) => (
                 <option key={loc.id} value={loc.id}>
@@ -103,24 +103,26 @@ export default function RegisterPage() {
             </select>
           </div>
 
-          <label className="flex min-h-[44px] cursor-pointer items-start gap-2.5 border-2 border-black bg-[#F4F1E8] p-3 text-xs">
+          <label className="flex min-h-[44px] cursor-pointer items-start gap-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs text-[#334155]">
             <input
               type="checkbox"
               checked={agreeRules}
               onChange={(e) => setAgreeRules(e.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-black"
+              className="mt-0.5 h-4 w-4 accent-[#2563EB]"
             />
             <span>
               Saya setuju mematuhi{" "}
-              <Link href="/panduan" className="font-bold underline">
-                aturan komunitas, anti-spam & transaksi P2P langsung (non-escrow)
+              <Link href="/panduan" className="font-semibold text-[#2563EB] hover:underline">
+                aturan komunitas, anti-spam &amp; transaksi P2P langsung (non-escrow)
               </Link>{" "}
               MarketLayo Indralaya.
             </span>
           </label>
 
           {error && (
-            <div className="border-2 border-black bg-[#FF6B6B] p-3 text-sm font-bold">{error}</div>
+            <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3 text-sm font-semibold text-[#B91C1C]">
+              {error}
+            </div>
           )}
 
           <BrutalButton type="submit" fullWidth disabled={loading}>
@@ -128,9 +130,9 @@ export default function RegisterPage() {
           </BrutalButton>
         </form>
 
-        <p className="mt-5 text-center text-sm">
+        <p className="mt-5 text-center text-sm text-[#475569]">
           Sudah punya akun?{" "}
-          <Link href="/login" className="font-bold underline">
+          <Link href="/login" className="font-semibold text-[#2563EB] hover:underline">
             Masuk di sini →
           </Link>
         </p>

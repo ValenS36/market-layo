@@ -45,9 +45,9 @@ export function AdminPaymentQueueClient({ rows }: { rows: AdminPaymentRow[] }) {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3.5">
       {rows.map((p) => (
-        <BrutalCard key={p.id} className="p-4">
+        <BrutalCard key={p.id} className="p-4 md:p-5">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
@@ -58,15 +58,17 @@ export function AdminPaymentQueueClient({ rows }: { rows: AdminPaymentRow[] }) {
                       ? "mint"
                       : p.status === "DITOLAK"
                       ? "coral"
-                      : "yellow"
+                      : "sky"
                   }
                 >
                   {p.status}
                 </BrutalBadge>
-                <span className="font-mono text-sm font-bold">{formatRupiah(p.amount)}</span>
+                <span className="font-mono text-sm font-bold text-[#0F172A]">
+                  {formatRupiah(p.amount)}
+                </span>
               </div>
-              <p className="font-display text-base font-bold">{p.detailLabel}</p>
-              <p className="text-xs text-[#52525B]">
+              <p className="text-base font-bold text-[#0F172A]">{p.detailLabel}</p>
+              <p className="text-xs text-[#64748B]">
                 Pemohon: {p.userName} ({p.userEmail}) • Paket: {p.packageTier} •{" "}
                 {formatRelativeTimeId(p.createdAt)}
               </p>
@@ -75,7 +77,7 @@ export function AdminPaymentQueueClient({ rows }: { rows: AdminPaymentRow[] }) {
             <div className="flex flex-wrap gap-2">
               <BrutalButton
                 type="button"
-                variant="sky"
+                variant="white"
                 size="sm"
                 onClick={() => setProofUrl(`/api/files/private/${p.proofStoragePath}`)}
               >
@@ -109,14 +111,16 @@ export function AdminPaymentQueueClient({ rows }: { rows: AdminPaymentRow[] }) {
       ))}
 
       {proofUrl && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-md border-[3px] border-black bg-[#FFFDF5] p-5 brutal-shadow-lg">
-            <div className="flex items-center justify-between border-b-2 border-black pb-2.5">
-              <h3 className="font-display text-base font-bold">Bukti Bayar Jasa Platform (Privat)</h3>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+              <h3 className="text-base font-bold text-[#0F172A]">
+                Bukti Bayar Jasa Platform (Privat)
+              </h3>
               <button
                 type="button"
                 onClick={() => setProofUrl(null)}
-                className="flex min-h-[44px] min-w-[44px] items-center justify-center border-2 border-black bg-white"
+                className="flex min-h-[40px] min-w-[40px] cursor-pointer items-center justify-center rounded-full border border-[#E2E8F0] bg-[#F8FAFC] text-[#334155] hover:bg-[#F1F5F9]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -124,7 +128,7 @@ export function AdminPaymentQueueClient({ rows }: { rows: AdminPaymentRow[] }) {
             <img
               src={proofUrl}
               alt="Bukti transfer jasa"
-              className="mt-4 max-h-96 w-full border-2 border-black bg-white object-contain"
+              className="mt-4 max-h-96 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] object-contain p-2"
             />
           </div>
         </div>

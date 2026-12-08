@@ -50,13 +50,13 @@ export function AdminSellerQueueClient({ rows }: { rows: AdminSellerRow[] }) {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3.5">
       {rows.map((row) => (
-        <BrutalCard key={row.userId} className="p-4">
+        <BrutalCard key={row.userId} className="p-4 md:p-5">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-display text-base font-bold">
+                <span className="text-base font-bold text-[#0F172A]">
                   {row.displayName} ({row.fullName})
                 </span>
                 <BrutalBadge
@@ -70,13 +70,13 @@ export function AdminSellerQueueClient({ rows }: { rows: AdminSellerRow[] }) {
                 >
                   {row.verificationStatus}
                 </BrutalBadge>
-                {!row.isActive && <BrutalBadge tone="coral">AKUN NONAKTIF</BrutalBadge>}
+                {!row.isActive && <BrutalBadge tone="coral">Akun Nonaktif</BrutalBadge>}
               </div>
-              <p className="text-xs text-[#52525B]">
+              <p className="text-xs text-[#64748B]">
                 {row.email} • Area COD: {row.codAreaNote} •{" "}
                 {formatRelativeTimeId(row.createdAt)}
               </p>
-              <p className="font-mono text-[11px] text-[#111111]">
+              <p className="font-mono text-[11px] text-[#475569]">
                 KTP/KTM Privat:{" "}
                 {row.identityDocPath ? `/private/${row.identityDocPath}` : "Sudah dihapus permanen"}
               </p>
@@ -86,7 +86,7 @@ export function AdminSellerQueueClient({ rows }: { rows: AdminSellerRow[] }) {
               {row.identityDocPath && (
                 <BrutalButton
                   type="button"
-                  variant="sky"
+                  variant="white"
                   size="sm"
                   onClick={() => setPreviewUrl(`/api/files/private/${row.identityDocPath}`)}
                 >
@@ -131,7 +131,7 @@ export function AdminSellerQueueClient({ rows }: { rows: AdminSellerRow[] }) {
 
               <BrutalButton
                 type="button"
-                variant={row.isActive ? "concrete" : "mint"}
+                variant={row.isActive ? "white" : "mint"}
                 size="sm"
                 disabled={busyId === row.userId}
                 onClick={() => act(row.userId, "TOGGLE_ACTIVE")}
@@ -152,14 +152,16 @@ export function AdminSellerQueueClient({ rows }: { rows: AdminSellerRow[] }) {
       ))}
 
       {previewUrl && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-lg border-[3px] border-black bg-[#FFFDF5] p-5 brutal-shadow-lg">
-            <div className="flex items-center justify-between border-b-2 border-black pb-2.5">
-              <h3 className="font-display text-base font-bold">Pratinjau Dokumen KTP/KTM Privat</h3>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-lg rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+              <h3 className="text-base font-bold text-[#0F172A]">
+                Pratinjau Dokumen KTP/KTM Privat
+              </h3>
               <button
                 type="button"
                 onClick={() => setPreviewUrl(null)}
-                className="flex min-h-[44px] min-w-[44px] items-center justify-center border-2 border-black bg-white"
+                className="flex min-h-[40px] min-w-[40px] cursor-pointer items-center justify-center rounded-full border border-[#E2E8F0] bg-[#F8FAFC] text-[#334155] hover:bg-[#F1F5F9]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -167,16 +169,16 @@ export function AdminSellerQueueClient({ rows }: { rows: AdminSellerRow[] }) {
             <img
               src={previewUrl}
               alt="Dokumen identitas penjual"
-              className="mt-4 max-h-96 w-full border-2 border-black bg-white object-contain"
+              className="mt-4 max-h-96 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] object-contain p-2"
             />
           </div>
         </div>
       )}
 
       {rejectTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-md border-[3px] border-black bg-[#FFFDF5] p-5 brutal-shadow-lg">
-            <h3 className="font-display text-lg font-bold">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-2xl">
+            <h3 className="text-lg font-bold text-[#0F172A]">
               Tolak Pengajuan: {rejectTarget.displayName}
             </h3>
             <textarea
@@ -184,7 +186,7 @@ export function AdminSellerQueueClient({ rows }: { rows: AdminSellerRow[] }) {
               value={rejectReason}
               onChange={(e) => setRejectReason(e.target.value)}
               placeholder="Contoh: Foto KTM buram / nama tidak terbaca"
-              className="mt-3 w-full border-2 border-black bg-white p-2.5 text-sm"
+              className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-sm text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none"
             />
             <div className="mt-4 grid grid-cols-2 gap-3">
               <BrutalButton type="button" variant="white" onClick={() => setRejectTarget(null)}>

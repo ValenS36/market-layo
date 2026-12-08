@@ -19,7 +19,7 @@ export function BrutalCard({
       : "brutal-shadow-sm md:brutal-shadow-md";
 
   return (
-    <div className={`border-2 md:border-[2.5px] border-black bg-white ${shadowClass} ${className}`}>
+    <div className={`rounded-2xl border border-[#E2E8F0] bg-white ${shadowClass} ${className}`}>
       {children}
     </div>
   );

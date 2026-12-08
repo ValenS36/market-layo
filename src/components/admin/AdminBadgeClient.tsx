@@ -42,7 +42,7 @@ export function AdminBadgeClient({ rows }: { rows: AdminBadgeRow[] }) {
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="font-display text-base font-bold">{b.sellerDisplayName}</span>
+                <span className="text-base font-bold text-[#0F172A]">{b.sellerDisplayName}</span>
                 <BrutalBadge
                   tone={
                     b.status === "DISETUJUI"
@@ -55,7 +55,7 @@ export function AdminBadgeClient({ rows }: { rows: AdminBadgeRow[] }) {
                   {b.status}
                 </BrutalBadge>
               </div>
-              <p className="text-xs text-[#52525B]">
+              <p className="text-xs text-[#64748B]">
                 {b.sellerEmail} • Status Bayar: {b.paymentStatus} •{" "}
                 {formatRelativeTimeId(b.createdAt)}
               </p>

@@ -51,8 +51,10 @@ export function HomeFilterBar({
             popElement(e.currentTarget);
             pushParams({ ...initialFilters, category: "semua" });
           }}
-          className={`min-h-[44px] shrink-0 cursor-pointer border-2 border-black px-3.5 text-xs font-bold brutal-interactive brutal-press ${
-            initialFilters.category === "semua" ? "bg-[#FFD23F]" : "bg-white hover:bg-[#F4F1E8]"
+          className={`min-h-[40px] shrink-0 cursor-pointer rounded-full border px-4 text-xs font-semibold brutal-interactive brutal-press ${
+            initialFilters.category === "semua"
+              ? "border-[#2563EB] bg-[#2563EB] text-white shadow-sm"
+              : "border-[#E2E8F0] bg-white text-[#334155] hover:border-[#CBD5E1] hover:bg-[#F8FAFC]"
           }`}
         >
           Semua Barang
@@ -65,10 +67,10 @@ export function HomeFilterBar({
               popElement(e.currentTarget);
               pushParams({ ...initialFilters, category: cat.slug });
             }}
-            className={`min-h-[44px] shrink-0 cursor-pointer border-2 border-black px-3.5 text-xs font-bold brutal-interactive brutal-press ${
+            className={`min-h-[40px] shrink-0 cursor-pointer rounded-full border px-4 text-xs font-semibold brutal-interactive brutal-press ${
               initialFilters.category === cat.slug
-                ? "bg-[#FFD23F]"
-                : "bg-white hover:bg-[#F4F1E8]"
+                ? "border-[#2563EB] bg-[#2563EB] text-white shadow-sm"
+                : "border-[#E2E8F0] bg-white text-[#334155] hover:border-[#CBD5E1] hover:bg-[#F8FAFC]"
             }`}
           >
             {cat.name}
@@ -77,13 +79,13 @@ export function HomeFilterBar({
       </div>
 
       {/* Desktop 4-criteria bar + Mobile Filter Sheet button */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-2 border-black bg-white p-3 brutal-shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[#E2E8F0] bg-white p-3 brutal-shadow-sm">
         <div className="hidden flex-wrap items-center gap-2 md:flex">
           <select
             aria-label="Filter Area Kos"
             value={initialFilters.location}
             onChange={(e) => pushParams({ ...initialFilters, location: e.target.value })}
-            className="min-h-[44px] border-2 border-black bg-[#FFFDF5] px-2.5 text-xs font-bold"
+            className="min-h-[42px] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-xs font-semibold text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none"
           >
             <option value="semua">Semua Area Kos</option>
             {LOCATIONS_MASTER.map((loc) => (
@@ -97,7 +99,7 @@ export function HomeFilterBar({
             aria-label="Filter Kondisi"
             value={initialFilters.condition}
             onChange={(e) => pushParams({ ...initialFilters, condition: e.target.value })}
-            className="min-h-[44px] border-2 border-black bg-[#FFFDF5] px-2.5 text-xs font-bold"
+            className="min-h-[42px] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-xs font-semibold text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none"
           >
             <option value="semua">Semua Kondisi</option>
             {CONDITIONS_MASTER.map((c) => (
@@ -111,9 +113,9 @@ export function HomeFilterBar({
             aria-label="Urutkan"
             value={initialFilters.sort}
             onChange={(e) => pushParams({ ...initialFilters, sort: e.target.value })}
-            className="min-h-[44px] border-2 border-black bg-[#FFFDF5] px-2.5 text-xs font-bold"
+            className="min-h-[42px] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-xs font-semibold text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none"
           >
-            <option value="terpromosi">Prioritas Boost & Terbaru</option>
+            <option value="terpromosi">Prioritas Boost &amp; Terbaru</option>
             <option value="terbaru">Paling Baru</option>
             <option value="termurah">Harga Termurah</option>
           </select>
@@ -123,12 +125,12 @@ export function HomeFilterBar({
           <button
             type="button"
             onClick={() => setSheetOpen(true)}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 border-2 border-black bg-[#FFA552] px-3.5 text-xs font-bold brutal-shadow-sm brutal-press"
+            className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-4 text-xs font-semibold text-[#1D4ED8] brutal-interactive hover:bg-[#DBEAFE] brutal-press"
           >
             <SlidersHorizontal className="h-4 w-4" />
-            <span>Filter Lengkap & Harga</span>
+            <span>Filter Lengkap &amp; Harga</span>
             {activeFilterCount > 0 && (
-              <span className="border border-black bg-white px-1.5 py-0.5 text-[10px]">
+              <span className="rounded-full bg-[#2563EB] px-2 py-0.5 text-[10px] font-bold text-white">
                 {activeFilterCount}
               </span>
             )}
@@ -138,7 +140,7 @@ export function HomeFilterBar({
             <button
               type="button"
               onClick={resetAll}
-              className="min-h-[44px] cursor-pointer border-2 border-black bg-white px-3 text-xs font-bold underline"
+              className="min-h-[42px] cursor-pointer rounded-full border border-[#E2E8F0] bg-white px-3.5 text-xs font-semibold text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
             >
               Reset
             </button>

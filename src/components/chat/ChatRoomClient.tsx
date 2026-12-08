@@ -113,20 +113,20 @@ export function ChatRoomClient({
   }
 
   return (
-    <div className="mx-auto flex h-[calc(100vh-170px)] min-h-[480px] max-w-3xl flex-col border-2 md:border-[2.5px] border-black bg-white brutal-shadow-md">
+    <div className="mx-auto flex h-[calc(100vh-170px)] min-h-[480px] max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white brutal-shadow-md">
       {/* Sticky Peer Header */}
-      <div className="flex items-center justify-between gap-2 border-b-2 border-black bg-[#FFD23F] px-3 py-2.5 md:px-4">
-        <div className="flex items-center gap-2.5">
+      <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] bg-white px-4 py-3">
+        <div className="flex items-center gap-3">
           <Link
             href="/chat"
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center border-2 border-black bg-white"
+            className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:bg-[#F1F5F9]"
             aria-label="Kembali ke inbox"
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <div>
-            <p className="font-display text-sm font-bold md:text-base">{peerName}</p>
-            <p className="text-[11px] font-semibold text-[#111111]">
+            <p className="text-sm font-bold text-[#0F172A] md:text-base">{peerName}</p>
+            <p className="text-[11px] font-medium text-[#64748B]">
               Chat langsung sistem (No. HP aman terjaga)
             </p>
           </div>
@@ -134,7 +134,7 @@ export function ChatRoomClient({
         <button
           type="button"
           onClick={() => setReportOpen(true)}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 border-2 border-black bg-[#FF6B6B] px-2.5 text-xs font-bold"
+          className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-[#FECACA] bg-[#FEF2F2] px-3 text-xs font-semibold text-[#B91C1C] hover:bg-[#FEE2E2]"
         >
           <Flag className="h-3.5 w-3.5" /> Lapor
         </button>
@@ -149,13 +149,13 @@ export function ChatRoomClient({
       />
 
       {/* Product / DICARI Context Ribbon */}
-      <div className="flex items-center justify-between gap-3 border-b-2 border-black bg-[#F4F1E8] px-3 py-2.5 md:px-4">
-        <div className="flex min-w-0 items-center gap-2.5">
+      <div className="flex items-center justify-between gap-3 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5">
+        <div className="flex min-w-0 items-center gap-3">
           {contextBanner.thumbnailUrl && (
             <img
               src={contextBanner.thumbnailUrl}
               alt={contextBanner.title}
-              className="h-11 w-11 shrink-0 border-2 border-black object-cover"
+              className="h-11 w-11 shrink-0 rounded-xl border border-[#E2E8F0] object-cover"
             />
           )}
           <div className="min-w-0">
@@ -163,28 +163,28 @@ export function ChatRoomClient({
               <BrutalBadge tone={contextBanner.type === "DIJUAL" ? "mint" : "orange"}>
                 {contextBanner.type}
               </BrutalBadge>
-              <span className="truncate font-display text-xs font-bold md:text-sm">
+              <span className="truncate text-xs font-bold text-[#0F172A] md:text-sm">
                 {contextBanner.title}
               </span>
             </div>
-            <p className="font-mono text-xs font-bold">
+            <p className="mt-0.5 font-mono text-xs font-semibold text-[#2563EB]">
               {contextBanner.priceOrBudget ? formatRupiah(contextBanner.priceOrBudget) : "Negosiasi"}{" "}
-              • {contextBanner.statusLabel}
+              <span className="text-[#64748B]">• {contextBanner.statusLabel}</span>
             </p>
           </div>
         </div>
         <Link
           href={contextBanner.linkHref}
-          className="shrink-0 border-2 border-black bg-white px-2.5 py-1.5 text-xs font-bold"
+          className="shrink-0 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0F172A] shadow-xs hover:bg-[#F1F5F9]"
         >
           Lihat
         </Link>
       </div>
 
       {/* Messages Area */}
-      <div ref={listRef} className="flex-1 space-y-2.5 overflow-y-auto bg-[#FFFDF5] p-3 md:p-4">
+      <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-[#F8FAFC] p-4">
         {messages.length === 0 ? (
-          <p className="mt-8 text-center text-xs font-bold text-[#52525B]">
+          <p className="mt-8 text-center text-xs font-semibold text-[#64748B]">
             Mulai percakapan dengan mengirim pesan atau pilih saran cepat di bawah.
           </p>
         ) : (
@@ -197,12 +197,18 @@ export function ChatRoomClient({
                 className={`flex ${isMine ? "justify-end" : "justify-start"}`}
               >
                 <div
-                  className={`max-w-[80%] border-2 border-black px-3.5 py-2 text-sm brutal-shadow-sm ${
-                    isMine ? "bg-[#74B9FF]" : "bg-white"
+                  className={`max-w-[80%] px-4 py-2.5 text-sm shadow-xs ${
+                    isMine
+                      ? "rounded-2xl rounded-br-sm bg-[#2563EB] text-white"
+                      : "rounded-2xl rounded-bl-sm border border-[#E2E8F0] bg-white text-[#0F172A]"
                   }`}
                 >
-                  <p className="whitespace-pre-wrap break-words">{m.body}</p>
-                  <p className="mt-1 font-mono text-[10px] text-[#111111]/75">
+                  <p className="whitespace-pre-wrap break-words leading-relaxed">{m.body}</p>
+                  <p
+                    className={`mt-1 font-mono text-[10px] ${
+                      isMine ? "text-white/80" : "text-[#94A3B8]"
+                    }`}
+                  >
                     {new Date(m.createdAt).toLocaleTimeString("id-ID", {
                       hour: "2-digit",
                       minute: "2-digit",
@@ -217,7 +223,7 @@ export function ChatRoomClient({
       </div>
 
       {/* Quick Reply Chips */}
-      <div className="flex gap-2 overflow-x-auto border-t-2 border-black bg-white px-3 py-2">
+      <div className="flex gap-2 overflow-x-auto border-t border-[#E2E8F0] bg-white px-4 py-2.5">
         {quickReplies.map((chip) => (
           <button
             key={chip}
@@ -226,7 +232,7 @@ export function ChatRoomClient({
               popElement(e.currentTarget);
               sendMessage(chip);
             }}
-            className="min-h-[36px] shrink-0 cursor-pointer border-2 border-black bg-[#F4F1E8] px-3 text-xs font-bold hover:bg-[#FFD23F] brutal-interactive brutal-press"
+            className="min-h-[34px] shrink-0 cursor-pointer rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 text-xs font-semibold text-[#334155] hover:border-[#BFDBFE] hover:bg-[#EFF6FF] hover:text-[#1D4ED8] brutal-interactive brutal-press"
           >
             {chip}
           </button>
@@ -239,14 +245,14 @@ export function ChatRoomClient({
           e.preventDefault();
           sendMessage(draft);
         }}
-        className="flex gap-2 border-t-2 border-black bg-white p-2.5 md:p-3"
+        className="flex gap-2 border-t border-[#E2E8F0] bg-white p-3"
       >
         <input
           type="text"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder="Tulis pesan negosiasi atau jadwal COD..."
-          className="min-h-[44px] flex-1 border-2 border-black bg-[#FFFDF5] px-3 text-sm focus:outline-none"
+          className="min-h-[44px] flex-1 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-4 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/15"
         />
         <BrutalButton type="submit" variant="yellow" disabled={sending || !draft.trim()}>
           <Send className="h-4 w-4" />

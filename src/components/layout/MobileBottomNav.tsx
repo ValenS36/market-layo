@@ -37,13 +37,13 @@ export function MobileBottomNav({ unreadChatCount = 0 }: { unreadChatCount?: num
     <nav
       ref={navRef}
       aria-label="Navigasi Mobile"
-      className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-5 border-t-[2.5px] border-black bg-white md:hidden"
+      className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-5 border-t border-[#E2E8F0] bg-white/95 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] backdrop-blur-md md:hidden"
     >
       <Link
         href="/"
         data-tab-active={isActive("/") ? "true" : "false"}
-        className={`flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-bold brutal-interactive active:scale-95 ${
-          isActive("/") ? "bg-[#FFD23F]" : ""
+        className={`flex min-h-[58px] flex-col items-center justify-center gap-0.5 text-[11px] font-semibold brutal-interactive active:scale-95 ${
+          isActive("/") ? "text-[#2563EB]" : "text-[#64748B]"
         }`}
       >
         <Home className="h-4 w-4" />
@@ -52,8 +52,8 @@ export function MobileBottomNav({ unreadChatCount = 0 }: { unreadChatCount?: num
       <Link
         href="/linimasa"
         data-tab-active={isActive("/linimasa") ? "true" : "false"}
-        className={`flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-bold brutal-interactive active:scale-95 ${
-          isActive("/linimasa") ? "bg-[#FFD23F]" : ""
+        className={`flex min-h-[58px] flex-col items-center justify-center gap-0.5 text-[11px] font-semibold brutal-interactive active:scale-95 ${
+          isActive("/linimasa") ? "text-[#2563EB]" : "text-[#64748B]"
         }`}
       >
         <Newspaper className="h-4 w-4" />
@@ -62,7 +62,7 @@ export function MobileBottomNav({ unreadChatCount = 0 }: { unreadChatCount?: num
       <Link
         href="/posting/baru"
         data-tab-active={isActive("/posting") ? "true" : "false"}
-        className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 border-x-2 border-black bg-[#FFD23F] text-[11px] font-bold brutal-interactive active:scale-95"
+        className="mx-1.5 my-1.5 flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-xl bg-[#2563EB] text-[11px] font-semibold text-white shadow-sm brutal-interactive active:scale-95"
       >
         <PlusCircle className="h-5 w-5" />
         <span>Posting</span>
@@ -70,14 +70,14 @@ export function MobileBottomNav({ unreadChatCount = 0 }: { unreadChatCount?: num
       <Link
         href="/chat"
         data-tab-active={isActive("/chat") ? "true" : "false"}
-        className={`relative flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-bold brutal-interactive active:scale-95 ${
-          isActive("/chat") ? "bg-[#FFD23F]" : ""
+        className={`relative flex min-h-[58px] flex-col items-center justify-center gap-0.5 text-[11px] font-semibold brutal-interactive active:scale-95 ${
+          isActive("/chat") ? "text-[#2563EB]" : "text-[#64748B]"
         }`}
       >
         <div className="relative">
           <MessageSquare className="h-4 w-4" />
           {unreadChatCount > 0 && (
-            <span className="absolute -right-2 -top-1.5 flex h-4 min-w-[16px] items-center justify-center border border-black bg-[#FF6B6B] px-0.5 text-[9px] font-bold">
+            <span className="absolute -right-2 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#EF4444] px-1 text-[9px] font-bold text-white">
               {unreadChatCount > 9 ? "9+" : unreadChatCount}
             </span>
           )}
@@ -87,8 +87,8 @@ export function MobileBottomNav({ unreadChatCount = 0 }: { unreadChatCount?: num
       <Link
         href="/profil"
         data-tab-active={isActive("/profil") ? "true" : "false"}
-        className={`flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-bold brutal-interactive active:scale-95 ${
-          isActive("/profil") ? "bg-[#FFD23F]" : ""
+        className={`flex min-h-[58px] flex-col items-center justify-center gap-0.5 text-[11px] font-semibold brutal-interactive active:scale-95 ${
+          isActive("/profil") ? "text-[#2563EB]" : "text-[#64748B]"
         }`}
       >
         <User className="h-4 w-4" />

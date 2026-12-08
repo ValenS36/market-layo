@@ -70,14 +70,14 @@ function ForgotPasswordForm() {
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-10">
       <Link
         href="/"
-        className="mb-6 inline-flex w-fit items-center border-2 border-black bg-[#FFD23F] px-3 py-1.5 font-display text-lg font-bold brutal-shadow-sm"
+        className="mb-6 inline-flex w-fit items-center rounded-xl bg-[#2563EB] px-4 py-2 text-lg font-bold tracking-tight text-white shadow-sm hover:bg-[#1D4ED8]"
       >
-        MARKETLAYO
+        MarketLayo
       </Link>
 
-      <BrutalCard className="p-6">
-        <h1 className="font-display text-2xl font-bold">Reset Kata Sandi</h1>
-        <p className="mt-1 text-sm text-[#52525B]">
+      <BrutalCard className="p-6 md:p-7">
+        <h1 className="text-2xl font-bold text-[#0F172A]">Reset Kata Sandi</h1>
+        <p className="mt-1 text-sm text-[#64748B]">
           Minta token reset kata sandi untuk akun MarketLayo kamu.
         </p>
 
@@ -93,7 +93,9 @@ function ForgotPasswordForm() {
               required
             />
             {error && (
-              <div className="border-2 border-black bg-[#FF6B6B] p-3 text-sm font-bold">{error}</div>
+              <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3 text-sm font-semibold text-[#B91C1C]">
+                {error}
+              </div>
             )}
             <BrutalButton type="submit" fullWidth disabled={loading}>
               {loading ? "Membuat Token..." : "Buat Token Reset →"}
@@ -102,7 +104,7 @@ function ForgotPasswordForm() {
         ) : (
           <form onSubmit={submitNewPassword} className="mt-5 space-y-4">
             {devToken && (
-              <div className="border-2 border-black bg-[#74B9FF] p-3 text-xs font-bold">
+              <div className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-3 text-xs font-semibold text-[#1E3A8A]">
                 Mode Lokal (Tanpa SMTP): Token otomatis terisi dari server log (`{devToken.slice(0, 12)}...`).
               </div>
             )}
@@ -123,7 +125,9 @@ function ForgotPasswordForm() {
               required
             />
             {error && (
-              <div className="border-2 border-black bg-[#FF6B6B] p-3 text-sm font-bold">{error}</div>
+              <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3 text-sm font-semibold text-[#B91C1C]">
+                {error}
+              </div>
             )}
             <BrutalButton type="submit" variant="mint" fullWidth disabled={loading}>
               {loading ? "Menyimpan..." : "Simpan Kata Sandi Baru"}
@@ -132,13 +136,13 @@ function ForgotPasswordForm() {
         )}
 
         {message && (
-          <div className="mt-4 border-2 border-black bg-[#88D498] p-3 text-sm font-bold">
+          <div className="mt-4 rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] p-3 text-sm font-semibold text-[#047857]">
             {message}
           </div>
         )}
 
         <p className="mt-5 text-center text-sm">
-          <Link href="/login" className="font-bold underline">
+          <Link href="/login" className="font-semibold text-[#2563EB] hover:underline">
             ← Kembali ke Halaman Masuk
           </Link>
         </p>
@@ -149,7 +153,7 @@ function ForgotPasswordForm() {
 
 export default function LupaPasswordPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-center font-bold">Memuat...</div>}>
+    <Suspense fallback={<div className="p-8 text-center font-semibold text-[#64748B]">Memuat...</div>}>
       <ForgotPasswordForm />
     </Suspense>
   );
