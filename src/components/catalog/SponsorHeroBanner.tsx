@@ -295,23 +295,16 @@ export function SponsorHeroBanner({
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#2563EB]/30 brutal-interactive hover:bg-[#3B82F6] brutal-hover-lift brutal-press"
                 >
-                  Kunjungi Mitra <ExternalLink className="h-4 w-4" />
+                  Hubungi Mitra <ExternalLink className="h-4 w-4" />
                 </a>
               ) : (
                 <Link
                   href={currentAd.targetUrl || "/sponsor"}
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#2563EB]/30 brutal-interactive hover:bg-[#3B82F6] brutal-hover-lift brutal-press"
                 >
-                  Lihat Promo Mitra →
+                  Hubungi Mitra →
                 </Link>
               )}
-
-              <Link
-                href="/sponsor"
-                className="inline-flex min-h-[44px] items-center rounded-full border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-xs brutal-interactive hover:bg-white/20 brutal-press"
-              >
-                Pasang Iklan Sponsor
-              </Link>
             </div>
           </div>
 
