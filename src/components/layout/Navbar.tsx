@@ -90,9 +90,16 @@ export function Navbar({
         <div className="flex items-center gap-4 lg:gap-6">
           <Link
             href="/"
-            className="inline-flex min-h-[42px] items-center rounded-xl bg-[#2563EB] px-3.5 py-1.5 text-base font-bold tracking-tight text-white shadow-sm brutal-interactive hover:bg-[#1D4ED8] brutal-press md:text-lg"
+            aria-label="MarketLayo — Beranda"
+            className="inline-flex shrink-0 items-center rounded-lg py-0.5 brutal-interactive hover:opacity-90 brutal-press"
           >
-            MarketLayo
+            <img
+              src="/images/marketlayo-logo-navbar.png"
+              alt="MarketLayo — Marketplace Barang Bekas Indralaya"
+              width={582}
+              height={167}
+              className="h-9 w-auto object-contain sm:h-10"
+            />
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex">
