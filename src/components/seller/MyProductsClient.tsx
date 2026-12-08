@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Bell, Check, Edit, Eye, Plus, Rocket, Trash2, X } from "lucide-react";
+import { Bell, Check, Edit, Eye, MessageCircle, Plus, Rocket, Trash2, X } from "lucide-react";
 import { formatRelativeTimeId, formatRupiah } from "@/lib/format";
 import { BrutalBadge } from "@/components/ui/BrutalBadge";
 import { BrutalButton } from "@/components/ui/BrutalButton";
@@ -14,6 +14,7 @@ export interface IncomingP2PItem {
   productId: string;
   productTitle: string;
   productPrice: number;
+  buyerId: string;
   buyerName: string;
   paymentMethod: "COD" | "QR_PENJUAL";
   paymentStatus: string;
@@ -44,6 +45,7 @@ export function MyProductsClient({
   const router = useRouter();
   const [tab, setTab] = useState<"ALL" | "TERSEDIA" | "TERJUAL" | "BOOST">("ALL");
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [chatBusyId, setChatBusyId] = useState<string | null>(null);
   const [proofPreviewUrl, setProofPreviewUrl] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<ManagedProductItem | null>(null);
 
@@ -53,6 +55,25 @@ export function MyProductsClient({
     if (tab === "BOOST") return p.isPromoted;
     return true;
   });
+
+  async function handleChatBuyer(tx: IncomingP2PItem) {
+    setChatBusyId(tx.id);
+    try {
+      const res = await fetch("/api/chat/rooms", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ productId: tx.productId, buyerId: tx.buyerId }),
+      });
+      const data = await res.json();
+      if (res.ok && data.room?.id) {
+        router.push(`/chat/${data.room.id}`);
+      } else {
+        router.push("/chat");
+      }
+    } finally {
+      setChatBusyId(null);
+    }
+  }
 
   async function handleConfirmP2P(txId: string, action: "TERJUAL" | "BATAL") {
     setBusyId(txId);
@@ -152,6 +173,16 @@ export function MyProductsClient({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
+                  <BrutalButton
+                    type="button"
+                    variant="orange"
+                    size="sm"
+                    disabled={chatBusyId === tx.id}
+                    onClick={() => handleChatBuyer(tx)}
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    {chatBusyId === tx.id ? "Membuka..." : "Hubungi / Chat"}
+                  </BrutalButton>
                   {tx.proofStoragePath && (
                     <BrutalButton
                       type="button"

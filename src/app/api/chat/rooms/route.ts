@@ -10,6 +10,7 @@ import {
 
 const startRoomSchema = z.object({
   productId: z.string().optional(),
+  buyerId: z.string().optional(),
   timelinePostId: z.string().optional(),
 });
 
@@ -87,12 +88,29 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: "Produk tidak tersedia" }, { status: 404 });
       }
 
-      validateStartChat({ currentUserId: user.id, targetOwnerId: product.userId });
+      let buyerId: string;
+      const sellerId = product.userId;
+
+      if (parsed.data.buyerId && user.id === product.userId) {
+        validateStartChat({ currentUserId: user.id, targetOwnerId: parsed.data.buyerId });
+        const targetBuyer = await prisma.user.findUnique({
+          where: { id: parsed.data.buyerId },
+          select: { id: true, isActive: true },
+        });
+        if (!targetBuyer || !targetBuyer.isActive) {
+          return NextResponse.json({ error: "Pembeli tidak tersedia" }, { status: 404 });
+        }
+        buyerId = targetBuyer.id;
+      } else {
+        validateStartChat({ currentUserId: user.id, targetOwnerId: product.userId });
+        buyerId = user.id;
+      }
+
       const roomKey = buildChatRoomKey({
         kind: "PRODUCT",
         productId: product.id,
-        buyerId: user.id,
-        sellerId: product.userId,
+        buyerId,
+        sellerId,
       });
 
       const room = await prisma.chatRoom.upsert({
@@ -101,8 +119,8 @@ export async function POST(req: Request) {
         create: {
           roomKey,
           productId: product.id,
-          buyerId: user.id,
-          sellerId: product.userId,
+          buyerId,
+          sellerId,
         },
       });
       return NextResponse.json({ room });

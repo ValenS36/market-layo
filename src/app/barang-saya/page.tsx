@@ -45,6 +45,7 @@ export default async function BarangSayaPage() {
     productId: row.productId,
     productTitle: row.product.title,
     productPrice: row.product.price,
+    buyerId: row.buyerId,
     buyerName: row.buyer.fullName,
     paymentMethod: row.paymentMethod,
     paymentStatus: row.paymentStatus,
