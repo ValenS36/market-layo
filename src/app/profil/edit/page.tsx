@@ -24,6 +24,8 @@ export default async function EditProfilePage() {
         isSeller={dbUser.isSeller}
         initialData={{
           fullName: dbUser.fullName,
+          email: dbUser.email,
+          phoneNumber: dbUser.phoneNumber || "",
           defaultLocationId: dbUser.defaultLocationId || LOCATIONS_MASTER[0].id,
           displayName: dbUser.sellerProfile?.displayName || dbUser.fullName,
           codAreaNote: dbUser.sellerProfile?.codAreaNote || "Indralaya",

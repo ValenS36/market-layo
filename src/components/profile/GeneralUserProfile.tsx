@@ -6,6 +6,7 @@ import { BrutalBadge } from "@/components/ui/BrutalBadge";
 import { BrutalButton } from "@/components/ui/BrutalButton";
 import { BrutalCard } from "@/components/ui/BrutalCard";
 import { LogoutButton } from "./LogoutButton";
+import { AccountInfoSecurityCard } from "./AccountInfoSecurityCard";
 
 export function GeneralUserProfile({
   user,
@@ -15,7 +16,14 @@ export function GeneralUserProfile({
   dicariPosts,
   buyerTransactions,
 }: {
-  user: { id: string; fullName: string; email: string; avatarUrl: string | null };
+  user: {
+    id: string;
+    fullName: string;
+    email: string;
+    phoneNumber: string | null;
+    avatarUrl: string | null;
+    createdAt: string;
+  };
   locationName: string;
   sellerApplicationStatus?: "PENDING" | "APPROVED" | "REJECTED" | null;
   sellerRejectionReason?: string | null;
@@ -47,9 +55,25 @@ export function GeneralUserProfile({
               </p>
             </div>
           </div>
-          <LogoutButton />
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href="/profil/edit">
+              <BrutalButton variant="white" size="sm">
+                <UserCog className="h-3.5 w-3.5" /> Edit Profil
+              </BrutalButton>
+            </Link>
+            <LogoutButton />
+          </div>
         </div>
       </BrutalCard>
+
+      {/* Account Information & Password Security Card */}
+      <AccountInfoSecurityCard
+        fullName={user.fullName}
+        email={user.email}
+        phoneNumber={user.phoneNumber}
+        locationName={locationName}
+        createdAt={user.createdAt}
+      />
 
       {/* Seller Registration CTA or Status */}
       {sellerApplicationStatus === "PENDING" ? (
@@ -102,7 +126,7 @@ export function GeneralUserProfile({
             </div>
             <div>
               <p className="text-sm font-bold text-[#0F172A]">Edit Profil</p>
-              <p className="text-xs text-[#64748B]">Nama &amp; area kos</p>
+              <p className="text-xs text-[#64748B]">Nama, email, telepon &amp; kos</p>
             </div>
           </BrutalCard>
         </Link>

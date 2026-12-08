@@ -43,11 +43,17 @@ async function main() {
   // 1. Admin Account
   const admin = await prisma.user.upsert({
     where: { email: "admin@marketlayo.id" },
-    update: { role: "ADMIN", isActive: true, passwordHash: demoPasswordHash },
+    update: {
+      role: "ADMIN",
+      isActive: true,
+      passwordHash: demoPasswordHash,
+      phoneNumber: "0812-7100-0001",
+    },
     create: {
       id: "user_admin_1",
       fullName: "Admin MarketLayo",
       email: "admin@marketlayo.id",
+      phoneNumber: "0812-7100-0001",
       passwordHash: demoPasswordHash,
       role: "ADMIN",
       isSeller: true,
@@ -59,11 +65,17 @@ async function main() {
   // 2. Approved Sellers (6 realistic Indralaya sellers)
   const raka = await prisma.user.upsert({
     where: { email: "raka@unsri.ac.id" },
-    update: { isSeller: true, isActive: true, passwordHash: demoPasswordHash },
+    update: {
+      isSeller: true,
+      isActive: true,
+      passwordHash: demoPasswordHash,
+      phoneNumber: "0813-7321-4401",
+    },
     create: {
       id: "user_seller_raka",
       fullName: "Raka Pratama",
       email: "raka@unsri.ac.id",
+      phoneNumber: "0813-7321-4401",
       passwordHash: demoPasswordHash,
       role: "USER",
       isSeller: true,
@@ -97,11 +109,17 @@ async function main() {
 
   const siti = await prisma.user.upsert({
     where: { email: "siti@unsri.ac.id" },
-    update: { isSeller: true, isActive: true, passwordHash: demoPasswordHash },
+    update: {
+      isSeller: true,
+      isActive: true,
+      passwordHash: demoPasswordHash,
+      phoneNumber: "0821-8112-3302",
+    },
     create: {
       id: "user_seller_siti",
       fullName: "Siti Rahma",
       email: "siti@unsri.ac.id",
+      phoneNumber: "0821-8112-3302",
       passwordHash: demoPasswordHash,
       role: "USER",
       isSeller: true,
@@ -220,11 +238,17 @@ async function main() {
   // 3. General Community Users (5 active accounts)
   const budi = await prisma.user.upsert({
     where: { email: "budi@unsri.ac.id" },
-    update: { isSeller: false, isActive: true, passwordHash: demoPasswordHash },
+    update: {
+      isSeller: false,
+      isActive: true,
+      passwordHash: demoPasswordHash,
+      phoneNumber: "0852-6890-1122",
+    },
     create: {
       id: "user_general_budi",
       fullName: "Budi Santoso",
       email: "budi@unsri.ac.id",
+      phoneNumber: "0852-6890-1122",
       passwordHash: demoPasswordHash,
       role: "USER",
       isSeller: false,
@@ -1049,52 +1073,66 @@ async function main() {
   const sponsorNames = [
     {
       id: "ad_1",
-      name: "Laundry Express Timbangan",
+      name: "Pasti Fresh Laundry Timbangan",
       type: "Jasa Laundry Kos",
       tier: "M1" as const,
       img: "/images/seed/sponsors/sponsor-laundry.jpg",
+      targetUrl:
+        "https://wa.me/6289626701699?text=Halo%20Pasti%20Fresh%20Laundry%20Timbangan%2C%20saya%20lihat%20info%20di%20MarketLayo%20Indralaya.",
     },
     {
       id: "ad_2",
-      name: "Fotokopi & Print UNSRI 24 Jam",
+      name: "Percetakan Arsues Indralaya",
       type: "Percetakan & ATK",
       tier: "M1" as const,
       img: "/images/seed/sponsors/sponsor-fotokopi.jpg",
+      targetUrl:
+        "https://wa.me/6285368106210?text=Halo%20Percetakan%20Arsues%20Indralaya%2C%20saya%20lihat%20info%20di%20MarketLayo%20Indralaya.",
     },
     {
       id: "ad_3",
-      name: "Angkutan Pindahan Layo",
+      name: "Win Wisata Transport & Angkut",
       type: "Jasa Angkut Kos",
       tier: "W1" as const,
       img: "/images/seed/sponsors/sponsor-angkut.jpg",
+      targetUrl:
+        "https://wa.me/6285278419047?text=Halo%20Win%20Wisata%20Transport%2C%20saya%20lihat%20info%20jasa%20angkut%20di%20MarketLayo%20Indralaya.",
     },
     {
       id: "ad_4",
-      name: "Servis Laptop Fasilkom Jaya",
+      name: "Andigitek Servis Laptop Indralaya",
       type: "Servis Elektronik",
       tier: "M3" as const,
       img: "/images/seed/sponsors/sponsor-servis.jpg",
+      targetUrl:
+        "https://wa.me/6289528744740?text=Halo%20Andigitek%20Indralaya%2C%20saya%20lihat%20info%20servis%20laptop%20di%20MarketLayo%20Indralaya.",
     },
     {
       id: "ad_5",
-      name: "Warung Geprek Gang Lampung",
+      name: "Ayam Gepuk Pak Gembus Indralaya",
       type: "Kuliner Mahasiswa",
       tier: "W1" as const,
       img: "/images/seed/sponsors/sponsor-kuliner.jpg",
+      targetUrl:
+        "https://wa.me/6282279017574?text=Halo%20Ayam%20Gepuk%20Pak%20Gembus%20Indralaya%2C%20saya%20lihat%20info%20di%20MarketLayo.",
     },
     {
       id: "ad_6",
-      name: "Kos Putri Harmoni Palem Raya",
+      name: "Kost Wijaya Gang Lampung",
       type: "Hunian Mahasiswa",
       tier: "M1" as const,
       img: "/images/seed/sponsors/sponsor-kos.jpg",
+      targetUrl:
+        "https://wa.me/6282178968401?text=Halo%20Kost%20Wijaya%20Gang%20Lampung%2C%20saya%20lihat%20info%20kamar%20kos%20di%20MarketLayo%20Indralaya.",
     },
     {
       id: "ad_7",
-      name: "Kopi Nugas Indralaya Square",
+      name: "Hy.cafe & Resto Indralaya",
       type: "Cafe & Ruang Belajar",
       tier: "W1" as const,
       img: "/images/seed/sponsors/sponsor-kopi.jpg",
+      targetUrl:
+        "https://wa.me/6283119401118?text=Halo%20Hy.cafe%20%26%20Resto%20Indralaya%2C%20saya%20lihat%20info%20di%20MarketLayo.",
     },
   ];
 
@@ -1106,6 +1144,7 @@ async function main() {
         businessName: ad.name,
         businessType: ad.type,
         bannerImageUrl: ad.img,
+        targetUrl: ad.targetUrl,
         status: "AKTIF",
         endAt: future30,
       },
@@ -1117,7 +1156,7 @@ async function main() {
         placement: "KEDUANYA",
         submissionSource: "WA_ADMIN",
         bannerImageUrl: ad.img,
-        targetUrl: "/sponsor",
+        targetUrl: ad.targetUrl,
         rotationWeight: 1,
         startAt: now,
         endAt: future30,

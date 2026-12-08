@@ -9,6 +9,8 @@ export class ProfileRuleError extends Error {
 
 export interface ProfileUpdatePayload {
   fullName?: string;
+  email?: string;
+  phoneNumber?: string | null;
   defaultLocationId?: string | null;
   avatarUrl?: string | null;
   displayName?: string;
@@ -22,6 +24,8 @@ export function sanitizeProfileUpdateForRole(
 ): {
   userPatch: {
     fullName?: string;
+    email?: string;
+    phoneNumber?: string | null;
     defaultLocationId?: string | null;
     avatarUrl?: string | null;
   };
@@ -45,11 +49,18 @@ export function sanitizeProfileUpdateForRole(
 
   const userPatch: {
     fullName?: string;
+    email?: string;
+    phoneNumber?: string | null;
     defaultLocationId?: string | null;
     avatarUrl?: string | null;
   } = {};
 
   if (input.fullName !== undefined) userPatch.fullName = input.fullName.trim();
+  if (input.email !== undefined) userPatch.email = input.email.trim().toLowerCase();
+  if (input.phoneNumber !== undefined) {
+    const trimmedPhone = input.phoneNumber ? input.phoneNumber.trim() : "";
+    userPatch.phoneNumber = trimmedPhone.length > 0 ? trimmedPhone : null;
+  }
   if (input.defaultLocationId !== undefined) userPatch.defaultLocationId = input.defaultLocationId;
   if (input.avatarUrl !== undefined) userPatch.avatarUrl = input.avatarUrl;
 

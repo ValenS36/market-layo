@@ -15,6 +15,7 @@ import { BrutalBadge } from "@/components/ui/BrutalBadge";
 import { BrutalButton } from "@/components/ui/BrutalButton";
 import { BrutalCard } from "@/components/ui/BrutalCard";
 import { LogoutButton } from "./LogoutButton";
+import { AccountInfoSecurityCard } from "./AccountInfoSecurityCard";
 
 export function SellerProfileDashboard({
   user,
@@ -25,7 +26,13 @@ export function SellerProfileDashboard({
   dicariPosts,
   buyerTransactions,
 }: {
-  user: { id: string; fullName: string; email: string };
+  user: {
+    id: string;
+    fullName: string;
+    email: string;
+    phoneNumber: string | null;
+    createdAt: string;
+  };
   sellerProfile: { displayName: string; codAreaNote: string; hasPaidBadge: boolean } | null;
   locationName: string;
   incomingP2P: Array<{
@@ -86,6 +93,11 @@ export function SellerProfileDashboard({
           </div>
 
           <div className="flex flex-wrap gap-2">
+            <Link href="/profil/edit">
+              <BrutalButton variant="orange" size="sm">
+                <Settings className="h-3.5 w-3.5" /> Edit Profil
+              </BrutalButton>
+            </Link>
             <Link href={`/penjual/${user.id}`}>
               <BrutalButton variant="white" size="sm">
                 Lihat Toko Publik
@@ -95,6 +107,17 @@ export function SellerProfileDashboard({
           </div>
         </div>
       </BrutalCard>
+
+      {/* Account Information & Password Security Card */}
+      <AccountInfoSecurityCard
+        fullName={user.fullName}
+        email={user.email}
+        phoneNumber={user.phoneNumber}
+        locationName={locationName}
+        createdAt={user.createdAt}
+        sellerDisplayName={sellerProfile?.displayName}
+        sellerCodAreaNote={sellerProfile?.codAreaNote}
+      />
 
       {/* P2P Incoming Transaction Notification Banner */}
       {incomingP2P.length > 0 && (

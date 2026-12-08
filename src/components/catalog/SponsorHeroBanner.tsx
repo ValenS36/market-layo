@@ -10,6 +10,7 @@ import {
   Home,
   Laptop,
   MapPin,
+  MessageCircle,
   Printer,
   ShieldCheck,
   Shirt,
@@ -295,14 +296,20 @@ export function SponsorHeroBanner({
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#2563EB]/30 brutal-interactive hover:bg-[#3B82F6] brutal-hover-lift brutal-press"
                 >
-                  Hubungi Mitra <ExternalLink className="h-4 w-4" />
+                  {currentAd.targetUrl.includes("wa.me") ? (
+                    <MessageCircle className="h-4 w-4" />
+                  ) : (
+                    <ExternalLink className="h-4 w-4" />
+                  )}
+                  Hubungi Mitra
                 </a>
               ) : (
                 <Link
                   href={currentAd.targetUrl || "/sponsor"}
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#2563EB]/30 brutal-interactive hover:bg-[#3B82F6] brutal-hover-lift brutal-press"
                 >
-                  Hubungi Mitra →
+                  <MessageCircle className="h-4 w-4" />
+                  Hubungi Mitra
                 </Link>
               )}
             </div>

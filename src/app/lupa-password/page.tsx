@@ -10,10 +10,12 @@ import { BrutalInput } from "@/components/ui/BrutalInput";
 function ForgotPasswordForm() {
   const searchParams = useSearchParams();
   const initialToken = searchParams.get("token") || "";
+  const initialEmail = searchParams.get("email") || "";
 
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(initialEmail);
   const [token, setToken] = useState(initialToken);
   const [newPassword, setNewPassword] = useState("");
+  const [confirmNewPassword, setConfirmNewPassword] = useState("");
   const [message, setMessage] = useState<string | null>(null);
   const [devToken, setDevToken] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -46,6 +48,10 @@ function ForgotPasswordForm() {
 
   async function submitNewPassword(e: React.FormEvent) {
     e.preventDefault();
+    if (newPassword !== confirmNewPassword) {
+      setError("Konfirmasi kata sandi baru tidak cocok");
+      return;
+    }
     setLoading(true);
     setError(null);
     setMessage(null);
@@ -68,11 +74,14 @@ function ForgotPasswordForm() {
 
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-10">
-      <Link
-        href="/"
-        className="mb-6 inline-flex w-fit items-center rounded-xl bg-[#2563EB] px-4 py-2 text-lg font-bold tracking-tight text-white shadow-sm hover:bg-[#1D4ED8]"
-      >
-        MarketLayo
+      <Link href="/" className="mb-6 inline-flex w-fit items-center hover:opacity-90">
+        <img
+          src="/images/marketlayo-logo-navbar.png"
+          alt="MarketLayo — Marketplace Barang Bekas Indralaya"
+          width={582}
+          height={167}
+          className="h-10 w-auto object-contain"
+        />
       </Link>
 
       <BrutalCard className="p-6 md:p-7">
@@ -122,6 +131,15 @@ function ForgotPasswordForm() {
               placeholder="Minimal 6 karakter"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
+              required
+            />
+            <BrutalInput
+              id="confirmNewPassword"
+              type="password"
+              label="Konfirmasi Kata Sandi Baru"
+              placeholder="Ulangi kata sandi baru"
+              value={confirmNewPassword}
+              onChange={(e) => setConfirmNewPassword(e.target.value)}
               required
             />
             {error && (

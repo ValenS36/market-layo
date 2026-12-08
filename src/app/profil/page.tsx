@@ -47,7 +47,9 @@ export default async function ProfilPage() {
             id: dbUser.id,
             fullName: dbUser.fullName,
             email: dbUser.email,
+            phoneNumber: dbUser.phoneNumber,
             avatarUrl: dbUser.avatarUrl,
+            createdAt: dbUser.createdAt.toISOString(),
           }}
           locationName={locationName}
           sellerApplicationStatus={dbUser.sellerProfile?.verificationStatus || null}
@@ -86,7 +88,13 @@ export default async function ProfilPage() {
   return (
     <AppShell>
       <SellerProfileDashboard
-        user={{ id: dbUser.id, fullName: dbUser.fullName, email: dbUser.email }}
+        user={{
+          id: dbUser.id,
+          fullName: dbUser.fullName,
+          email: dbUser.email,
+          phoneNumber: dbUser.phoneNumber,
+          createdAt: dbUser.createdAt.toISOString(),
+        }}
         sellerProfile={
           dbUser.sellerProfile
             ? {

@@ -5,8 +5,18 @@ import { prisma } from "@/lib/prisma";
 import { ProfileRuleError, sanitizeProfileUpdateForRole } from "@/lib/services/profile";
 import { isValidPublicMediaUrl } from "@/lib/validators/safe-paths";
 
+const phoneRegex = /^[+]?[\d\s-]{9,20}$/;
+
 const patchProfileSchema = z.object({
-  fullName: z.string().trim().min(2).max(80).optional(),
+  fullName: z.string().trim().min(2, "Nama lengkap minimal 2 karakter").max(80).optional(),
+  email: z.string().trim().email("Format email tidak valid").max(120).optional(),
+  phoneNumber: z
+    .string()
+    .trim()
+    .max(25, "Nomor telepon maksimal 25 karakter")
+    .refine((val) => val === "" || phoneRegex.test(val), "Format nomor telepon tidak valid (contoh: 0812-3456-7890)")
+    .nullable()
+    .optional(),
   defaultLocationId: z.string().nullable().optional(),
   avatarUrl: z
     .string()
@@ -31,10 +41,12 @@ export async function GET() {
         id: true,
         fullName: true,
         email: true,
+        phoneNumber: true,
         avatarUrl: true,
         defaultLocationId: true,
         role: true,
         isSeller: true,
+        createdAt: true,
         sellerProfile: true,
       },
     });
@@ -60,6 +72,19 @@ export async function PATCH(req: Request) {
     }
 
     const { userPatch, sellerPatch } = sanitizeProfileUpdateForRole(user.isSeller, parsed.data);
+
+    if (userPatch.email && userPatch.email !== user.email.toLowerCase()) {
+      const existingEmail = await prisma.user.findUnique({
+        where: { email: userPatch.email },
+        select: { id: true },
+      });
+      if (existingEmail && existingEmail.id !== user.id) {
+        return NextResponse.json(
+          { error: "Alamat email tersebut sudah digunakan oleh akun lain" },
+          { status: 409 }
+        );
+      }
+    }
 
     if (userPatch.defaultLocationId) {
       const loc = await prisma.location.findUnique({
