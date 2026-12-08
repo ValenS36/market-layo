@@ -13,6 +13,7 @@ import { ImageCompressorInput } from "@/components/ui/ImageCompressorInput";
 export function ProductFormClient({
   mode,
   initialProduct,
+  returnTo,
 }: {
   mode: "create" | "edit";
   initialProduct?: {
@@ -25,6 +26,7 @@ export function ProductFormClient({
     condition: string;
     images: string[];
   };
+  returnTo?: string;
 }) {
   const router = useRouter();
   const [title, setTitle] = useState(initialProduct?.title || "");
@@ -67,7 +69,12 @@ export function ProductFormClient({
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Gagal menyimpan barang");
-      router.push("/barang-saya");
+      if (mode === "create" && returnTo && data.product?.id) {
+        const sep = returnTo.includes("?") ? "&" : "?";
+        router.push(`${returnTo}${sep}productId=${encodeURIComponent(data.product.id)}`);
+      } else {
+        router.push("/barang-saya");
+      }
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Terjadi kesalahan");

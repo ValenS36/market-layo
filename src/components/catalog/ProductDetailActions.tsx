@@ -1,11 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { MessageSquare, ShoppingBag, Share2, Flag, Check } from "lucide-react";
 import { BrutalButton } from "@/components/ui/BrutalButton";
 import { P2PPaymentModal } from "@/components/modals/P2PPaymentModal";
 import { ReportModal } from "@/components/modals/ReportModal";
+
+export type PendingPurchaseStatus = "MENUNGGU_COD" | "MENUNGGU_KONFIRMASI" | null;
 
 export function ProductDetailActions({
   productId,
@@ -17,6 +20,7 @@ export function ProductDetailActions({
   isLoggedIn,
   sellerName,
   sellerQrisUrl,
+  existingPurchaseStatus = null,
 }: {
   productId: string;
   productSlug: string;
@@ -27,12 +31,20 @@ export function ProductDetailActions({
   isLoggedIn: boolean;
   sellerName: string;
   sellerQrisUrl: string | null;
+  existingPurchaseStatus?: PendingPurchaseStatus;
 }) {
   const router = useRouter();
   const [p2pOpen, setP2pOpen] = useState(false);
   const [chatLoading, setChatLoading] = useState(false);
   const [copied, setCopied] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
+  const [purchaseStatus, setPurchaseStatus] = useState<PendingPurchaseStatus>(
+    existingPurchaseStatus
+  );
+
+  useEffect(() => {
+    setPurchaseStatus(existingPurchaseStatus);
+  }, [existingPurchaseStatus]);
 
   async function handleChatSeller() {
     if (!isLoggedIn) {
@@ -62,6 +74,7 @@ export function ProductDetailActions({
       router.push(`/login?next=${encodeURIComponent(`/barang/${productSlug}`)}`);
       return;
     }
+    if (isSold || purchaseStatus) return;
     setP2pOpen(true);
   }
 
@@ -76,31 +89,50 @@ export function ProductDetailActions({
     }
   }
 
+  const buyDisabled = isSold || Boolean(purchaseStatus);
+  const buyButtonLabel =
+    purchaseStatus === "MENUNGGU_COD"
+      ? "Sudah Diajukan (Menunggu COD)"
+      : purchaseStatus === "MENUNGGU_KONFIRMASI"
+      ? "Sudah Diajukan (Menunggu Konfirmasi)"
+      : "Ajukan Beli →";
+
   return (
     <>
       <div className="space-y-3">
         {!isOwner ? (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <BrutalButton
-              type="button"
-              variant="yellow"
-              size="lg"
-              disabled={isSold || chatLoading}
-              onClick={handleChatSeller}
-            >
-              <MessageSquare className="h-4 w-4" />
-              {chatLoading ? "Membuka Chat..." : "Chat Penjual"}
-            </BrutalButton>
-            <BrutalButton
-              type="button"
-              variant="white"
-              size="lg"
-              disabled={isSold}
-              onClick={handleOpenBuy}
-            >
-              <ShoppingBag className="h-4 w-4" />
-              Ajukan Beli →
-            </BrutalButton>
+          <div className="space-y-2.5">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <BrutalButton
+                type="button"
+                variant="yellow"
+                size="lg"
+                disabled={isSold || chatLoading}
+                onClick={handleChatSeller}
+              >
+                <MessageSquare className="h-4 w-4" />
+                {chatLoading ? "Membuka Chat..." : "Chat Penjual"}
+              </BrutalButton>
+              <BrutalButton
+                type="button"
+                variant={purchaseStatus ? "concrete" : "white"}
+                size="lg"
+                disabled={buyDisabled}
+                onClick={handleOpenBuy}
+              >
+                {purchaseStatus ? <Check className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" />}
+                {buyButtonLabel}
+              </BrutalButton>
+            </div>
+
+            {purchaseStatus && !isSold && (
+              <div className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-3.5 py-2.5 text-xs text-[#1E3A8A]">
+                Kamu sudah mengajukan pembelian untuk barang ini (1x pengajuan aktif).{" "}
+                <Link href="/profil" className="font-semibold text-[#2563EB] hover:underline">
+                  Pantau statusnya di Profil →
+                </Link>
+              </div>
+            )}
           </div>
         ) : (
           <BrutalButton
@@ -144,6 +176,7 @@ export function ProductDetailActions({
         price={price}
         sellerName={sellerName}
         sellerQrisUrl={sellerQrisUrl}
+        onSubmitted={(status) => setPurchaseStatus(status)}
       />
 
       <ReportModal

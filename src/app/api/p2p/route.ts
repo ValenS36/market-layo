@@ -50,12 +50,22 @@ export async function POST(req: Request) {
         throw new P2PRuleError("Produk tidak ditemukan", 404);
       }
 
+      const existingActive = await tx.p2PTransaction.findFirst({
+        where: {
+          productId: product.id,
+          buyerId: user.id,
+          paymentStatus: { in: ["MENUNGGU_COD", "MENUNGGU_KONFIRMASI"] },
+        },
+        select: { id: true },
+      });
+
       const { initialStatus } = validateCreateP2PInput({
         buyerId: user.id,
         product: { id: product.id, userId: product.userId, status: product.status },
         paymentMethod,
         proofStoragePath,
         sellerHasQris: Boolean(product.user.sellerProfile?.qrisImageUrl),
+        hasActiveRequestByBuyer: Boolean(existingActive),
       });
 
       return tx.p2PTransaction.create({

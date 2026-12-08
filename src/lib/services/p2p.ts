@@ -15,12 +15,19 @@ export function validateCreateP2PInput(params: {
   paymentMethod: "COD" | "QR_PENJUAL";
   proofStoragePath?: string | null;
   sellerHasQris: boolean;
+  hasActiveRequestByBuyer?: boolean;
 }): { initialStatus: "MENUNGGU_COD" | "MENUNGGU_KONFIRMASI" } {
   if (params.product.userId === params.buyerId) {
     throw new P2PRuleError("Tidak dapat mengajukan pembelian untuk barang milik sendiri", 400);
   }
   if (params.product.status !== "TERSEDIA") {
     throw new P2PRuleError("Barang ini sudah terjual atau tidak lagi tersedia", 409);
+  }
+  if (params.hasActiveRequestByBuyer) {
+    throw new P2PRuleError(
+      "Kamu sudah mengajukan pembelian untuk barang ini dan sedang menunggu konfirmasi penjual.",
+      409
+    );
   }
 
   if (params.paymentMethod === "COD") {

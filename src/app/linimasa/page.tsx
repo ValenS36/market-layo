@@ -1,17 +1,17 @@
 import React from "react";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
+import { getCurrentUser } from "@/lib/auth";
+import { pickRotatingSponsors } from "@/lib/sponsor-rotation";
+import { AppShell } from "@/components/layout/AppShell";
+import { TimelineFeed } from "@/components/timeline/TimelineFeed";
+import type { TimelineCardItem } from "@/components/timeline/TimelineCard";
 
 export const metadata: Metadata = {
   title: "Linimasa Komunitas Indralaya (DIJUAL & DICARI)",
   description:
     "Feed kronologis penawaran DIJUAL dan permintaan DICARI barang bekas mahasiswa UNSRI & warga Indralaya.",
 };
-import { getCurrentUser } from "@/lib/auth";
-import { pickRotatingSponsors } from "@/lib/sponsor-rotation";
-import { AppShell } from "@/components/layout/AppShell";
-import { TimelineFeed } from "@/components/timeline/TimelineFeed";
-import type { TimelineCardItem } from "@/components/timeline/TimelineCard";
 
 export const dynamic = "force-dynamic";
 
@@ -53,6 +53,29 @@ export default async function LinimasaPage({
             images: { orderBy: { sortOrder: "asc" }, take: 1 },
           },
         },
+        _count: {
+          select: { likes: true, comments: true },
+        },
+        likes: user
+          ? {
+              where: { userId: user.id },
+              select: { id: true },
+            }
+          : false,
+        comments: {
+          where: { user: { isActive: true } },
+          orderBy: { createdAt: "asc" },
+          take: 20,
+          include: {
+            user: {
+              select: {
+                id: true,
+                fullName: true,
+                sellerProfile: { select: { displayName: true, hasPaidBadge: true } },
+              },
+            },
+          },
+        },
       },
     }),
     prisma.sponsorAd.findMany({
@@ -71,6 +94,19 @@ export default async function LinimasaPage({
     title: row.title,
     description: row.description,
     budgetEstimate: row.budgetEstimate,
+    backgroundStyle: row.backgroundStyle,
+    shareCount: row.shareCount,
+    likeCount: row._count.likes,
+    likedByMe: Array.isArray(row.likes) && row.likes.length > 0,
+    commentCount: row._count.comments,
+    comments: row.comments.map((c) => ({
+      id: c.id,
+      body: c.body,
+      createdAt: c.createdAt.toISOString(),
+      authorId: c.user.id,
+      authorName: c.user.sellerProfile?.displayName || c.user.fullName,
+      authorVerifiedBadge: Boolean(c.user.sellerProfile?.hasPaidBadge),
+    })),
     createdAt: row.createdAt.toISOString(),
     categoryName: row.category.name,
     locationName: row.location.name,
@@ -96,6 +132,7 @@ export default async function LinimasaPage({
         posts={posts}
         sponsors={rotatedSponsors}
         currentUserId={user?.id}
+        currentUserName={user?.fullName || null}
         activeType={activeType}
         activeCategory={activeCategory}
         activeLocation={activeLocation}

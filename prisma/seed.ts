@@ -36,7 +36,11 @@ async function main() {
   }
 
   const demoPasswordHash = await bcrypt.hash("MarketLayo2026!", 10);
+  const now = new Date();
+  const future30 = new Date(now.getTime() + 30 * 86400000);
+  const hoursAgo = (h: number) => new Date(now.getTime() - h * 3600000);
 
+  // 1. Admin Account
   const admin = await prisma.user.upsert({
     where: { email: "admin@marketlayo.id" },
     update: { role: "ADMIN", isActive: true, passwordHash: demoPasswordHash },
@@ -52,6 +56,7 @@ async function main() {
     },
   });
 
+  // 2. Approved Sellers (6 realistic Indralaya sellers)
   const raka = await prisma.user.upsert({
     where: { email: "raka@unsri.ac.id" },
     update: { isSeller: true, isActive: true, passwordHash: demoPasswordHash },
@@ -68,7 +73,7 @@ async function main() {
   });
 
   await ensurePrivateSample("seller-identities/user_seller_raka/ktm-raka.png");
-  const rakaProfile = await prisma.sellerProfile.upsert({
+  await prisma.sellerProfile.upsert({
     where: { userId: raka.id },
     update: {
       verificationStatus: "APPROVED",
@@ -123,6 +128,96 @@ async function main() {
     },
   });
 
+  const extraApprovedSellers = [
+    {
+      id: "user_seller_dimas",
+      spId: "sp_dimas",
+      fullName: "Dimas Arya",
+      email: "dimas@unsri.ac.id",
+      locationId: "loc_indralaya_indah",
+      displayName: "Dimas Tech & Kos",
+      codAreaNote: "Indralaya Indah & Depan Fasilkom UNSRI",
+      hasPaidBadge: true,
+    },
+    {
+      id: "user_seller_nadia",
+      spId: "sp_nadia",
+      fullName: "Nadia Putri",
+      email: "nadia@unsri.ac.id",
+      locationId: "loc_palem_raya",
+      displayName: "Nadia Preloved Layo",
+      codAreaNote: "Palem Raya & Simpang Timbangan",
+      hasPaidBadge: true,
+    },
+    {
+      id: "user_seller_fajar",
+      spId: "sp_fajar",
+      fullName: "Fajar Hidayat",
+      email: "fajar@unsri.ac.id",
+      locationId: "loc_gang_buntu",
+      displayName: "Fajar Kosan Gang Buntu",
+      codAreaNote: "Gang Buntu & Masjid Al-Anhar",
+      hasPaidBadge: false,
+    },
+    {
+      id: "user_seller_aulia",
+      spId: "sp_aulia",
+      fullName: "Aulia Rahman",
+      email: "aulia@unsri.ac.id",
+      locationId: "loc_indralaya_utara",
+      displayName: "Aulia Musik & Buku",
+      codAreaNote: "Indralaya Utara & Gerbang Utama UNSRI",
+      hasPaidBadge: true,
+    },
+  ];
+
+  const sellerMap: Record<string, { id: string }> = {
+    raka,
+    siti,
+  };
+
+  for (const s of extraApprovedSellers) {
+    const u = await prisma.user.upsert({
+      where: { email: s.email },
+      update: { isSeller: true, isActive: true, passwordHash: demoPasswordHash },
+      create: {
+        id: s.id,
+        fullName: s.fullName,
+        email: s.email,
+        passwordHash: demoPasswordHash,
+        role: "USER",
+        isSeller: true,
+        isActive: true,
+        defaultLocationId: s.locationId,
+      },
+    });
+    const key = s.fullName.split(" ")[0].toLowerCase();
+    sellerMap[key] = u;
+    await ensurePrivateSample(`seller-identities/${u.id}/ktm.png`);
+    await prisma.sellerProfile.upsert({
+      where: { userId: u.id },
+      update: {
+        verificationStatus: "APPROVED",
+        hasPaidBadge: s.hasPaidBadge,
+        qrisImageUrl: "/images/seed/seller-qris.svg",
+      },
+      create: {
+        id: s.spId,
+        userId: u.id,
+        displayName: s.displayName,
+        codAreaNote: s.codAreaNote,
+        identityDocPath: `seller-identities/${u.id}/ktm.png`,
+        verificationStatus: "APPROVED",
+        qrisImageUrl: "/images/seed/seller-qris.svg",
+        hasPaidBadge: s.hasPaidBadge,
+        badgeGrantedAt: s.hasPaidBadge ? hoursAgo(120) : null,
+        verifiedById: admin.id,
+        verifiedAt: hoursAgo(140),
+      },
+    });
+  }
+
+  // 3. General Community Users (5 active accounts)
   const budi = await prisma.user.upsert({
     where: { email: "budi@unsri.ac.id" },
     update: { isSeller: false, isActive: true, passwordHash: demoPasswordHash },
@@ -138,6 +233,33 @@ async function main() {
     },
   });
 
+  const extraGeneralUsers = [
+    { id: "user_general_rina", fullName: "Rina Oktaviani", email: "rina@unsri.ac.id", locationId: "loc_timbangan" },
+    { id: "user_general_hendra", fullName: "Hendra Wijaya", email: "hendra@unsri.ac.id", locationId: "loc_bukit_lama" },
+    { id: "user_general_tasya", fullName: "Tasya Salsabila", email: "tasya@unsri.ac.id", locationId: "loc_gang_lampung" },
+    { id: "user_general_bagas", fullName: "Bagas Pratama", email: "bagas@unsri.ac.id", locationId: "loc_gerbang_unsri" },
+  ];
+
+  const generalMap: Record<string, { id: string }> = { budi };
+  for (const g of extraGeneralUsers) {
+    const u = await prisma.user.upsert({
+      where: { email: g.email },
+      update: { isSeller: false, isActive: true, passwordHash: demoPasswordHash },
+      create: {
+        id: g.id,
+        fullName: g.fullName,
+        email: g.email,
+        passwordHash: demoPasswordHash,
+        role: "USER",
+        isSeller: false,
+        isActive: true,
+        defaultLocationId: g.locationId,
+      },
+    });
+    generalMap[g.fullName.split(" ")[0].toLowerCase()] = u;
+  }
+
+  // 4. Pending Seller Applicants (for Admin Queue)
   const dewi = await prisma.user.upsert({
     where: { email: "dewi@unsri.ac.id" },
     update: { isSeller: false, isActive: true, passwordHash: demoPasswordHash },
@@ -167,9 +289,36 @@ async function main() {
     },
   });
 
-  const now = new Date();
-  const future30 = new Date(now.getTime() + 30 * 86400000);
+  const kevin = await prisma.user.upsert({
+    where: { email: "kevin@unsri.ac.id" },
+    update: { isSeller: false, isActive: true, passwordHash: demoPasswordHash },
+    create: {
+      id: "user_pending_kevin",
+      fullName: "Kevin Mahendra",
+      email: "kevin@unsri.ac.id",
+      passwordHash: demoPasswordHash,
+      role: "USER",
+      isSeller: false,
+      isActive: true,
+      defaultLocationId: "loc_timbangan",
+    },
+  });
 
+  await ensurePrivateSample("seller-identities/user_pending_kevin/ktm-kevin.png");
+  await prisma.sellerProfile.upsert({
+    where: { userId: kevin.id },
+    update: {},
+    create: {
+      id: "sp_kevin",
+      userId: kevin.id,
+      displayName: "Lapak Kevin Teknik",
+      codAreaNote: "Timbangan KM 32 & Fakultas Teknik",
+      identityDocPath: "seller-identities/user_pending_kevin/ktm-kevin.png",
+      verificationStatus: "PENDING",
+    },
+  });
+
+  // 5. 16 Realistic Marketplace Products across 7 Categories & 8 Locations
   const seedProducts = [
     {
       id: "prod_kasur_inoac",
@@ -204,6 +353,40 @@ async function main() {
       promotedUntil: future30,
       viewCount: 210,
       images: ["/images/seed/laptop-1.jpg", "/images/seed/laptop-2.jpg"],
+    },
+    {
+      id: "prod_monitor_ips",
+      userId: sellerMap.dimas.id,
+      title: "Monitor LG IPS 24 Inch Full HD 75Hz + Kabel HDMI",
+      slug: "monitor-lg-ips-24-inch-dimas1",
+      description:
+        "Monitor IPS bening tanpa dead pixel, cocok untuk dual-screen ngoding atau desain tugas akhir. Kotak asli masih tersimpan rapi, siap cek langsung di kos Indralaya Indah.",
+      price: 1150000,
+      categoryId: "cat_elektronik",
+      locationId: "loc_indralaya_indah",
+      condition: "BEKAS_90" as const,
+      status: "TERSEDIA" as const,
+      isPromoted: true,
+      promotedUntil: future30,
+      viewCount: 128,
+      images: ["/images/seed/monitor.jpg"],
+    },
+    {
+      id: "prod_gitar_akustik",
+      userId: sellerMap.aulia.id,
+      title: "Gitar Akustik Yamaha F310 Original + Softcase",
+      slug: "gitar-akustik-yamaha-f310-aulia1",
+      description:
+        "Suara nyaring empuk, senar baru diganti Elixir. Sangat cocok untuk menemani malam di kosan atau UKM musik kampus. Bonus capo dan 2 pick.",
+      price: 780000,
+      categoryId: "cat_lainnya",
+      locationId: "loc_indralaya_utara",
+      condition: "BEKAS_90" as const,
+      status: "TERSEDIA" as const,
+      isPromoted: true,
+      promotedUntil: future30,
+      viewCount: 119,
+      images: ["/images/seed/gitar.jpg"],
     },
     {
       id: "prod_rice_cooker",
@@ -257,6 +440,125 @@ async function main() {
       images: ["/images/seed/buku.jpg"],
     },
     {
+      id: "prod_kipas_kos",
+      userId: sellerMap.fajar.id,
+      title: "Kipas Angin Berdiri Cosmos 16 Inch Tidak Berisik",
+      slug: "kipas-angin-cosmos-16-inch-fajar1",
+      description:
+        "Putaran kencang 3 kecepatan, swing kiri kanan lancar, sangat adem untuk kamar kos Indralaya yang panas siang hari.",
+      price: 145000,
+      categoryId: "cat_elektronik",
+      locationId: "loc_gang_buntu",
+      condition: "BEKAS_90" as const,
+      status: "TERSEDIA" as const,
+      isPromoted: false,
+      promotedUntil: null,
+      viewCount: 74,
+      images: ["/images/seed/kipas.jpg"],
+    },
+    {
+      id: "prod_lemari_kos",
+      userId: sellerMap.nadia.id,
+      title: "Lemari Pakaian 4 Susun Kokoh + Kunci Laci Atas",
+      slug: "lemari-pakaian-4-susun-nadia1",
+      description:
+        "Muat banyak baju kuliah & selimut, tidak berjamur, bersih dan siap angkut. Lokasi Palem Raya, bisa dibantu angkut ke motor.",
+      price: 240000,
+      categoryId: "cat_perabotan",
+      locationId: "loc_palem_raya",
+      condition: "BEKAS_90" as const,
+      status: "TERSEDIA" as const,
+      isPromoted: false,
+      promotedUntil: null,
+      viewCount: 82,
+      images: ["/images/seed/lemari.jpg"],
+    },
+    {
+      id: "prod_kompor_kos",
+      userId: sellerMap.fajar.id,
+      title: "Kompor Portable + Wajan Anti Lengket Hemat Gas",
+      slug: "kompor-portable-plus-wajan-fajar2",
+      description:
+        "Praktis banget buat masak mie, telur, atau tumisan di kosan tanpa makan tempat. Pemantik langsung nyala sekali klik.",
+      price: 120000,
+      categoryId: "cat_masak",
+      locationId: "loc_gang_buntu",
+      condition: "BEKAS_80" as const,
+      status: "TERSEDIA" as const,
+      isPromoted: false,
+      promotedUntil: null,
+      viewCount: 47,
+      images: ["/images/seed/kompor.jpg"],
+    },
+    {
+      id: "prod_helm_ink",
+      userId: sellerMap.dimas.id,
+      title: "Helm Half-Face Matte Black Visor Bening SNI",
+      slug: "helm-half-face-matte-black-dimas2",
+      description:
+        "Busa dalam baru dicuci wangi, visor minim baret, aman buat PP Palembang–Indralaya. Ukuran L.",
+      price: 165000,
+      categoryId: "cat_kendaraan",
+      locationId: "loc_bukit_lama",
+      condition: "BEKAS_90" as const,
+      status: "TERSEDIA" as const,
+      isPromoted: false,
+      promotedUntil: null,
+      viewCount: 61,
+      images: ["/images/seed/helm.jpg"],
+    },
+    {
+      id: "prod_sepatu_lari",
+      userId: sellerMap.nadia.id,
+      title: "Sepatu Sneakers Lari Putih Navy Ukuran 41 Mulus",
+      slug: "sepatu-sneakers-lari-41-nadia2",
+      description:
+        "Dipakai baru 4 kali jalan pagi area danau UNSRI, sol masih tebal 95% bersih seperti baru. Alasan jual kebesaran.",
+      price: 195000,
+      categoryId: "cat_pakaian",
+      locationId: "loc_timbangan",
+      condition: "BEKAS_90" as const,
+      status: "TERSEDIA" as const,
+      isPromoted: false,
+      promotedUntil: null,
+      viewCount: 88,
+      images: ["/images/seed/sepatu.jpg"],
+    },
+    {
+      id: "prod_printer_infus",
+      userId: sellerMap.dimas.id,
+      title: "Printer Epson L3110 EcoTank Cetak Tugas & Skripsi",
+      slug: "printer-epson-l3110-ecotank-dimas3",
+      description:
+        "Nozzle check 100% penuh tidak putus, tinta hitam + warna masih 70%, siap print bab skripsi & scan KTP/KTM.",
+      price: 1250000,
+      categoryId: "cat_elektronik",
+      locationId: "loc_indralaya_indah",
+      condition: "BEKAS_80" as const,
+      status: "TERSEDIA" as const,
+      isPromoted: false,
+      promotedUntil: null,
+      viewCount: 112,
+      images: ["/images/seed/printer.jpg"],
+    },
+    {
+      id: "prod_buku_toefl",
+      userId: sellerMap.aulia.id,
+      title: "Modul SULIET & TOEFL UNSRI Lengkap + Latihan Soal",
+      slug: "modul-suliet-toefl-unsri-aulia2",
+      description:
+        "Kumpulan soal latihan SULIET lengkap dengan pembahasan listening dan structure untuk syarat wisuda UNSRI.",
+      price: 55000,
+      categoryId: "cat_buku",
+      locationId: "loc_gerbang_unsri",
+      condition: "BEKAS_90" as const,
+      status: "TERSEDIA" as const,
+      isPromoted: false,
+      promotedUntil: null,
+      viewCount: 64,
+      images: ["/images/seed/buku.jpg"],
+    },
+    {
       id: "prod_sepeda_lipat",
       userId: raka.id,
       title: "Sepeda Lipat 20 Inch Siap Gowes ke Kampus",
@@ -272,6 +574,23 @@ async function main() {
       promotedUntil: null,
       viewCount: 195,
       images: ["/images/seed/sepeda.jpg"],
+    },
+    {
+      id: "prod_kasur_single_sold",
+      userId: siti.id,
+      title: "Kasur Busa Lipat 90x190 Praktis Anak Kos",
+      slug: "kasur-lipat-praktis-kos-siti3",
+      description:
+        "Mudah disimpan saat tidak dipakai, sudah terjual ke mahasiswa baru FKIP di Timbangan.",
+      price: 180000,
+      categoryId: "cat_perabotan",
+      locationId: "loc_timbangan",
+      condition: "BEKAS_80" as const,
+      status: "TERJUAL" as const,
+      isPromoted: false,
+      promotedUntil: null,
+      viewCount: 93,
+      images: ["/images/seed/kasur-2.jpg"],
     },
   ];
 
@@ -323,7 +642,7 @@ async function main() {
     }
   }
 
-  // Daily analytics sample views for Raka
+  // 6. Daily Analytics Views for Raka
   for (let d = 0; d < 7; d++) {
     const date = new Date(now.getTime() - d * 86400000).toISOString().slice(0, 10);
     for (let v = 0; v < (d % 3) + 2; v++) {
@@ -345,43 +664,318 @@ async function main() {
     }
   }
 
-  // Timeline Posts (DIJUAL linked to 1 product & DICARI from general user)
-  await prisma.timelinePost.upsert({
-    where: { id: "tl_dijual_kasur" },
-    update: {},
-    create: {
+  // 7. 12 Rich Timeline Posts (Mix of DIJUAL & DICARI, including Facebook Background Colors)
+  const timelineSeeds = [
+    {
       id: "tl_dijual_kasur",
       userId: raka.id,
-      postType: "DIJUAL",
+      postType: "DIJUAL" as const,
       productId: "prod_kasur_inoac",
       title: "Kasur Busa Inoac 120x200 + 2 Bantal",
       description:
         "Mau pindahan kos akhir bulan! Kasur Inoac empuk 15cm bonus 2 bantal + sprei bersih. Minat langsung chat ya, harga mahasiswa!",
+      budgetEstimate: null,
+      backgroundStyle: null,
+      shareCount: 4,
       categoryId: "cat_perabotan",
       locationId: "loc_gang_lampung",
-      status: "AKTIF",
+      createdAt: hoursAgo(2),
     },
-  });
-
-  await prisma.timelinePost.upsert({
-    where: { id: "tl_dicari_kipas" },
-    update: {},
-    create: {
+    {
       id: "tl_dicari_kipas",
       userId: budi.id,
-      postType: "DICARI",
+      postType: "DICARI" as const,
       productId: null,
       title: "Dicari Kipas Angin Berdiri / Meja Kosan Normal",
       description:
-        "Butuh kipas angin bekas yang masih dingin dan tidak berisik untuk kos di Palem Raya. Budget 100rb–150rb, bisa COD sore ini.",
+        "Butuh kipas angin bekas yang masih dingin dan tidak berisik untuk kos di Palem Raya. Budget 100rb–150rb, bisa COD sore ini!",
       budgetEstimate: 150000,
+      backgroundStyle: "royal-ocean",
+      shareCount: 3,
       categoryId: "cat_elektronik",
       locationId: "loc_palem_raya",
-      status: "AKTIF",
+      createdAt: hoursAgo(4),
     },
-  });
+    {
+      id: "tl_dijual_monitor",
+      userId: sellerMap.dimas.id,
+      postType: "DIJUAL" as const,
+      productId: "prod_monitor_ips",
+      title: "Monitor LG IPS 24 Inch Full HD 75Hz + Kabel HDMI",
+      description:
+        "Layar IPS super jernih buat ngerjain proyek, desain Figma, atau main game santai di kosan. Bisa tes sepuasnya pas COD Indralaya Indah!",
+      budgetEstimate: null,
+      backgroundStyle: "midnight-ink",
+      shareCount: 6,
+      categoryId: "cat_elektronik",
+      locationId: "loc_indralaya_indah",
+      createdAt: hoursAgo(6),
+    },
+    {
+      id: "tl_dicari_sepeda",
+      userId: generalMap.rina.id,
+      postType: "DICARI" as const,
+      productId: null,
+      title: "Dicari Sepeda Kuliah / Sepeda Lipat Area Timbangan",
+      description:
+        "Ada yang mau jual sepeda bekas untuk bolak-balik kos Timbangan ke fakultas? Rem aman dan ban bagus, siap jemput hari ini.",
+      budgetEstimate: 750000,
+      backgroundStyle: "vivid-purple",
+      shareCount: 2,
+      categoryId: "cat_kendaraan",
+      locationId: "loc_timbangan",
+      createdAt: hoursAgo(9),
+    },
+    {
+      id: "tl_dijual_gitar",
+      userId: sellerMap.aulia.id,
+      postType: "DIJUAL" as const,
+      productId: "prod_gitar_akustik",
+      title: "Gitar Akustik Yamaha F310 Original + Softcase",
+      description:
+        "Bonus capo + pick, suara empuk siap genjreng sore di kos Indralaya Utara. Silakan cek detail & ajukan COD.",
+      budgetEstimate: null,
+      backgroundStyle: null,
+      shareCount: 5,
+      categoryId: "cat_lainnya",
+      locationId: "loc_indralaya_utara",
+      createdAt: hoursAgo(14),
+    },
+    {
+      id: "tl_dicari_buku_statistika",
+      userId: generalMap.tasya.id,
+      postType: "DICARI" as const,
+      productId: null,
+      title: "Dicari Buku Metode Statistika / Kalkulus Edisi Baru",
+      description:
+        "Lagi cari buku bekas Statistika Dasar atau Kalkulus Purcell untuk semester ini. Kalau ada yang sudah selesai matkulnya boleh tawarkan ya kak!",
+      budgetEstimate: 90000,
+      backgroundStyle: "sunset-glow",
+      shareCount: 2,
+      categoryId: "cat_buku",
+      locationId: "loc_gang_lampung",
+      createdAt: hoursAgo(18),
+    },
+    {
+      id: "tl_dijual_lemari",
+      userId: sellerMap.nadia.id,
+      postType: "DIJUAL" as const,
+      productId: "prod_lemari_kos",
+      title: "Lemari Pakaian 4 Susun Kokoh + Kunci Laci Atas",
+      description:
+        "Edisi pindahan yudisium! Lemari bersih muat banyak baju, laci atas ada kunci aman untuk dokumen kuliah.",
+      budgetEstimate: null,
+      backgroundStyle: "emerald-fresh",
+      shareCount: 3,
+      categoryId: "cat_perabotan",
+      locationId: "loc_palem_raya",
+      createdAt: hoursAgo(23),
+    },
+    {
+      id: "tl_dicari_helm_fullface",
+      userId: generalMap.hendra.id,
+      postType: "DICARI" as const,
+      productId: null,
+      title: "Dicari Helm SNI Bersih Ukuran M/L (COD Bukit Lama)",
+      description:
+        "Butuh helm cadangan untuk boncengan teman kuliah. Yang busanya masih tebal dan visor tidak buram malam hari.",
+      budgetEstimate: 180000,
+      backgroundStyle: null,
+      shareCount: 1,
+      categoryId: "cat_kendaraan",
+      locationId: "loc_bukit_lama",
+      createdAt: hoursAgo(27),
+    },
+    {
+      id: "tl_dijual_rice_cooker",
+      userId: siti.id,
+      postType: "DIJUAL" as const,
+      productId: "prod_rice_cooker",
+      title: "Miyako Magic Com 1.8L Panci Anti Lengket",
+      description:
+        "Masak nasi pulen dan hemat listrik anak kos! Panci belum terkelupas, siap COD Simpang Timbangan atau Fasilkom.",
+      budgetEstimate: null,
+      backgroundStyle: null,
+      shareCount: 2,
+      categoryId: "cat_masak",
+      locationId: "loc_timbangan",
+      createdAt: hoursAgo(32),
+    },
+    {
+      id: "tl_dicari_meja_lesehan",
+      userId: generalMap.bagas.id,
+      postType: "DICARI" as const,
+      productId: null,
+      title: "Dicari Meja Belajar Kayu / Meja Laptop Lebar Min 70cm",
+      description:
+        "Cari meja belajar kokoh bukan bahan partikel rapuh. Siap jemput area Gerbang Utama UNSRI atau Gang Lampung.",
+      budgetEstimate: 130000,
+      backgroundStyle: "blue-magenta",
+      shareCount: 4,
+      categoryId: "cat_perabotan",
+      locationId: "loc_gerbang_unsri",
+      createdAt: hoursAgo(38),
+    },
+    {
+      id: "tl_dijual_printer",
+      userId: sellerMap.dimas.id,
+      postType: "DIJUAL" as const,
+      productId: "prod_printer_infus",
+      title: "Printer Epson L3110 EcoTank Cetak Tugas & Skripsi",
+      description:
+        "Solusi hemat buat yang lagi kejar revisi skripsi tanpa antre di fotokopian. Hasil cetak tajam & tinta awet.",
+      budgetEstimate: null,
+      backgroundStyle: null,
+      shareCount: 5,
+      categoryId: "cat_elektronik",
+      locationId: "loc_indralaya_indah",
+      createdAt: hoursAgo(44),
+    },
+    {
+      id: "tl_dicari_dispenser",
+      userId: budi.id,
+      postType: "DICARI" as const,
+      productId: null,
+      title: "Dicari Dispenser Galon Bawah / Meja Kecil Kosan",
+      description:
+        "Ada yang mau oper dispenser air panas-normal kondisi bersih? Wilayah Indralaya bisa langsung chat.",
+      budgetEstimate: 220000,
+      backgroundStyle: "cosmic-indigo",
+      shareCount: 1,
+      categoryId: "cat_lainnya",
+      locationId: "loc_palem_raya",
+      createdAt: hoursAgo(50),
+    },
+  ];
 
-  // Sample ChatRoom + Messages
+  for (const post of timelineSeeds) {
+    await prisma.timelinePost.upsert({
+      where: { id: post.id },
+      update: {
+        backgroundStyle: post.backgroundStyle,
+        shareCount: post.shareCount,
+      },
+      create: {
+        id: post.id,
+        userId: post.userId,
+        postType: post.postType,
+        productId: post.productId,
+        title: post.title,
+        description: post.description,
+        budgetEstimate: post.budgetEstimate,
+        backgroundStyle: post.backgroundStyle,
+        shareCount: post.shareCount,
+        categoryId: post.categoryId,
+        locationId: post.locationId,
+        status: "AKTIF",
+        createdAt: post.createdAt,
+      },
+    });
+  }
+
+  // 8. Seed Realistic Likes & Multi-User Discussion Comments on Timeline
+  const likePairs: Array<[string, string]> = [
+    ["tl_dijual_kasur", budi.id],
+    ["tl_dijual_kasur", generalMap.rina.id],
+    ["tl_dijual_kasur", generalMap.tasya.id],
+    ["tl_dijual_kasur", sellerMap.siti.id],
+    ["tl_dicari_kipas", sellerMap.fajar.id],
+    ["tl_dicari_kipas", raka.id],
+    ["tl_dicari_kipas", generalMap.bagas.id],
+    ["tl_dijual_monitor", raka.id],
+    ["tl_dijual_monitor", generalMap.hendra.id],
+    ["tl_dijual_monitor", generalMap.bagas.id],
+    ["tl_dijual_monitor", sellerMap.aulia.id],
+    ["tl_dijual_monitor", budi.id],
+    ["tl_dicari_sepeda", raka.id],
+    ["tl_dicari_sepeda", sellerMap.nadia.id],
+    ["tl_dijual_gitar", generalMap.tasya.id],
+    ["tl_dijual_gitar", generalMap.hendra.id],
+    ["tl_dicari_buku_statistika", sellerMap.aulia.id],
+    ["tl_dicari_buku_statistika", sellerMap.siti.id],
+    ["tl_dijual_lemari", generalMap.rina.id],
+    ["tl_dijual_lemari", generalMap.tasya.id],
+    ["tl_dicari_meja_lesehan", raka.id],
+    ["tl_dijual_printer", budi.id],
+    ["tl_dijual_printer", generalMap.bagas.id],
+  ];
+
+  for (const [postId, userId] of likePairs) {
+    await prisma.timelineLike.upsert({
+      where: { postId_userId: { postId, userId } },
+      update: {},
+      create: { postId, userId },
+    });
+  }
+
+  const seedComments = [
+    {
+      id: "cmt_1",
+      postId: "tl_dijual_kasur",
+      userId: generalMap.tasya.id,
+      body: "Kak, tinggi busanya masih full 15cm ya? Boleh cek ke Gang Lampung jam 5 sore?",
+      createdAt: hoursAgo(1.5),
+    },
+    {
+      id: "cmt_2",
+      postId: "tl_dijual_kasur",
+      userId: raka.id,
+      body: "Betul masih full padat kak, jam 5 sore saya ada di kosan. Langsung chat sistem aja ya!",
+      createdAt: hoursAgo(1.2),
+    },
+    {
+      id: "cmt_3",
+      postId: "tl_dicari_kipas",
+      userId: sellerMap.fajar.id,
+      body: "Saya ada kipas berdiri Cosmos 16 inch masih sangat adem kak, baru saja saya upload di katalog!",
+      createdAt: hoursAgo(3),
+    },
+    {
+      id: "cmt_4",
+      postId: "tl_dicari_kipas",
+      userId: budi.id,
+      body: "Oke siap kak Fajar, saya langsung cek detail barangnya sekarang!",
+      createdAt: hoursAgo(2.5),
+    },
+    {
+      id: "cmt_5",
+      postId: "tl_dijual_monitor",
+      userId: generalMap.bagas.id,
+      body: "Port HDMI sama VGA-nya aman semua kak? Nego tipis boleh?",
+      createdAt: hoursAgo(5),
+    },
+    {
+      id: "cmt_6",
+      postId: "tl_dijual_monitor",
+      userId: sellerMap.dimas.id,
+      body: "Aman semua kak lengkap kabel HDMI bawaan, kalau ambil langsung di kos bisa turun tipis.",
+      createdAt: hoursAgo(4.5),
+    },
+    {
+      id: "cmt_7",
+      postId: "tl_dijual_gitar",
+      userId: generalMap.hendra.id,
+      body: "Fret-nya masih rata gak bang? Penasaran pengen test suaranya di Gerbang UNSRI.",
+      createdAt: hoursAgo(10),
+    },
+    {
+      id: "cmt_8",
+      postId: "tl_dicari_meja_lesehan",
+      userId: raka.id,
+      body: "Saya punya meja belajar lipat kayu 80cm kokoh kak, harga Rp110rb di Gang Lampung.",
+      createdAt: hoursAgo(30),
+    },
+  ];
+
+  for (const c of seedComments) {
+    await prisma.timelineComment.upsert({
+      where: { id: c.id },
+      update: {},
+      create: c,
+    });
+  }
+
+  // 9. Sample ChatRoom + Messages
   const room = await prisma.chatRoom.upsert({
     where: { roomKey: "product:prod_kasur_inoac:user_general_budi:user_seller_raka" },
     update: {},
@@ -416,7 +1010,7 @@ async function main() {
     });
   }
 
-  // Incoming P2P Transaction so Seller Profil & Barang Saya immediately show "1 USER INGIN TRANSAKSI"
+  // 10. Incoming P2P Transaction so Seller Profil & Barang Saya immediately show "1 USER INGIN TRANSAKSI"
   await ensurePrivateSample("payment-proofs/user_general_budi/bukti-kasur.png");
   const existingP2P = await prisma.p2PTransaction.findUnique({ where: { id: "p2p_seed_1" } });
   if (!existingP2P) {
@@ -451,22 +1045,70 @@ async function main() {
     });
   }
 
-  // >= 7 Active Rotating Sponsor Partners (per spec PDF & Figma)
+  // 11. >= 7 Active Rotating Sponsor Partners with REAL Background Photography
   const sponsorNames = [
-    { id: "ad_1", name: "Laundry Express Timbangan", type: "Jasa Laundry Kos", tier: "M1" as const },
-    { id: "ad_2", name: "Fotokopi & Print UNSRI 24 Jam", type: "Percetakan & ATK", tier: "M1" as const },
-    { id: "ad_3", name: "Angkutan Pindahan Layo", type: "Jasa Angkut Kos", tier: "W1" as const },
-    { id: "ad_4", name: "Servis Laptop Fasilkom Jaya", type: "Servis Elektronik", tier: "M3" as const },
-    { id: "ad_5", name: "Warung Geprek Gang Lampung", type: "Kuliner Mahasiswa", tier: "W1" as const },
-    { id: "ad_6", name: "Kos Putri Harmoni Palem Raya", type: "Hunian Mahasiswa", tier: "M1" as const },
-    { id: "ad_7", name: "Galon & Gas Antar Cepat Layo", type: "Kebutuhan Kos", tier: "W1" as const },
+    {
+      id: "ad_1",
+      name: "Laundry Express Timbangan",
+      type: "Jasa Laundry Kos",
+      tier: "M1" as const,
+      img: "/images/seed/sponsors/sponsor-laundry.jpg",
+    },
+    {
+      id: "ad_2",
+      name: "Fotokopi & Print UNSRI 24 Jam",
+      type: "Percetakan & ATK",
+      tier: "M1" as const,
+      img: "/images/seed/sponsors/sponsor-fotokopi.jpg",
+    },
+    {
+      id: "ad_3",
+      name: "Angkutan Pindahan Layo",
+      type: "Jasa Angkut Kos",
+      tier: "W1" as const,
+      img: "/images/seed/sponsors/sponsor-angkut.jpg",
+    },
+    {
+      id: "ad_4",
+      name: "Servis Laptop Fasilkom Jaya",
+      type: "Servis Elektronik",
+      tier: "M3" as const,
+      img: "/images/seed/sponsors/sponsor-servis.jpg",
+    },
+    {
+      id: "ad_5",
+      name: "Warung Geprek Gang Lampung",
+      type: "Kuliner Mahasiswa",
+      tier: "W1" as const,
+      img: "/images/seed/sponsors/sponsor-kuliner.jpg",
+    },
+    {
+      id: "ad_6",
+      name: "Kos Putri Harmoni Palem Raya",
+      type: "Hunian Mahasiswa",
+      tier: "M1" as const,
+      img: "/images/seed/sponsors/sponsor-kos.jpg",
+    },
+    {
+      id: "ad_7",
+      name: "Kopi Nugas Indralaya Square",
+      type: "Cafe & Ruang Belajar",
+      tier: "W1" as const,
+      img: "/images/seed/sponsors/sponsor-kopi.jpg",
+    },
   ];
 
   for (let i = 0; i < sponsorNames.length; i++) {
     const ad = sponsorNames[i];
     await prisma.sponsorAd.upsert({
       where: { id: ad.id },
-      update: { status: "AKTIF", endAt: future30 },
+      update: {
+        businessName: ad.name,
+        businessType: ad.type,
+        bannerImageUrl: ad.img,
+        status: "AKTIF",
+        endAt: future30,
+      },
       create: {
         id: ad.id,
         businessName: ad.name,
@@ -474,7 +1116,7 @@ async function main() {
         packageTier: ad.tier,
         placement: "KEDUANYA",
         submissionSource: "WA_ADMIN",
-        bannerImageUrl: "/images/seed/sponsor-banner.svg",
+        bannerImageUrl: ad.img,
         targetUrl: "/sponsor",
         rotationWeight: 1,
         startAt: now,
@@ -484,7 +1126,7 @@ async function main() {
     });
   }
 
-  // Pending ServicePayment + BadgeApplication for Siti so Admin queues have realistic items
+  // 12. Pending ServicePayment + BadgeApplication for Siti
   await ensurePrivateSample("payment-proofs/user_seller_siti/bukti-lencana.png");
   const sitiPay = await prisma.servicePayment.upsert({
     where: { id: "pay_seed_lencana" },
@@ -512,7 +1154,7 @@ async function main() {
     },
   });
 
-  // Approved payment record so Admin KPI "PENDAPATAN JASA BLN INI" has baseline revenue
+  // 13. Approved payment records for Admin KPI
   await ensurePrivateSample("payment-proofs/user_seller_raka/bukti-boost.png");
   await prisma.servicePayment.upsert({
     where: { id: "pay_seed_approved_1" },
@@ -562,7 +1204,9 @@ async function main() {
     });
   }
 
-  console.log("Seed MarketLayo selesai! Akun demo: admin@marketlayo.id / raka@unsri.ac.id / budi@unsri.ac.id (password: MarketLayo2026!)");
+  console.log(
+    "Seed MarketLayo v2 selesai! (13 akun, 16 produk, 7 sponsor foto asli, 12 postingan linimasa + suka/komentar/bagikan)"
+  );
 }
 
 main()

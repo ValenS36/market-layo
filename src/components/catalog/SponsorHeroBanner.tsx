@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ChevronLeft,
   ChevronRight,
+  Coffee,
   ExternalLink,
   Home,
   Laptop,
@@ -26,9 +27,35 @@ const FALLBACK_SPONSOR: SponsorBannerItem = {
   id: "fallback-sponsor",
   businessName: "Promosikan Usaha Lokal Indralaya",
   businessType: "Mitra Sponsor MarketLayo",
-  bannerImageUrl: "/images/seed/sponsor-banner.svg",
+  bannerImageUrl: "/images/seed/sponsors/sponsor-kopi.jpg",
   targetUrl: "/sponsor",
 };
+
+function getSponsorHeroImage(ad: SponsorBannerItem): string {
+  if (ad.bannerImageUrl && !ad.bannerImageUrl.endsWith(".svg")) {
+    return ad.bannerImageUrl;
+  }
+  const lower = ad.businessType.toLowerCase();
+  if (lower.includes("laundry") || lower.includes("cuci")) {
+    return "/images/seed/sponsors/sponsor-laundry.jpg";
+  }
+  if (lower.includes("cetak") || lower.includes("print") || lower.includes("fotokopi") || lower.includes("atk")) {
+    return "/images/seed/sponsors/sponsor-fotokopi.jpg";
+  }
+  if (lower.includes("angkut") || lower.includes("pindah")) {
+    return "/images/seed/sponsors/sponsor-angkut.jpg";
+  }
+  if (lower.includes("servis") || lower.includes("laptop") || lower.includes("elektronik")) {
+    return "/images/seed/sponsors/sponsor-servis.jpg";
+  }
+  if (lower.includes("kuliner") || lower.includes("makan") || lower.includes("warung")) {
+    return "/images/seed/sponsors/sponsor-kuliner.jpg";
+  }
+  if (lower.includes("hunian") || lower.includes("kos")) {
+    return "/images/seed/sponsors/sponsor-kos.jpg";
+  }
+  return "/images/seed/sponsors/sponsor-kopi.jpg";
+}
 
 function getSponsorVisual(businessType: string) {
   const lower = businessType.toLowerCase();
@@ -84,6 +111,15 @@ function getSponsorVisual(businessType: string) {
       description:
         "Lingkungan tenang untuk belajar dengan akses strategis ke area perkuliahan dan kebutuhan harian.",
       perks: ["Akses Kampus Mudah", "Lingkungan Nyaman"],
+    };
+  }
+  if (lower.includes("kopi") || lower.includes("cafe") || lower.includes("nugas")) {
+    return {
+      Icon: Coffee,
+      tagline: "Tempat Nugas Nyaman dengan Wi-Fi Kencang & Kopi Pilihan",
+      description:
+        "Cocok untuk kerja kelompok, ngerjain skripsi, dan diskusi komunitas mahasiswa Indralaya.",
+      perks: ["Wi-Fi Kencang", "Stopkontak Lengkap"],
     };
   }
   return {
@@ -183,10 +219,9 @@ export function SponsorHeroBanner({
 
   const currentAd = slides[safeIndex];
   const visual = getSponsorVisual(currentAd.businessType);
+  const heroBgUrl = getSponsorHeroImage(currentAd);
   const BusinessIcon = visual.Icon;
   const isExternal = currentAd.targetUrl.startsWith("http");
-  const hasRealBannerImage =
-    Boolean(currentAd.bannerImageUrl) && !currentAd.bannerImageUrl.endsWith(".svg");
 
   return (
     <section
@@ -206,16 +241,24 @@ export function SponsorHeroBanner({
           goTo(diff < 0 ? 1 : -1);
         }
       }}
-      className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#060D21] via-[#0F2354] to-[#1D4ED8] text-white shadow-[0_20px_50px_-15px_rgba(15,23,42,0.35)]"
+      className="relative overflow-hidden rounded-3xl bg-[#060D21] text-white shadow-[0_20px_50px_-15px_rgba(15,23,42,0.4)]"
     >
-      {/* Subtle decorative radial lights */}
-      <div
+      {/* Atmospheric Real Background Photo Layer */}
+      <img
+        src={heroBgUrl}
+        alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#3B82F6]/30 blur-3xl"
+        className="pointer-events-none absolute inset-0 h-full w-full scale-[1.03] object-cover object-center opacity-50 transition-all duration-500"
       />
+      {/* Deep Navy Gradient Scrim for High Readability */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-[#2563EB]/25 blur-3xl"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#060D21]/95 via-[#0F2354]/85 to-[#071436]/60"
+      />
+      {/* Decorative radial glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#3B82F6]/25 blur-3xl"
       />
 
       <div className="relative px-6 pb-5 pt-7 sm:px-8 md:px-10 md:pb-6 md:pt-10">
@@ -240,7 +283,7 @@ export function SponsorHeroBanner({
               {visual.tagline}
             </p>
 
-            <p className="mt-2 max-w-xl text-xs leading-relaxed text-[#94A3B8] sm:text-sm">
+            <p className="mt-2 max-w-xl text-xs leading-relaxed text-[#CBD5E1] sm:text-sm">
               {visual.description}
             </p>
 
@@ -265,68 +308,44 @@ export function SponsorHeroBanner({
 
               <Link
                 href="/sponsor"
-                className="inline-flex min-h-[44px] items-center rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-xs brutal-interactive hover:bg-white/20 brutal-press"
+                className="inline-flex min-h-[44px] items-center rounded-full border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-xs brutal-interactive hover:bg-white/20 brutal-press"
               >
                 Pasang Iklan Sponsor
               </Link>
             </div>
           </div>
 
-          {/* Right Visual Showcase Column */}
+          {/* Right Frosted Visual Showcase Column */}
           <div className="lg:col-span-5">
-            {hasRealBannerImage ? (
-              <div className="overflow-hidden rounded-2xl border border-white/15 bg-white/10 p-2 shadow-2xl backdrop-blur-md">
+            <div className="overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-2.5 shadow-2xl backdrop-blur-md">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#0F172A]">
                 <img
-                  src={currentAd.bannerImageUrl}
+                  src={heroBgUrl}
                   alt={currentAd.businessName}
-                  className="aspect-[16/10] w-full rounded-xl object-cover"
+                  className="h-full w-full object-cover"
                 />
-                <div className="mt-2 flex items-center justify-between px-2 pb-1 text-xs text-[#DBEAFE]">
-                  <span className="font-semibold">{currentAd.businessType}</span>
-                  <span className="inline-flex items-center gap-1 text-[11px] text-[#93C5FD]">
-                    <ShieldCheck className="h-3.5 w-3.5" /> Mitra Terverifikasi
-                  </span>
+                <div className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#0F172A]/75 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-xs">
+                  <BusinessIcon className="h-3.5 w-3.5 text-[#60A5FA]" />
+                  {currentAd.businessType}
                 </div>
               </div>
-            ) : (
-              <div className="rounded-2xl border border-white/15 bg-white/10 p-5 shadow-2xl backdrop-blur-md sm:p-6">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-gradient-to-br from-[#3B82F6] to-[#1D4ED8] text-white shadow-lg shadow-[#2563EB]/30">
-                    <BusinessIcon className="h-7 w-7" />
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold text-[#DBEAFE]">
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#60A5FA]" />
-                    Mitra Terverifikasi
-                  </span>
-                </div>
 
-                <div className="mt-5 space-y-1">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#93C5FD]">
-                    Kategori Layanan
-                  </p>
-                  <p className="text-lg font-bold text-white">{currentAd.businessType}</p>
-                </div>
-
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {visual.perks.map((perk) => (
-                    <span
-                      key={perk}
-                      className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-[#E2E8F0]"
-                    >
-                      {perk}
-                    </span>
-                  ))}
-                  <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-[#93C5FD]">
-                    <MapPin className="h-3 w-3" /> Indralaya
-                  </span>
-                </div>
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1.5 pb-1 text-xs text-[#E2E8F0]">
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#93C5FD]">
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#60A5FA]" />
+                  Mitra Terverifikasi
+                </span>
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#CBD5E1]">
+                  <MapPin className="h-3 w-3 text-[#60A5FA]" />
+                  Indralaya &amp; UNSRI
+                </span>
               </div>
-            )}
+            </div>
           </div>
         </div>
 
         {/* Bottom Interactive Controls (Pagination Dots + Circular Arrows) */}
-        <div className="mt-7 flex items-center justify-between gap-4 border-t border-white/10 pt-4">
+        <div className="mt-7 flex items-center justify-between gap-4 border-t border-white/15 pt-4">
           <div
             className="flex flex-wrap items-center gap-1.5"
             role="tablist"
@@ -355,7 +374,7 @@ export function SponsorHeroBanner({
                   popElement(e.currentTarget);
                   goTo(-1);
                 }}
-                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-xs brutal-interactive hover:bg-white/20 brutal-press"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-xs brutal-interactive hover:bg-white/25 brutal-press"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -366,7 +385,7 @@ export function SponsorHeroBanner({
                   popElement(e.currentTarget);
                   goTo(1);
                 }}
-                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-xs brutal-interactive hover:bg-white/20 brutal-press"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-xs brutal-interactive hover:bg-white/25 brutal-press"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -377,7 +396,7 @@ export function SponsorHeroBanner({
 
       {/* Slim Auto-play Progress Bar */}
       {total > 1 && (
-        <div className="h-[3px] w-full bg-white/10">
+        <div className="h-[3px] w-full bg-white/15">
           <div
             ref={progressRef}
             style={{ transformOrigin: "left center", transform: paused ? "scaleX(0)" : undefined }}

@@ -23,6 +23,8 @@ export default async function PostingBaruPage({
   const sp = await searchParams;
   const rawType = typeof sp.type === "string" ? sp.type.toUpperCase() : "DICARI";
   const initialTab = rawType === "DIJUAL" ? "DIJUAL" : "DICARI";
+  const initialProductId = typeof sp.productId === "string" ? sp.productId : undefined;
+  const initialBg = typeof sp.bg === "string" ? sp.bg : undefined;
 
   const sellerProfile = await prisma.sellerProfile.findUnique({
     where: { userId: user.id },
@@ -55,6 +57,8 @@ export default async function PostingBaruPage({
     <AppShell>
       <CreatePostClient
         initialTab={initialTab}
+        initialProductId={initialProductId}
+        initialBg={initialBg}
         isSeller={user.isSeller}
         sellerVerificationStatus={sellerProfile?.verificationStatus || null}
         sellerProducts={sellerProducts}

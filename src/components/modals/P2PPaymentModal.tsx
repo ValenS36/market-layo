@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { X, AlertTriangle, CheckCircle2, Banknote, QrCode } from "lucide-react";
 import { animate } from "animejs";
 import { AnimatedModal } from "@/components/motion/AnimatedModal";
@@ -17,6 +18,7 @@ export function P2PPaymentModal({
   price,
   sellerName,
   sellerQrisUrl,
+  onSubmitted,
 }: {
   open: boolean;
   onClose: () => void;
@@ -25,7 +27,9 @@ export function P2PPaymentModal({
   price: number;
   sellerName: string;
   sellerQrisUrl: string | null;
+  onSubmitted?: (status: "MENUNGGU_COD" | "MENUNGGU_KONFIRMASI") => void;
 }) {
+  const router = useRouter();
   const [method, setMethod] = useState<"COD" | "QR_PENJUAL">("COD");
   const [proofPath, setProofPath] = useState("");
   const [buyerNote, setBuyerNote] = useState("");
@@ -46,6 +50,7 @@ export function P2PPaymentModal({
 
   async function submitP2P(e: React.FormEvent) {
     e.preventDefault();
+    if (loading || submitted) return;
     setLoading(true);
     setError(null);
     try {
@@ -61,7 +66,13 @@ export function P2PPaymentModal({
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Gagal mengirim pengajuan beli");
+      const nextStatus: "MENUNGGU_COD" | "MENUNGGU_KONFIRMASI" =
+        data.transaction?.paymentStatus === "MENUNGGU_KONFIRMASI"
+          ? "MENUNGGU_KONFIRMASI"
+          : "MENUNGGU_COD";
       setSubmitted(true);
+      onSubmitted?.(nextStatus);
+      router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Terjadi kesalahan");
     } finally {

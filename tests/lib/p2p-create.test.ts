@@ -22,6 +22,16 @@ describe("P2P Purchase Submission Rules (Ajukan Beli)", () => {
         sellerHasQris: true,
       })
     ).toThrow(P2PRuleError);
+
+    expect(() =>
+      validateCreateP2PInput({
+        buyerId: "buyer_1",
+        product: activeProduct,
+        paymentMethod: "COD",
+        sellerHasQris: true,
+        hasActiveRequestByBuyer: true,
+      })
+    ).toThrow(P2PRuleError);
   });
 
   it("sets COD -> MENUNGGU_COD and QR_PENJUAL (with proof) -> MENUNGGU_KONFIRMASI", () => {

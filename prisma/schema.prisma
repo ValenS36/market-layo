@@ -151,6 +151,8 @@ model User {
   sponsorAds           SponsorAd[]
   badgeApplications    BadgeApplication[]
   verifiedSellers      SellerProfile[]   @relation("SellerVerifier")
+  timelineLikes        TimelineLike[]
+  timelineComments     TimelineComment[]
 }
 
 model SellerProfile {
@@ -249,28 +251,56 @@ model ProductView {
 }
 
 model TimelinePost {
-  id             String           @id @default(cuid())
-  userId         String
-  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
-  postType       TimelinePostType
-  productId      String?
-  product        Product?         @relation(fields: [productId], references: [id], onDelete: SetNull)
-  title          String
-  description    String           @db.Text
-  budgetEstimate Int?
-  categoryId     String
-  category       Category         @relation(fields: [categoryId], references: [id])
-  locationId     String
-  location       Location         @relation(fields: [locationId], references: [id])
-  status         TimelineStatus   @default(AKTIF)
-  createdAt      DateTime         @default(now())
-  updatedAt      DateTime         @updatedAt
+  id              String           @id @default(cuid())
+  userId          String
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  postType        TimelinePostType
+  productId       String?
+  product         Product?         @relation(fields: [productId], references: [id], onDelete: SetNull)
+  title           String
+  description     String           @db.Text
+  budgetEstimate  Int?
+  backgroundStyle String?          @db.VarChar(40)
+  shareCount      Int              @default(0)
+  categoryId      String
+  category        Category         @relation(fields: [categoryId], references: [id])
+  locationId      String
+  location        Location         @relation(fields: [locationId], references: [id])
+  status          TimelineStatus   @default(AKTIF)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
 
   chatRooms ChatRoom[]
   reports   PostReport[]
+  likes     TimelineLike[]
+  comments  TimelineComment[]
 
   @@index([status, postType, createdAt])
   @@index([productId, status])
+}
+
+model TimelineLike {
+  id        String       @id @default(cuid())
+  postId    String
+  post      TimelinePost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime     @default(now())
+
+  @@unique([postId, userId])
+  @@index([postId])
+}
+
+model TimelineComment {
+  id        String       @id @default(cuid())
+  postId    String
+  post      TimelinePost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  body      String       @db.Text
+  createdAt DateTime     @default(now())
+
+  @@index([postId, createdAt])
 }
 
 model ChatRoom {

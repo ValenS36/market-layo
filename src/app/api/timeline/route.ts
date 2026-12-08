@@ -3,6 +3,7 @@ import { z } from "zod";
 import { AuthError, requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { TimelineRuleError, validateTimelineCreation } from "@/lib/services/timeline";
+import { TIMELINE_BG_KEYS } from "@/config/timeline-backgrounds";
 
 const createTimelineSchema = z.object({
   postType: z.enum(["DIJUAL", "DICARI"]),
@@ -10,6 +11,7 @@ const createTimelineSchema = z.object({
   title: z.string().trim().max(120).optional(),
   description: z.string().trim().min(5, "Deskripsi minimal 5 karakter").max(1500),
   budgetEstimate: z.number().int().min(1000).max(500000000).optional().nullable(),
+  backgroundStyle: z.enum(TIMELINE_BG_KEYS).optional().nullable(),
   categoryId: z.string().optional(),
   locationId: z.string().optional(),
 });
@@ -68,7 +70,9 @@ export async function POST(req: Request) {
       );
     }
 
-    const { postType, productId, description, budgetEstimate } = parsed.data;
+    const { postType, productId, description, budgetEstimate, backgroundStyle } = parsed.data;
+    const resolvedBgStyle =
+      backgroundStyle && backgroundStyle !== "none" ? backgroundStyle : null;
 
     if (postType === "DIJUAL") {
       const created = await prisma.$transaction(async (tx) => {
@@ -108,6 +112,7 @@ export async function POST(req: Request) {
             productId: product!.id,
             title: parsed.data.title?.trim() || product!.title,
             description,
+            backgroundStyle: resolvedBgStyle,
             categoryId: product!.categoryId,
             locationId: product!.locationId,
             status: "AKTIF",
@@ -148,6 +153,7 @@ export async function POST(req: Request) {
         title: parsed.data.title.trim(),
         description,
         budgetEstimate: budgetEstimate || null,
+        backgroundStyle: resolvedBgStyle,
         categoryId: parsed.data.categoryId,
         locationId: parsed.data.locationId,
         status: "AKTIF",

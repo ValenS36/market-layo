@@ -99,6 +99,17 @@ export default async function ProductDetailPage({
   }
   await recordUniqueProductView(product.id, viewerKey);
 
+  const existingBuyerTx = user
+    ? await prisma.p2PTransaction.findFirst({
+        where: {
+          productId: product.id,
+          buyerId: user.id,
+          paymentStatus: { in: ["MENUNGGU_COD", "MENUNGGU_KONFIRMASI"] },
+        },
+        select: { id: true, paymentStatus: true },
+      })
+    : null;
+
   const isSold = product.status === "TERJUAL";
   const sellerName = product.user.sellerProfile?.displayName || product.user.fullName;
   const codArea = product.user.sellerProfile?.codAreaNote || product.location.name;
@@ -224,6 +235,12 @@ export default async function ProductDetailPage({
                   isLoggedIn={Boolean(user)}
                   sellerName={sellerName}
                   sellerQrisUrl={user ? product.user.sellerProfile?.qrisImageUrl || null : null}
+                  existingPurchaseStatus={
+                    existingBuyerTx?.paymentStatus === "MENUNGGU_COD" ||
+                    existingBuyerTx?.paymentStatus === "MENUNGGU_KONFIRMASI"
+                      ? existingBuyerTx.paymentStatus
+                      : null
+                  }
                 />
               </div>
             </BrutalCard>
